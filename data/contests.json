@@ -1,5 +1,24 @@
 [
   {
+    "id": "knu-banguseok-concert-ai-next-2027",
+    "title": "방구석콘서트 : AI NEXT 2027",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/knu-banguseok-concert-ai-next-2027.jpg",
+    "organizer": "경북대학교 창업교육센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "창업에 관심 있는 누구나(지역·학교 제한 없음), 온라인 무료.",
+    "summary": "AI 시대의 일하는 방식 변화와 창업 아이템 힌트를 다루는 온라인 창업 콘서트입니다. 2026년 12월 11일 금요일 18~20시 유튜브 라이브로 진행되며, 사전 예약자에게 창업교육 수료증과 커피 기프티콘 추첨을 제공합니다.",
+    "startsAt": "2026-11-23",
+    "endsAt": "2026-12-11T20:00:00",
+    "url": "https://linkareer.com/activity/367493",
+    "applyUrl": "https://wrl.kr/vEKR8BhY",
+    "note": "문계완 교수(경영학), 신동형 이사(알서포트) 강연. 사전 신청은 경북대 창업교육센터 홈페이지 또는 신청 폼으로 접수합니다."
+  },
+  {
     "id": "vivid-replay-ai-video-2026",
     "title": "VIVID RE : PLAY - 총상금 2천만원 AI 영상 창작 공모전",
     "organizer": "ARKAIN / VIVID",
