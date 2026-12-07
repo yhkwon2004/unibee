@@ -7,7 +7,7 @@ import { createManagerSession, managerCookie, managerSessionSeconds, managerSign
 import { materialMaxBytes, materialRoutePrefix, maxPickleBytes, supplementarySchema } from "../../lib/contests";
 import { allowedMaterial, saveMaterial, selectedMaterial } from "../../lib/materials";
 import { contestKey, mergePickle, parsePicklePayload, visibleContests } from "../../lib/pickle";
-import { readSnapshot, updateSnapshot } from "../../lib/store";
+import { readSnapshot, SnapshotStorageError, updateSnapshot } from "../../lib/store";
 
 type Result = { message: string; success?: boolean };
 
@@ -61,6 +61,7 @@ export async function importPickle(_previous: Result, form: FormData): Promise<R
       return { message: `${issue.path.map((part) => typeof part === "number" ? `${part + 1}번째 공고` : String(part)).join(" · ") || "공고 목록"} 입력을 확인해 주세요. ${issue.message}` };
     }
     console.error("Could not import Pickle notices.", error);
+    if (error instanceof SnapshotStorageError) return { message: error.message };
     return { message: "공고를 저장하지 못했습니다. 다시 시도해 주세요." };
   }
 }
@@ -110,6 +111,7 @@ export async function saveSupplement(_previous: Result, form: FormData): Promise
     return { message: "공고에 보완 내용을 저장했습니다.", success: true };
   } catch (error) {
     console.error("Could not save contest supplement.", error);
+    if (error instanceof SnapshotStorageError) return { message: error.message };
     return { message: "보완 내용을 저장하지 못했습니다. 공고와 첨부파일 개수를 확인해 주세요." };
   }
 }

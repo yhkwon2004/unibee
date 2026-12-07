@@ -8,6 +8,14 @@ const pathname = "contest-radar/snapshot-v1.json";
 const localPath = join(process.cwd(), "data", ".snapshot.json");
 export const blobConnected = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
+// 저장소 설정 때문에 저장하지 못한 경우입니다. 관리 화면이 원인을 그대로 안내할 수 있게 구분합니다.
+export class SnapshotStorageError extends Error {
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
+    this.name = "SnapshotStorageError";
+  }
+}
+
 async function readBlob() {
   // Compressed downloads return a weak ETag that Blob rejects for conditional writes.
   const result = await get(pathname, { access: "private", useCache: false, headers: { "accept-encoding": "identity" } });
@@ -44,11 +52,18 @@ export async function updateSnapshot(update: (previous: Snapshot) => Snapshot) {
         return next;
       } catch (error) {
         const firstWriteConflict = !etag && (error as Error).message.includes("already exists");
-        if (attempt === 2 || (!(error instanceof BlobPreconditionFailedError) && !firstWriteConflict)) throw error;
+        if (attempt === 2 || (!(error instanceof BlobPreconditionFailedError) && !firstWriteConflict)) {
+          throw new SnapshotStorageError(
+            `공고 저장소(Vercel Blob)에 쓰지 못했습니다. Vercel 프로젝트의 Blob 저장소 연결과 BLOB_READ_WRITE_TOKEN 권한을 확인해 주세요. 원인: ${error instanceof Error ? error.message : String(error)}`,
+            { cause: error },
+          );
+        }
       }
     }
   }
-  if (process.env.VERCEL) throw new Error("Connect a private Vercel Blob store before refreshing in production.");
+  if (process.env.VERCEL) {
+    throw new SnapshotStorageError("운영 환경에 공고 저장소가 연결되지 않았습니다. Vercel 프로젝트에 Private Blob 저장소를 연결하고 BLOB_READ_WRITE_TOKEN을 등록해 주세요.");
+  }
 
   const saved = localWrite.then(async () => {
     const next = update(await readSnapshot());

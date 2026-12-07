@@ -1,5 +1,33 @@
 [
   {
+    "id": "langchain-personal-agent-hackathon-2026",
+    "title": "2026 LangChain Personal Agent Hackathon",
+    "posterUrl": "https://api.linkareer.com/attachments/1005001",
+    "organizer": "LangChain KR · AIFactory",
+    "category": "데이터·IT",
+    "audiences": ["대학생", "대학원생", "일반인"],
+    "eligibility": "대상 제한 없음. 개인 또는 팀. AIFactory 페이지와 Luma(luma.com/qh5j0yhv) 두 곳에서 모두 참가 신청을 마쳐야 합니다.",
+    "summary": "LangChain Deep Agents로 한 사람의 업무·학습·생활을 돕는 퍼스널 AI 에이전트를 만들어 제출하는 온라인 해커톤입니다.",
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-21T20:00:00",
+    "url": "https://linkareer.com/activity/369171",
+    "applyUrl": "https://aifactory.space/ko/competitions/9326"
+  },
+  {
+    "id": "regional-sme-shortform-video-2026",
+    "title": "2026 지역 중소기업 숏폼 영상 공모전",
+    "posterUrl": "https://cdn.allforyoung.com/media/thumbnails/2026/12/04/433b222d3f03417fa4365464aebb21f1.webp",
+    "organizer": "중소벤처기업부 · 중소기업기술정보진흥원",
+    "category": "영상·디자인",
+    "audiences": ["대학생", "대학원생", "일반인"],
+    "eligibility": "대한민국 국민 누구나(개인 또는 3인 이내 팀). 소재 기업의 동의 확인서가 필요하며 지역 중소기업 임직원도 응모할 수 있습니다.",
+    "summary": "내 주변 중소기업의 숨은 가치를 1~2분 세로형 숏폼 영상(실사·AI)으로 소개하는 공모전입니다. 총상금 6,000만 원.",
+    "startsAt": "2026-12-04",
+    "endsAt": "2026-12-24T12:00:00",
+    "url": "https://www.allforyoung.com/posts/91213",
+    "applyUrl": "https://forms.gle/GpRaZ4nxpKMbaZ5q9"
+  },
+  {
     "id": "db-insurance-finance-17",
     "title": "제17회 DB보험금융공모전",
     "posterUrl": "https://www.skku.edu/_attach/image/2026/12/FLyrOtQKEFYMTmBWgWlY.jpg",

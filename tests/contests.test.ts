@@ -9,6 +9,7 @@ import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
 import { contestKey, mergePickle, parsePicklePayload, visibleContests } from "../lib/pickle";
 import { mergeRefresh } from "../lib/refresh";
 import { parseKorea, parseKrihsList } from "../lib/sources";
+import { SnapshotStorageError, updateSnapshot } from "../lib/store";
 
 const seed = contestSchema.array().parse(curated);
 
@@ -66,9 +67,9 @@ test("정책브리핑은 확정되지 않은 참가 대상을 채우지 않으�
   const combined = combineContests(seed, fetched);
   assert.equal(combined.length, seed.length);
   assert.equal(combined.find((item) => item.id === fetched[0].id)?.endsAt, "2026-12-14T18:00:00");
-  assert.equal(combined[0].id, "db-insurance-finance-17");
-  assert.equal(combined[1].id, "krihs-397244");
-  const newlyCollected = { ...fetched[0], id: "new-contest", startsAt: "2026-12-04" };
+  const ids = combined.map((item) => item.id);
+  assert.ok(ids.indexOf("db-insurance-finance-17") < ids.indexOf("krihs-397244"));
+  const newlyCollected = { ...fetched[0], id: "new-contest", startsAt: "2027-03-01" };
   assert.equal(combineContests(seed, [newlyCollected])[0].id, "new-contest");
 });
 
@@ -112,6 +113,22 @@ test("관리 세션은 잘못된 서명과 변경된 관리 키를 거부한다"
   assert.equal(validManagerSession(key, session), true);
   assert.equal(validManagerSession("changed", session), false);
   assert.equal(validManagerSession(key, session.replace(/^\d+/, "1000000000")), false);
+});
+
+test("운영 환경에 Blob 저장소가 없으면 저장 오류가 설정을 안내한다", async () => {
+  const vercel = process.env.VERCEL;
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  process.env.VERCEL = "1";
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  try {
+    await assert.rejects(
+      () => updateSnapshot((snapshot) => snapshot),
+      (error: unknown) => error instanceof SnapshotStorageError && /Blob/.test(error.message),
+    );
+  } finally {
+    if (vercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = vercel;
+    if (token !== undefined) process.env.BLOB_READ_WRITE_TOKEN = token;
+  }
 });
 
 test("국토연구원 목록에서 사용자 대상과 기간을 가져온다", () => {
