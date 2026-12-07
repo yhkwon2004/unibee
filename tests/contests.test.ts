@@ -172,20 +172,23 @@ test("마감 후 7일이 지난 공고는 화면 목록에서 감추고 7일째�
   assert.equal(browsableContests([sevenDays], open.category, now).length, 1);
 });
 
-test("'전체 분야' 기본 목록에서는 교육 항목을 빼고 보여 준다", () => {
+test("'전체 분야' 기본 목록에서는 교육 항목도 함께 보여 준다", () => {
   const now = new Date("2026-12-07T19:00:00+09:00");
   const open = seed.find((item) => item.id === "krihs-397244")!;
   const education = { ...open, id: "education-item", category: "교육" as const };
   const contest = { ...open, id: "contest-item" };
   const defaultList = browsableContests([contest, education], "전체 분야", now).map(({ id }) => id);
-  assert.deepEqual(defaultList, [contest.id]);
+  assert.deepEqual(defaultList, [contest.id, education.id]);
+  // 교육도 마감 후 7일이 지나면 기본 목록에서 감춘다.
+  const oldEducation = { ...education, id: "old-education", endsAt: "2026-11-29" };
+  assert.equal(browsableContests([oldEducation], "전체 분야", now).length, 0);
   // 검색어·대상·상태 필터가 걸린 뒤에도 기본 목록 규칙은 그대로다.
   assert.equal([contest, education]
     .filter((item) => browsableContests([item], "전체 분야", now).length > 0)
-    .filter((item) => item.audiences.includes("일반인") && contestStatus(item, now) === "접수 중").length, 1);
+    .filter((item) => item.audiences.includes("일반인") && contestStatus(item, now) === "접수 중").length, 2);
 });
 
-test("분야 필터에서 '교육'을 골랐을 때만 교육 항목 남는다", () => {
+test("분야 필터에서 '교육'을 고르면 교육 항목만 남는다", () => {
   const now = new Date("2026-12-07T19:00:00+09:00");
   const open = seed.find((item) => item.id === "krihs-397244")!;
   const education = { ...open, id: "education-item", category: "교육" as const };

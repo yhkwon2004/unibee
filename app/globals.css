@@ -59,12 +59,12 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .board { min-width: 0; margin-block: 37px 52px; }
 .board-title { margin: 0 0 23px; font-size: clamp(29px, 3.2vw, 43px); letter-spacing: -.065em; line-height: 1.18; font-weight: 830; }
 .board-notice { margin-block: 0 16px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
-.filters { display: grid; gap: 8px; margin-bottom: 15px; }
-.category-filter, .audience-filter, .status-filter { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.category-filter button, .audience-filter button { border: 1px solid var(--input-line); border-radius: 22px; background: var(--paper); padding: 6px 13px; min-height: 44px; font-size: 13px; font-weight: 720; }
-.category-filter button[aria-pressed="true"] { background: var(--honey); border-color: var(--honey-line); color: var(--ink); }
-.audience-filter button { border-color: transparent; background: transparent; }
-.audience-filter button[aria-pressed="true"] { border-color: var(--line); background: var(--surface); color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.filter-field { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.filter-field-label { color: var(--muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
+.filter-field select { min-height: 44px; padding: 3px 9px; border: 1px solid var(--input-line); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 720; }
+.filter-field select:hover { border-color: var(--ink); }
+.filter-field select[data-active="true"] { border-color: var(--honey-line); background-color: var(--honey-wash); }
 
 .board-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(276px, 324px); gap: 21px; align-items: start; }
 .calendar { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 4px 18px #1923380a; }
@@ -74,14 +74,8 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .month-total strong, .schedule-heading strong { color: var(--ink); }
 .month-controls { display: flex; gap: 5px; }
 .month-controls button { min-height: 44px; min-width: 44px; padding: 0 9px; border: 1px solid var(--input-line); border-radius: 9px; background: var(--paper); font-weight: 750; color: var(--ink); }
-.month-controls button:hover, .category-filter button:hover:not([aria-pressed="true"]), .audience-filter button:hover:not([aria-pressed="true"]) { background: var(--surface); }
+.month-controls button:hover { background: var(--surface); }
 .month-arrow span { display: block; font-size: 25px; line-height: 1; margin-top: -3px; }
-.status-filter { padding: 0 18px 5px; gap: 13px; }
-.status-filter button { min-height: 42px; padding: 0 3px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; }
-.status-filter button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--honey-line); }
-.gallery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
-.gallery-toolbar .status-filter { padding: 0; }
-.gallery-toolbar .sort { margin: 0; }
 .gallery-total { margin: 12px 0 10px; color: var(--muted); font-size: 13px; }
 .gallery-total strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: clamp(12px, 1.5vw, 22px); }
@@ -153,8 +147,6 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .selected-schedule { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .schedule-heading { padding: 1px 1px 12px; }
 .schedule-heading h2, .soon h2 { margin: 0; font-size: clamp(17px, 2vw, 20px); letter-spacing: -.04em; overflow-wrap: anywhere; }
-.sort { display: flex; justify-content: flex-end; margin: 0 0 8px; }
-.sort select { min-height: 38px; padding: 3px 9px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 700; }
 .contest-list { display: grid; gap: 9px; }
 .contest { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 12px 11px 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
 .card-main { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; }
@@ -271,13 +263,12 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .header-action { padding-inline: 8px; font-size: 12px; }
   .manage-field-row { grid-template-columns: minmax(0, 1fr); }
   .board-title { margin-bottom: 14px; }
-  .filters { gap: 3px; margin-bottom: 8px; }
-  .category-filter button, .audience-filter button { padding-inline: 9px; }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .filter-field select { flex: 1 1 auto; min-width: 0; width: 100%; }
   .board-grid { gap: 13px; }
   .calendar { border-radius: 14px; }
   .calendar-toolbar { padding: 12px 9px 5px; }
   .month-controls { gap: 4px; }
-  .status-filter { padding-inline: 9px; }
   .calendar-grid th { padding-block: 6px; }
   .calendar-grid td, .calendar-day { height: 55px; min-height: 55px; }
   .calendar-day { justify-content: center; padding: 2px; }
@@ -285,8 +276,6 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .day-events { display: none; }
   .outside-day span { display: grid; margin: 2px auto; }
   .calendar-footer { padding-inline: 8px; font-size: 11px; }
-  .gallery-toolbar .status-filter { gap: 7px; }
-  .gallery-toolbar .sort select { min-height: 44px; }
 }
 @media (max-width: 530px) {
   .gallery-grid { gap: 10px; }
@@ -302,5 +291,5 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .calendar-grid [aria-selected="true"] .calendar-day { outline: 2px solid Highlight; outline-offset: -2px; }
   .calendar-day:focus-visible { outline: 3px dashed Highlight; outline-offset: -6px; }
   .calendar-grid .calendar-day[aria-current="date"] .day-number { border: 1px solid CanvasText; }
-  .view-nav button[aria-pressed="true"], .category-filter button[aria-pressed="true"], .audience-filter button[aria-pressed="true"] { border-color: Highlight; }
+  .view-nav button[aria-pressed="true"], .filter-field select[data-active="true"] { border-color: Highlight; }
 }

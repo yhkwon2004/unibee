@@ -130,7 +130,6 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   const [category, setCategory] = useState<(typeof categoryOptions)[number]>("전체 분야");
   const [status, setStatus] = useState<(typeof statuses)[number]>("전체");
   const [sort, setSort] = useState("latest");
-  const [gallerySort, setGallerySort] = useState("latest");
   const [selectedDay, setSelectedDay] = useState(today);
   const [cursorDay, setCursorDay] = useState(today);
   const gridRef = useRef<HTMLTableElement>(null);
@@ -144,8 +143,8 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   }, [cursorDay]);
 
   const term = query.normalize("NFKC").trim().toLocaleLowerCase("ko");
-  // 분야 필터: '전체 분야'에서는 교육 분류와 마감 후 7일이 지난 공고를 빼고,
-  // '교육'을 골랐을 때만 교육 공고가 보인다(lib/contests.ts의 순수 함수). 데이터는 지우지 않고 화면에서만 감춘다.
+  // 분야 필터: '전체 분야'에서는 교육 분류도 포함해 마감 후 7일이 지난 공고만 빼고,
+  // 분야를 고르면 그 분야만 좁혀 본다(lib/contests.ts의 순수 함수). 데이터는 지우지 않고 화면에서만 감춘다.
   const visible = browsableContests(contests, category, now).filter((item) => {
     const searchable = [item.title, item.organizer, item.category, item.eligibility, item.summary, item.note]
       .join(" ").normalize("NFKC").toLocaleLowerCase("ko");
@@ -170,16 +169,42 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   const suggestedDay = thisMonth[0] ?? daysWithContests.find((day) => day >= today) ?? daysWithContests[0];
   const soon = visible.filter((item) => contestStatus(item, now) === "접수 중")
     .sort((a, b) => deadlineTime(a.endsAt) - deadlineTime(b.endsAt)).slice(0, 3);
-  const galleryContests = view === "gallery" && gallerySort === "deadline"
+  const galleryContests = view === "gallery" && sort === "deadline"
     ? [...visible].sort((a, b) =>
       Number(contestStatus(a, now) === "마감") - Number(contestStatus(b, now) === "마감") ||
       deadlineTime(a.endsAt) - deadlineTime(b.endsAt))
     : visible;
-  const statusFilter = (
-    <div className="status-filter" role="group" aria-label="모집 상태">
-      {statuses.map((option) => (
-        <button key={option} type="button" aria-pressed={status === option} onClick={() => setStatus(option)}>{option}</button>
-      ))}
+  // 분야·대상·상태·정렬을 한 줄로 모은 툴바. 기본값이 아닌 필터는 노란 테두리로 표시한다.
+  const filterBar = (
+    <div className="filters" role="group" aria-label="공고 필터">
+      <label className="filter-field">
+        <span className="filter-field-label">분야</span>
+        <select aria-label="공모 분야" data-active={category !== "전체 분야"}
+          value={category} onChange={(event) => setCategory(event.target.value as (typeof categoryOptions)[number])}>
+          {categoryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </label>
+      <label className="filter-field">
+        <span className="filter-field-label">대상</span>
+        <select aria-label="참가 대상" data-active={audience !== "전체 대상"}
+          value={audience} onChange={(event) => setAudience(event.target.value as (typeof audienceOptions)[number])}>
+          {audienceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </label>
+      <label className="filter-field">
+        <span className="filter-field-label">상태</span>
+        <select aria-label="모집 상태" data-active={status !== "전체"}
+          value={status} onChange={(event) => setStatus(event.target.value as (typeof statuses)[number])}>
+          {statuses.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </label>
+      <label className="filter-field">
+        <span className="filter-field-label">정렬</span>
+        <select aria-label="공고 정렬" value={sort} onChange={(event) => setSort(event.target.value)}>
+          <option value="latest">신규 공고순</option>
+          <option value="deadline">마감 임박순</option>
+        </select>
+      </label>
     </div>
   );
 
@@ -230,31 +255,10 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
       <main id="listings" className="page-width board" tabIndex={-1}>
         <h1 className="board-title">{view === "gallery" ? "공모전 갤러리" : "마감 캘린더"}</h1>
         {readFailed && <p className="board-notice" role="status">최신 공고를 불러오지 못해 초기 등록 공고를 표시합니다.</p>}
-        <div className="filters">
-          <div className="category-filter" role="group" aria-label="공모 분야">
-            {categoryOptions.map((option) => (
-              <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)}>{option}</button>
-            ))}
-          </div>
-          <div className="audience-filter" role="group" aria-label="참가 대상">
-            {audienceOptions.map((option) => (
-              <button key={option} type="button" aria-pressed={audience === option} onClick={() => setAudience(option)}>{option}</button>
-            ))}
-          </div>
-        </div>
+        {filterBar}
         {view === "gallery" ? (
           <section aria-labelledby="gallery-heading" className="gallery">
             <h2 className="sr-only" id="gallery-heading">공고 카드</h2>
-            <div className="gallery-toolbar">
-              {statusFilter}
-              <label className="sort">
-                <span className="sr-only">갤러리 공고 정렬</span>
-                <select value={gallerySort} onChange={(event) => setGallerySort(event.target.value)}>
-                  <option value="latest">신규 공고순</option>
-                  <option value="deadline">마감 임박순</option>
-                </select>
-              </label>
-            </div>
             <p className="gallery-total" aria-live="polite">공고 <strong>{galleryContests.length}건</strong></p>
             {galleryContests.length ? (
               <div className="gallery-grid">
@@ -276,7 +280,6 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
                   <button className="month-arrow" type="button" aria-label="다음 달" onClick={() => goToMonth(1)}><span aria-hidden="true">›</span></button>
                 </div>
               </div>
-              {statusFilter}
               <p className="sr-only" id="calendar-help">
                 한국시간 접수 마감일입니다. 방향키로 날짜를, 페이지 위와 아래 키로 달을 이동합니다. 엔터나 스페이스로 날짜를 선택합니다.
               </p>
@@ -329,15 +332,6 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
                   <h2 id="selected-heading">{fullDayLabel(selectedDay)}</h2>
                   <p>마감 공고 <strong>{dayContests.length}건</strong></p>
                 </div>
-                {dayContests.length > 1 && (
-                  <label className="sort">
-                    <span className="sr-only">선택한 날짜의 공고 정렬</span>
-                    <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                      <option value="latest">신규 공고순</option>
-                      <option value="deadline">이른 마감순</option>
-                    </select>
-                  </label>
-                )}
                 <div className="contest-list">
                   {dayContests.map((item) => <ContestCard key={item.id} item={item} now={now} />)}
                   {dayContests.length === 0 && (

@@ -96,7 +96,7 @@ export function daysUntil(endsAt: string, now: Date) {
 
 /** 마감 후 이만큼(일)이 지난 공고는 화면에서 감춘다. */
 export const archiveGraceDays = 7;
-/** 분야 필터에서 선택해야만 보이는 분류. */
+/** 분야 필터에서 따로 좁혀 볼 수 있는 분류(기본 '전체 분야' 목록에도 함께 보인다). */
 export const educationCategory = "교육";
 
 export function isEducation(contest: Pick<Contest, "category">) {
@@ -111,14 +111,17 @@ export function isArchived(contest: Pick<Contest, "endsAt">, now: Date) {
   return daysUntil(contest.endsAt, now) < -archiveGraceDays;
 }
 
-/** '전체 분야' 기본 목록에 넣을 공고인지: 마감이 오래 지나지 않았고 교육 분류가 아닌 것. */
-export function defaultBrowsable(contest: Pick<Contest, "category" | "endsAt">, now: Date) {
-  return !isArchived(contest, now) && !isEducation(contest);
+/**
+ * 기본 목록('전체 분야')에 넣을 공고인지: 마감 후 7일이 지나지 않은 것.
+ * 교육 분류도 기본 목록에 그대로 보이고, '교육' 필터는 그중 교육만 좁혀 보는 용도다.
+ */
+export function defaultBrowsable(contest: Pick<Contest, "endsAt">, now: Date) {
+  return !isArchived(contest, now);
 }
 
 /**
  * 분야 필터에 맞춘 화면 노출 목록. 모든 분야에서 마감 후 7일이 지난 공고는 빠지고,
- * '전체 분야'에서는 교육 분류도 빠진다(분야 필터에서 '교육'을 골라야 보임).
+ * '전체 분야'에서는 모든 분류(교육 포함)가 보이며, 분야를 고르면 그 분야만 남는다.
  */
 export function browsableContests<T extends Pick<Contest, "category" | "endsAt">>(
   contests: T[], category: string, now: Date,
