@@ -1,5 +1,43 @@
 [
   {
+    "id": "vivid-replay-ai-video-2026",
+    "title": "VIVID RE : PLAY - 총상금 2천만원 AI 영상 창작 공모전",
+    "organizer": "ARKAIN / VIVID",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "AI 영상 창작에 관심 있는 누구나(30초 이상 120초 이하 16:9 HD 이상 출품작 시상 대상).",
+    "summary": "정식 IP 6종(리트와 메트, 패트와 매트, 럭키짱 등)을 활용해 120초 이하 AI 영상을 제작하는 공모전. 총상금 2,000만 원(1등 500만 원, 2등 200만 원×3, 인기상 50만 원×18).",
+    "startsAt": "2026-10-30",
+    "endsAt": "2026-12-13",
+    "url": "https://www.allforyoung.com/posts/89390",
+    "applyUrl": "https://vivid.ing/contest/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/vivid-replay-ai-video-2026.jpg",
+    "publishedOn": "2026-12-08"
+  },
+  {
+    "id": "ckd-kkenoni-song-festival-2026",
+    "title": "종근당 깨노니 가요제",
+    "organizer": "종근당",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "만 19세 이상 누구나(개인 또는 최대 3인 팀, AI 활용 선택 가능).",
+    "summary": "깨노니 공식 CM송 가사를 유지해 편곡·리믹스·영상 연출한 20~40초 세로형 숏폼을 SNS 업로드 후 구글폼 제출. 총 1,260만 원 상당 시상(대상 500만 원).",
+    "startsAt": "2026-11-18",
+    "endsAt": "2026-12-08",
+    "url": "https://www.allforyoung.com/posts/90507",
+    "applyUrl": "https://forms.gle/BUvHaKomtuSnCST6A",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ckd-kkenoni-song-festival-2026.jpg",
+    "publishedOn": "2026-12-08"
+  },
+  {
     "id": "siul-literary-journal-3",
     "title": "제03회 문예지 시울 원고 공모전",
     "posterUrl": "https://api.linkareer.com/attachments/1005904",
