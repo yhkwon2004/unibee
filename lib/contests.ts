@@ -131,6 +131,32 @@ export function browsableContests<T extends Pick<Contest, "category" | "endsAt">
     : item.category === category && !isArchived(item, now));
 }
 
+/** 좋아요(관심) 표시를 브라우저에 보관하는 localStorage 키. 서버에는 쓰지 않는다. */
+export const likesStorageKey = "unibee.likes.v1";
+const maxLikes = 500;
+
+/**
+ * 관심 공고만 남긴다. 저장된 좋아요 id와 공고 id가 맞는 항목만 원래 순서대로 돌려준다.
+ * 좋아요가 없으면 빈 배열이다.
+ */
+export function likedContests<T extends Pick<Contest, "id">>(contests: T[], likeIds: Iterable<string>): T[] {
+  const ids = new Set(likeIds);
+  return ids.size ? contests.filter((item) => ids.has(item.id)) : [];
+}
+
+/** localStorage에 저장된 값을 쓸 수 있는 id 목록으로 바꾼다. 깨진 값이나 다른 형식은 빈 목록. */
+export function parseLikeIds(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!Array.isArray(value)) return [];
+    return [...new Set(value.filter((id): id is string => typeof id === "string" && id.trim() !== ""))]
+      .slice(0, maxLikes);
+  } catch {
+    return [];
+  }
+}
+
 export function showDate(value: string) {
   const [day, time] = value.split("T");
   const clock = time?.endsWith(":00") ? time.slice(0, 5) : time;

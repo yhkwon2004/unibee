@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { fullDayLabel, monthLabel, monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
-import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, showDate, type Contest } from "../lib/contests";
+import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, likedContests, likesStorageKey, parseLikeIds, showDate, type Contest } from "../lib/contests";
 import { Brand } from "./brand";
 
 const statuses = ["전체", "접수 중", "접수 예정", "마감"] as const;
@@ -36,7 +36,33 @@ function Poster({ url, title, size = "thumb" }: { url: string; title: string; si
     aria-label={`${title} 포스터 원본 열기`}>{poster}</a>;
 }
 
-function ContestCard({ item, now, gallery = false }: { item: Contest; now: Date; gallery?: boolean }) {
+function LikeButton({ item, liked, onToggle, overlay = false }: {
+  item: Contest; liked: boolean; onToggle: (id: string) => void; overlay?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className={overlay ? "like-button cover-like" : "like-button"}
+      data-liked={liked}
+      aria-pressed={liked}
+      aria-label={liked ? "관심 공고 해제" : "관심 공고로 표시"}
+      title={liked ? "관심 공고 해제" : "관심 공고로 표시"}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onToggle(item.id);
+      }}
+    >
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </button>
+  );
+}
+
+function ContestCard({ item, now, gallery = false, liked = false, onToggleLike }: {
+  item: Contest; now: Date; gallery?: boolean; liked?: boolean; onToggleLike: (id: string) => void;
+}) {
   const status = contestStatus(item, now);
   const urgent = status === "접수 중" && daysUntil(item.endsAt, now) <= 7;
   const label = status === "접수 중" ? "원문 보기" : "공고 원문";
@@ -68,13 +94,14 @@ function ContestCard({ item, now, gallery = false }: { item: Contest; now: Date;
   );
 
   return (
-    <article id={item.id} className={gallery ? "contest gallery-card" : "contest"}>
+    <article id={item.id} className={["contest", gallery && "gallery-card", liked && "liked"].filter(Boolean).join(" ")}>
       {gallery ? (
         <div className="gallery-main">
           <div className="gallery-cover">
             {item.posterUrl ? <Poster key={item.posterUrl} title={item.title} url={item.posterUrl} size="cover" /> : (
               <div className="gallery-unavailable"><span className="image-symbol" aria-hidden="true" />포스터 미등록</div>
             )}
+            <LikeButton item={item} liked={liked} onToggle={onToggleLike} overlay />
             <div className={`cover-deadline ${tone}`}>
               <span className="cover-deadline-label">{deadlineLabel(item, now)}</span>
             </div>
@@ -92,6 +119,7 @@ function ContestCard({ item, now, gallery = false }: { item: Contest; now: Date;
         <time dateTime={item.endsAt}>{showDate(item.endsAt)}</time>
       </div>}
       {!gallery && <div className="card-actions">
+        <LikeButton item={item} liked={liked} onToggle={onToggleLike} />
         <a className="original" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} ${label}`}>{label} <span aria-hidden="true">↗</span></a>
       </div>}
       <details className="contest-details">
@@ -132,8 +160,36 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   const [sort, setSort] = useState("latest");
   const [selectedDay, setSelectedDay] = useState(today);
   const [cursorDay, setCursorDay] = useState(today);
+  // 좋아요(관심)는 서버에 쓰지 않고 브라우저 localStorage에만 둔다.
+  // 서버 렌더와 첫 클라이언트 렌더는 빈 목록으로 같게 두고, 첫 렌더 뒤에 읽어 하이드레이션 불일치를 피한다.
+  const [likeIds, setLikeIds] = useState<string[]>([]);
   const gridRef = useRef<HTMLTableElement>(null);
   const moveFocus = useRef(false);
+
+  useEffect(() => {
+    try {
+      setLikeIds(parseLikeIds(window.localStorage.getItem(likesStorageKey)));
+    } catch {
+      setLikeIds([]);
+    }
+    function sync(event: StorageEvent) {
+      if (event.key === likesStorageKey || event.key === null) setLikeIds(parseLikeIds(event.newValue));
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  function toggleLike(id: string) {
+    setLikeIds((current) => {
+      const next = current.includes(id) ? current.filter((value) => value !== id) : [...current, id];
+      try {
+        window.localStorage.setItem(likesStorageKey, JSON.stringify(next));
+      } catch {
+        // 저장소를 쓸 수 없는 브라우저에서는 이번 방문 동안만 유지한다.
+      }
+      return next;
+    });
+  }
 
   useLayoutEffect(() => {
     if (moveFocus.current) {
@@ -151,9 +207,12 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
     return searchable.includes(term) && (audience === "전체 대상" || item.audiences.includes(audience)) &&
       (status === "전체" || contestStatus(item, now) === status);
   });
+  // 캘린더는 좋아요한 공고만 대상으로 삼는다(좋아요 ∩ 분야·대상·상태·검색).
+  const likedAll = likedContests(contests, likeIds);
+  const calendarContests = likedContests(visible, likeIds);
   const month = cursorDay.slice(0, 7);
   const byDay = new Map<string, Contest[]>();
-  for (const item of visible) {
+  for (const item of calendarContests) {
     const day = item.endsAt.slice(0, 10);
     const group = byDay.get(day);
     if (group) group.push(item);
@@ -167,7 +226,7 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
     ? [...selected].sort((a, b) => deadlineTime(a.endsAt) - deadlineTime(b.endsAt))
     : selected;
   const suggestedDay = thisMonth[0] ?? daysWithContests.find((day) => day >= today) ?? daysWithContests[0];
-  const soon = visible.filter((item) => contestStatus(item, now) === "접수 중")
+  const soon = calendarContests.filter((item) => contestStatus(item, now) === "접수 중")
     .sort((a, b) => deadlineTime(a.endsAt) - deadlineTime(b.endsAt)).slice(0, 3);
   const galleryContests = view === "gallery" && sort === "deadline"
     ? [...visible].sort((a, b) =>
@@ -259,20 +318,35 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
         {view === "gallery" ? (
           <section aria-labelledby="gallery-heading" className="gallery">
             <h2 className="sr-only" id="gallery-heading">공고 카드</h2>
-            <p className="gallery-total" aria-live="polite">공고 <strong>{galleryContests.length}건</strong></p>
+            <p className="gallery-total" aria-live="polite">
+              공고 <strong>{galleryContests.length}건</strong>
+              {likedAll.length > 0 && <> · 관심 <strong>{likedAll.length}건</strong></>}
+            </p>
             {galleryContests.length ? (
               <div className="gallery-grid">
-                {galleryContests.map((item) => <ContestCard key={item.id} item={item} now={now} gallery />)}
+                {galleryContests.map((item) => (
+                  <ContestCard key={item.id} item={item} now={now} gallery
+                    liked={likeIds.includes(item.id)} onToggleLike={toggleLike} />
+                ))}
               </div>
             ) : <div className="empty"><p>검색 조건에 맞는 공고가 없습니다.</p></div>}
+          </section>
+        ) : likeIds.length === 0 ? (
+          <section className="calendar-empty" aria-labelledby="calendar-empty-title">
+            <h2 id="calendar-empty-title">좋아요한 공고가 없어요</h2>
+            <p>갤러리에서 하트를 눌러 캘린더에 담아 보세요. 좋아요한 공고만 마감일 캘린더에 모입니다.</p>
+            <button type="button" className="empty-cta" onClick={() => setView("gallery")}>갤러리에서 공고 보기</button>
           </section>
         ) : (
           <div className="board-grid">
             <section className="calendar" aria-labelledby="month-heading">
               <div className="calendar-toolbar">
                 <div>
-                  <h2 id="month-heading" aria-live="polite">{monthLabel(cursorDay)}</h2>
-                  <p className="month-total" aria-live="polite">이 달의 공고 <strong>{monthCount}건</strong></p>
+                  <div className="month-heading-row">
+                    <h2 id="month-heading" aria-live="polite">{monthLabel(cursorDay)}</h2>
+                    <span className="likes-count">관심 {likedAll.length}건</span>
+                  </div>
+                  <p className="month-total" aria-live="polite">이 달의 마감 <strong>{monthCount}건</strong></p>
                 </div>
                 <div className="month-controls" role="group" aria-label="월 이동">
                   <button className="month-today" type="button" onClick={() => selectDay(today)}>오늘</button>
@@ -333,10 +407,13 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
                   <p>마감 공고 <strong>{dayContests.length}건</strong></p>
                 </div>
                 <div className="contest-list">
-                  {dayContests.map((item) => <ContestCard key={item.id} item={item} now={now} />)}
+                  {dayContests.map((item) => (
+                    <ContestCard key={item.id} item={item} now={now}
+                      liked={likeIds.includes(item.id)} onToggleLike={toggleLike} />
+                  ))}
                   {dayContests.length === 0 && (
                     <div className="empty">
-                      <p>{visible.length ? "선택한 날짜에 마감 공고가 없습니다." : "검색 조건에 맞는 공고가 없습니다."}</p>
+                      <p>{calendarContests.length ? "선택한 날짜에 마감 공고가 없습니다." : "관심 공고 중 선택한 조건에 맞는 공고가 없습니다."}</p>
                       {suggestedDay && <button type="button" onClick={() => selectDay(suggestedDay)}>{thisMonth.length ? "이 달의 첫 공고 보기" : "다른 달의 공고 보기"}</button>}
                     </div>
                   )}

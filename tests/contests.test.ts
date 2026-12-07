@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
-import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, materialRoutePrefix, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, snapshotSchema, supplementarySchema } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -186,6 +186,28 @@ test("'전체 분야' 기본 목록에서는 교육 항목도 함께 보여 준�
   assert.equal([contest, education]
     .filter((item) => browsableContests([item], "전체 분야", now).length > 0)
     .filter((item) => item.audiences.includes("일반인") && contestStatus(item, now) === "접수 중").length, 2);
+});
+
+test("좋아요한 공고만 캘린더 목록에 남긴다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const list = browsableContests(seed, "전체 분야", now);
+  const [first, second] = list;
+  assert.deepEqual(likedContests(list, [first.id]).map(({ id }) => id), [first.id]);
+  assert.deepEqual(likedContests(list, new Set([first.id, second.id])).map(({ id }) => id), [first.id, second.id]);
+  // 목록에 없는 id는 무시하고 원래 공고 순서를 지킨다.
+  assert.deepEqual(likedContests(list, [second.id, "없는-공고", first.id]).map(({ id }) => id), [first.id, second.id]);
+  // 좋아요가 없으면 빈 배열이다.
+  assert.deepEqual(likedContests(list, []), []);
+  assert.deepEqual(likedContests([], [first.id]), []);
+});
+
+test("저장된 좋아요 목록은 깨진 값을 버리고 중복을 없앤다", () => {
+  assert.equal(likesStorageKey, "unibee.likes.v1");
+  assert.deepEqual(parseLikeIds('["a","b","a"]'), ["a", "b"]);
+  assert.deepEqual(parseLikeIds('[1, "ok", "", "  ", null]'), ["ok"]);
+  assert.deepEqual(parseLikeIds(null), []);
+  assert.deepEqual(parseLikeIds("not json"), []);
+  assert.deepEqual(parseLikeIds('{"a":1}'), []);
 });
 
 test("분야 필터에서 '교육'을 고르면 교육 항목만 남는다", () => {

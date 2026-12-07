@@ -70,6 +70,13 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .calendar { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 4px 18px #1923380a; }
 .calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 18px 7px; }
 .calendar-toolbar h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.month-heading-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; }
+.likes-count { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border: 1px solid var(--honey-line); border-radius: 999px; background: var(--honey-wash); color: var(--honey-ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calendar-empty { display: grid; justify-items: center; gap: 9px; padding: clamp(34px, 8vh, 68px) 18px; border: 1px dashed var(--input-line); border-radius: 18px; background: var(--surface); text-align: center; }
+.calendar-empty h2 { margin: 0; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -.045em; }
+.calendar-empty p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.calendar-empty .empty-cta { margin-top: 6px; min-height: 44px; padding: 0 17px; border: 1px solid var(--honey-line); border-radius: 9px; background: var(--honey); color: var(--ink); font-size: 14px; font-weight: 800; }
+.calendar-empty .empty-cta:hover { background: var(--honey-hover); }
 .month-total, .schedule-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 .month-total strong, .schedule-heading strong { color: var(--ink); }
 .month-controls { display: flex; gap: 5px; }
@@ -81,6 +88,15 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: clamp(12px, 1.5vw, 22px); }
 .gallery-card.contest { padding: 0; gap: 0 9px; border-radius: 16px; box-shadow: 0 3px 10px #21211d08; }
 .gallery-card:focus-within, .gallery-card:hover { border-color: var(--input-line); }
+.contest.liked, .gallery-card.liked, .gallery-card.liked:hover, .gallery-card.liked:focus-within { border-color: var(--honey-line); }
+.gallery-card.liked { box-shadow: 0 0 0 3px var(--honey-wash), 0 3px 10px #21211d08; }
+.like-button { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--muted); box-shadow: 0 2px 8px #17243829; }
+.like-button svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
+.like-button:hover { color: var(--ink); border-color: var(--input-line); }
+.like-button[data-liked="true"] { color: var(--honey); border-color: var(--honey-line); background: var(--paper); }
+.like-button[data-liked="true"] svg { fill: currentColor; stroke: var(--honey-line); stroke-width: 1.2; }
+.cover-like { position: absolute; top: 8px; right: 8px; z-index: 3; }
+.card-actions { display: flex; align-items: center; gap: 6px; }
 .gallery-main { grid-column: 1 / -1; position: relative; }
 .gallery-link::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1; border-radius: 15px 15px 0 0; }
 .gallery-link:hover, .gallery-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
@@ -292,4 +308,5 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .calendar-day:focus-visible { outline: 3px dashed Highlight; outline-offset: -6px; }
   .calendar-grid .calendar-day[aria-current="date"] .day-number { border: 1px solid CanvasText; }
   .view-nav button[aria-pressed="true"], .filter-field select[data-active="true"] { border-color: Highlight; }
+  .like-button[data-liked="true"] { border-color: Highlight; }
 }
