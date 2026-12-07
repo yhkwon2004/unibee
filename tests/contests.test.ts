@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
-import { combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, materialRoutePrefix, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, materialRoutePrefix, snapshotSchema, supplementarySchema } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -156,4 +156,42 @@ test("갱신을 반복해도 기존 공고를 중복 추가하지 않고 새 마
   assert.deepEqual(mergeRefresh(merged, { krihs: [item] }, now), merged);
   const earlierTime = { ...item, endsAt: "2026-12-11T12:00:00" };
   assert.equal(combineContests([item], [earlierTime])[0].endsAt, "2026-12-11T12:00:00");
+});
+
+test("마감 후 7일이 지난 공고는 화면 목록에서 감추고 7일째까지는 보여 준다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const open = seed.find((item) => item.id === "krihs-397244")!;
+  const sixDays = { ...open, endsAt: "2026-12-01" };
+  const sevenDays = { ...open, endsAt: "2026-11-30" };
+  const eightDays = { ...open, endsAt: "2026-11-29" };
+  const eightDaysWithTime = { ...open, endsAt: "2026-11-29T18:00:00" };
+  const ids = browsableContests([sixDays, sevenDays, eightDays, eightDaysWithTime], "전체 분야", now).map(({ endsAt }) => endsAt);
+  assert.deepEqual(ids, ["2026-12-01", "2026-11-30"]);
+  // 분야를 직접 골라도 마감 7일 초과 감춤은 그대로 적용된다.
+  assert.equal(browsableContests([eightDays], open.category, now).length, 0);
+  assert.equal(browsableContests([sevenDays], open.category, now).length, 1);
+});
+
+test("'전체 분야' 기본 목록에서는 교육 항목을 빼고 보여 준다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const open = seed.find((item) => item.id === "krihs-397244")!;
+  const education = { ...open, id: "education-item", category: "교육" as const };
+  const contest = { ...open, id: "contest-item" };
+  const defaultList = browsableContests([contest, education], "전체 분야", now).map(({ id }) => id);
+  assert.deepEqual(defaultList, [contest.id]);
+  // 검색어·대상·상태 필터가 걸린 뒤에도 기본 목록 규칙은 그대로다.
+  assert.equal([contest, education]
+    .filter((item) => browsableContests([item], "전체 분야", now).length > 0)
+    .filter((item) => item.audiences.includes("일반인") && contestStatus(item, now) === "접수 중").length, 1);
+});
+
+test("분야 필터에서 '교육'을 골랐을 때만 교육 항목 남는다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const open = seed.find((item) => item.id === "krihs-397244")!;
+  const education = { ...open, id: "education-item", category: "교육" as const };
+  const educationOpen = { ...education, endsAt: "2026-12-20" };
+  const contest = { ...open, id: "contest-item" };
+  const educationList = browsableContests([contest, educationOpen], "교육", now).map(({ id }) => id);
+  assert.deepEqual(educationList, [educationOpen.id]);
+  assert.equal(browsableContests([contest, educationOpen], contest.category, now).some(({ category }) => category === "교육"), false);
 });

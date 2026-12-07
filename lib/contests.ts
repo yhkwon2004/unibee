@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const audiences = ["대학생", "대학원생", "일반인"] as const;
-export const categories = ["기획·아이디어", "데이터·IT", "영상·디자인", "학술·논문", "인문·사회", "기타"] as const;
+export const categories = ["기획·아이디어", "데이터·IT", "영상·디자인", "학술·논문", "인문·사회", "기타", "교육"] as const;
 export const sourceIds = ["korea", "krihs"] as const;
 export const materialExtensions = ["pdf", "hwp", "hwpx", "docx", "xlsx", "pptx", "jpg", "jpeg", "png", "zip"] as const;
 export const materialKeyPattern = new RegExp("^[a-f0-9]{64}\\.(" + materialExtensions.join("|") + ")$");
@@ -92,6 +92,40 @@ export function contestStatus(contest: Contest, now: Date) {
 
 export function daysUntil(endsAt: string, now: Date) {
   return (Date.parse(endsAt.slice(0, 10)) - Date.parse(dateInKorea(now))) / DAY_MS;
+}
+
+/** 마감 후 이만큼(일)이 지난 공고는 화면에서 감춘다. */
+export const archiveGraceDays = 7;
+/** 분야 필터에서 선택해야만 보이는 분류. */
+export const educationCategory = "교육";
+
+export function isEducation(contest: Pick<Contest, "category">) {
+  return contest.category === educationCategory;
+}
+
+/**
+ * 마감일로부터 7일이 지난(8일째인) 공고인지. 마감 당일부터 7일째까지는 그대로 보인다.
+ * 감춤은 화면에서만 하고 data/contests.json 같은 데이터 행은 지우지 않는다(서버리스에서 쓰기 불가, 기록 보존).
+ */
+export function isArchived(contest: Pick<Contest, "endsAt">, now: Date) {
+  return daysUntil(contest.endsAt, now) < -archiveGraceDays;
+}
+
+/** '전체 분야' 기본 목록에 넣을 공고인지: 마감이 오래 지나지 않았고 교육 분류가 아닌 것. */
+export function defaultBrowsable(contest: Pick<Contest, "category" | "endsAt">, now: Date) {
+  return !isArchived(contest, now) && !isEducation(contest);
+}
+
+/**
+ * 분야 필터에 맞춘 화면 노출 목록. 모든 분야에서 마감 후 7일이 지난 공고는 빠지고,
+ * '전체 분야'에서는 교육 분류도 빠진다(분야 필터에서 '교육'을 골라야 보임).
+ */
+export function browsableContests<T extends Pick<Contest, "category" | "endsAt">>(
+  contests: T[], category: string, now: Date,
+): T[] {
+  return contests.filter((item) => category === "전체 분야"
+    ? defaultBrowsable(item, now)
+    : item.category === category && !isArchived(item, now));
 }
 
 export function showDate(value: string) {

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { fullDayLabel, monthLabel, monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
-import { audiences, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, showDate, type Contest } from "../lib/contests";
+import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, showDate, type Contest } from "../lib/contests";
 import { Brand } from "./brand";
 
 const statuses = ["전체", "접수 중", "접수 예정", "마감"] as const;
@@ -144,11 +144,12 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   }, [cursorDay]);
 
   const term = query.normalize("NFKC").trim().toLocaleLowerCase("ko");
-  const visible = contests.filter((item) => {
+  // 분야 필터: '전체 분야'에서는 교육 분류와 마감 후 7일이 지난 공고를 빼고,
+  // '교육'을 골랐을 때만 교육 공고가 보인다(lib/contests.ts의 순수 함수). 데이터는 지우지 않고 화면에서만 감춘다.
+  const visible = browsableContests(contests, category, now).filter((item) => {
     const searchable = [item.title, item.organizer, item.category, item.eligibility, item.summary, item.note]
       .join(" ").normalize("NFKC").toLocaleLowerCase("ko");
     return searchable.includes(term) && (audience === "전체 대상" || item.audiences.includes(audience)) &&
-      (category === "전체 분야" || item.category === category) &&
       (status === "전체" || contestStatus(item, now) === status);
   });
   const month = cursorDay.slice(0, 7);
