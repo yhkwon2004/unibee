@@ -2,12 +2,11 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { fullDayLabel, monthLabel, monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
-import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, likedContests, likesStorageKey, parseLikeIds, showDate, type Contest } from "../lib/contests";
+import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, isWonkwang, likedContests, likesStorageKey, parseLikeIds, showDate, type Contest } from "../lib/contests";
 import { Brand } from "./brand";
 
 const statuses = ["전체", "접수 중", "접수 예정", "마감"] as const;
 const audienceOptions = ["전체 대상", ...audiences] as const;
-const categoryOptions = ["전체 분야", ...categories] as const;
 const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
 const dateSteps: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
 
@@ -16,6 +15,26 @@ function deadlineLabel(item: Contest, now: Date) {
   if (status !== "접수 중") return status;
   const days = daysUntil(item.endsAt, now);
   return days === 0 ? "오늘 마감" : `D-${days}`;
+}
+
+function WonkwangCap() {
+  return (
+    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+      <path d="M8 2.1 1.3 5.1 8 8.1l6.7-3L8 2.1Z" fill="currentColor" />
+      <path d="M4.1 6.9v3.1c0 1.5 1.8 2.6 3.9 2.6s3.9-1.1 3.9-2.6V6.9" fill="none" stroke="currentColor"
+        strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 원광대학교 주최·주관 공고 표시. 학교 로고 대신 학교 색 배지와 학사모 모양을 쓴다. */
+function WonkwangMark() {
+  return (
+    <span className="wku-mark" role="img" aria-label="원광대학교 주최·주관">
+      <WonkwangCap />
+      <span aria-hidden="true">원광대</span>
+    </span>
+  );
 }
 
 function Poster({ url, title, size = "thumb" }: { url: string; title: string; size?: "thumb" | "large" | "cover" }) {
@@ -79,6 +98,7 @@ function ContestCard({ item, now, gallery = false, liked = false, onToggleLike }
       <div className="card-copy">
         <div className="card-meta">
           <span className="category">{item.category}</span>
+          {isWonkwang(item) && <WonkwangMark />}
           {!gallery && <span>{item.organizer}</span>}
         </div>
         <h3>{gallery ? (
@@ -155,7 +175,9 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"gallery" | "calendar">("gallery");
   const [audience, setAudience] = useState<(typeof audienceOptions)[number]>("전체 대상");
-  const [category, setCategory] = useState<(typeof categoryOptions)[number]>("전체 분야");
+  // 분야는 체크박스로 여러 개를 고르고, 고른 것이 없으면 '전체 분야'로 동작한다.
+  const [categoryPicks, setCategoryPicks] = useState<string[]>([]);
+  const [wonkwangOnly, setWonkwangOnly] = useState(false);
   const [status, setStatus] = useState<(typeof statuses)[number]>("전체");
   const [sort, setSort] = useState("latest");
   const [selectedDay, setSelectedDay] = useState(today);
@@ -201,7 +223,7 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
   const term = query.normalize("NFKC").trim().toLocaleLowerCase("ko");
   // 분야 필터: '전체 분야'에서는 교육 분류도 포함해 마감 후 7일이 지난 공고만 빼고,
   // 분야를 고르면 그 분야만 좁혀 본다(lib/contests.ts의 순수 함수). 데이터는 지우지 않고 화면에서만 감춘다.
-  const visible = browsableContests(contests, category, now).filter((item) => {
+  const visible = browsableContests(contests, categoryPicks, now, { wonkwangOnly }).filter((item) => {
     const searchable = [item.title, item.organizer, item.category, item.eligibility, item.summary, item.note]
       .join(" ").normalize("NFKC").toLocaleLowerCase("ko");
     return searchable.includes(term) && (audience === "전체 대상" || item.audiences.includes(audience)) &&
@@ -233,16 +255,39 @@ export function Board({ contests, nowIso, readFailed }: { contests: Contest[]; n
       Number(contestStatus(a, now) === "마감") - Number(contestStatus(b, now) === "마감") ||
       deadlineTime(a.endsAt) - deadlineTime(b.endsAt))
     : visible;
-  // 분야·대상·상태·정렬을 한 줄로 모은 툴바. 기본값이 아닌 필터는 노란 테두리로 표시한다.
+  // 분야는 체크박스로 여러 개를 고르고 '원광대'는 그 선택과 AND로 묶는다.
+  // 대상·상태·정렬은 select로 남겨 툴바가 두 줄을 넘지 않게 한다. 기본값이 아닌 필터는 강조색으로 표시한다.
+  const categoryCount = categoryPicks.length;
+  const categoryFiltered = categoryCount > 0 || wonkwangOnly;
+  function toggleCategory(value: string) {
+    setCategoryPicks((current) => current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value]);
+  }
   const filterBar = (
     <div className="filters" role="group" aria-label="공고 필터">
-      <label className="filter-field">
-        <span className="filter-field-label">분야</span>
-        <select aria-label="공모 분야" data-active={category !== "전체 분야"}
-          value={category} onChange={(event) => setCategory(event.target.value as (typeof categoryOptions)[number])}>
-          {categoryOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-        </select>
+      <div className="filter-chips" role="group" aria-labelledby="category-filter-label">
+        <span className="filter-field-label" id="category-filter-label">
+          분야{categoryCount > 0 && <span className="filter-count">{categoryCount}개</span>}
+        </span>
+        {categories.map((option) => (
+          <label key={option} className="chip">
+            <input type="checkbox" checked={categoryPicks.includes(option)} onChange={() => toggleCategory(option)} />
+            <span className="chip-label">{option}</span>
+          </label>
+        ))}
+      </div>
+      <label className="chip chip-wonkwang" title="원광대학교가 주최·주관한 공고만 봅니다">
+        <input type="checkbox" checked={wonkwangOnly} onChange={(event) => setWonkwangOnly(event.target.checked)} />
+        <span className="chip-label"><WonkwangCap /> 원광대</span>
       </label>
+      {categoryFiltered && (
+        <button type="button" className="filter-reset"
+          onClick={() => { setCategoryPicks([]); setWonkwangOnly(false); }}>선택 해제</button>
+      )}
+      <span className="sr-only" aria-live="polite">
+        {categoryCount > 0 ? `분야 ${categoryCount}개 선택` : "분야 전체"}{wonkwangOnly ? ", 원광대만 보기" : ""}
+      </span>
       <label className="filter-field">
         <span className="filter-field-label">대상</span>
         <select aria-label="참가 대상" data-active={audience !== "전체 대상"}

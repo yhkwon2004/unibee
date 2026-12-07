@@ -13,6 +13,10 @@
   --focus: #806000;
   --input-line: #909187;
   --danger: #962f26;
+  /* 원광대학교 표시: 학교 이미지 대신 학교 색(짙은 갈색·금색) 배지를 쓴다. */
+  --wku-brown: #4b2e14;
+  --wku-gold: #b8862b;
+  --wku-wash: #fbf4e3;
 }
 
 * { box-sizing: border-box; }
@@ -59,12 +63,28 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .board { min-width: 0; margin-block: 37px 52px; }
 .board-title { margin: 0 0 23px; font-size: clamp(29px, 3.2vw, 43px); letter-spacing: -.065em; line-height: 1.18; font-weight: 830; }
 .board-notice { margin-block: 0 16px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 10px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
 .filter-field { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-.filter-field-label { color: var(--muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
+.filter-field-label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
 .filter-field select { min-height: 44px; padding: 3px 9px; border: 1px solid var(--input-line); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 720; }
 .filter-field select:hover { border-color: var(--ink); }
 .filter-field select[data-active="true"] { border-color: var(--honey-line); background-color: var(--honey-wash); }
+.filter-count { display: inline-flex; align-items: center; min-height: 19px; padding: 1px 6px; border: 1px solid var(--honey-line); border-radius: 999px; background: var(--honey-wash); color: var(--honey-ink); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+/* 분야·원광대는 실제 체크박스를 작은 칩처럼 보이게 하고 터치 영역은 44px로 둔다. */
+.filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1px; min-width: 0; margin-right: 1px; }
+.chip { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; cursor: pointer; }
+.chip input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.chip-label { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 720; white-space: nowrap; transition: background-color .12s, border-color .12s, color .12s; }
+.chip:hover .chip-label { border-color: var(--input-line); color: var(--ink); }
+.chip input:checked + .chip-label { border-color: var(--honey-line); background: var(--honey-wash); color: var(--ink); font-weight: 800; }
+.chip:not(.chip-wonkwang) input:checked + .chip-label::before { content: "✓"; font-size: 11px; line-height: 1; }
+.chip input:focus-visible + .chip-label { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chip-wonkwang .chip-label { border-color: var(--wku-gold); background: var(--wku-wash); color: var(--wku-brown); font-weight: 780; }
+.chip-wonkwang input:checked + .chip-label { border-color: var(--wku-brown); background: var(--wku-brown); color: var(--wku-wash); }
+.filter-reset { min-height: 44px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.filter-reset:hover { color: var(--ink); }
+.wku-mark { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px 2px 4px; border: 1px solid var(--wku-gold); border-radius: 5px; background: var(--wku-wash); color: var(--wku-brown); font-size: 11px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.wku-mark svg { flex: none; }
 
 .board-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(276px, 324px); gap: 21px; align-items: start; }
 .calendar { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 4px 18px #1923380a; }
@@ -279,8 +299,13 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .header-action { padding-inline: 8px; font-size: 12px; }
   .manage-field-row { grid-template-columns: minmax(0, 1fr); }
   .board-title { margin-bottom: 14px; }
-  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; margin-bottom: 10px; }
   .filter-field select { flex: 1 1 auto; min-width: 0; width: 100%; }
+  .filter-chips { grid-column: 1 / -1; gap: 0 0; margin-right: 0; }
+  .chip { padding: 0 1px; }
+  .chip-label { padding: 5px 7px; font-size: 12.5px; }
+  .filter-chips .chip:not(.chip-wonkwang) .chip-label { padding-inline: 6px; }
+  .filter-reset { justify-self: start; }
   .board-grid { gap: 13px; }
   .calendar { border-radius: 14px; }
   .calendar-toolbar { padding: 12px 9px 5px; }
@@ -307,6 +332,8 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   .calendar-grid [aria-selected="true"] .calendar-day { outline: 2px solid Highlight; outline-offset: -2px; }
   .calendar-day:focus-visible { outline: 3px dashed Highlight; outline-offset: -6px; }
   .calendar-grid .calendar-day[aria-current="date"] .day-number { border: 1px solid CanvasText; }
-  .view-nav button[aria-pressed="true"], .filter-field select[data-active="true"] { border-color: Highlight; }
+  .view-nav button[aria-pressed="true"], .filter-field select[data-active="true"], .chip input:checked + .chip-label { border-color: Highlight; }
+  .chip input:focus-visible + .chip-label { outline: 3px dashed Highlight; outline-offset: 2px; }
+  .wku-mark { border-color: CanvasText; }
   .like-button[data-liked="true"] { border-color: Highlight; }
 }

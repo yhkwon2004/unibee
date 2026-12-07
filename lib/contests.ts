@@ -96,8 +96,23 @@ export function daysUntil(endsAt: string, now: Date) {
 
 /** 마감 후 이만큼(일)이 지난 공고는 화면에서 감춘다. */
 export const archiveGraceDays = 7;
+/** 분야 필터에서 아무것도 고르지 않았을 때를 가리키는 값. */
+export const allCategories = "전체 분야";
 /** 분야 필터에서 따로 좁혀 볼 수 있는 분류(기본 '전체 분야' 목록에도 함께 보인다). */
 export const educationCategory = "교육";
+
+/**
+ * 원광대학교가 주최·주관한 공고인지. 주최기관 이름에 '원광대'가 들어 있거나
+ * 원문·신청 주소가 wku.ac.kr(하위 도메인 포함)이면 그렇게 본다.
+ */
+export function isWonkwang(contest: { organizer?: string; url?: string; applyUrl?: string }) {
+  if (contest.organizer?.includes("원광대")) return true;
+  return [contest.url, contest.applyUrl].some((value) => {
+    if (!value || !URL.canParse(value)) return false;
+    const host = new URL(value).hostname.toLowerCase().replace(/\.$/, "");
+    return host === "wku.ac.kr" || host.endsWith(".wku.ac.kr");
+  });
+}
 
 export function isEducation(contest: Pick<Contest, "category">) {
   return contest.category === educationCategory;
@@ -119,16 +134,27 @@ export function defaultBrowsable(contest: Pick<Contest, "endsAt">, now: Date) {
   return !isArchived(contest, now);
 }
 
+/** 체크박스로 고른 분야 목록. '전체 분야'와 빈 값은 선택에서 뺀다. */
+export function pickedCategories(filter: string | readonly string[]): string[] {
+  const values = typeof filter === "string" ? [filter] : filter;
+  return [...new Set(values)].filter((value) => value !== allCategories && value.trim() !== "");
+}
+
 /**
  * 분야 필터에 맞춘 화면 노출 목록. 모든 분야에서 마감 후 7일이 지난 공고는 빠지고,
- * '전체 분야'에서는 모든 분류(교육 포함)가 보이며, 분야를 고르면 그 분야만 남는다.
+ * 분야를 고르지 않으면 모든 분류(교육 포함)가, 여러 개를 고르면 그 분야들이 모두 남는다.
+ * 원광대만 보기(wonkwangOnly)는 분야 선택과 AND로 묶인다.
  */
-export function browsableContests<T extends Pick<Contest, "category" | "endsAt">>(
-  contests: T[], category: string, now: Date,
+export function browsableContests<T extends Pick<Contest, "category" | "endsAt"> & {
+  organizer?: string; url?: string; applyUrl?: string;
+}>(
+  contests: T[], filter: string | readonly string[], now: Date, options: { wonkwangOnly?: boolean } = {},
 ): T[] {
-  return contests.filter((item) => category === "전체 분야"
-    ? defaultBrowsable(item, now)
-    : item.category === category && !isArchived(item, now));
+  const picked = new Set(pickedCategories(filter));
+  const wonkwangOnly = options.wonkwangOnly === true;
+  return contests.filter((item) => defaultBrowsable(item, now) &&
+    (picked.size === 0 || picked.has(item.category)) &&
+    (!wonkwangOnly || isWonkwang(item)));
 }
 
 /** 좋아요(관심) 표시를 브라우저에 보관하는 localStorage 키. 서버에는 쓰지 않는다. */

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
-import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, snapshotSchema, supplementarySchema } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -208,6 +208,60 @@ test("저장된 좋아요 목록은 깨진 값을 버리고 중복을 없앤다"
   assert.deepEqual(parseLikeIds(null), []);
   assert.deepEqual(parseLikeIds("not json"), []);
   assert.deepEqual(parseLikeIds('{"a":1}'), []);
+});
+
+test("원광대학교 주최·주관 공고는 주최기관 이름과 wku.ac.kr 주소로 판별한다", () => {
+  // 주최기관 문자열
+  assert.equal(isWonkwang({ organizer: "원광대학교 대학혁신사업과", url: "https://linkareer.com/activity/1" }), true);
+  assert.equal(isWonkwang({ organizer: "원광대학교 공학교육혁신센터·앵커사업단", url: "https://example.com/a" }), true);
+  // 원문·신청 주소의 호스트(wku.ac.kr 하위 도메인 포함)
+  assert.equal(isWonkwang({ organizer: "주최기관", url: "https://cyber.wku.ac.kr/Cyber/ComBoard/view.jsp?cid=1" }), true);
+  assert.equal(isWonkwang({ organizer: "대학일자리플러스센터", applyUrl: "https://w-job.wku.ac.kr/prog/view.do?sId=442" }), true);
+  assert.equal(isWonkwang({ organizer: "주최기관", url: "https://wku.ac.kr/notice" }), true);
+  // 원광대가 아닌 기관·비슷한 이름의 호스트
+  assert.equal(isWonkwang({ organizer: "한국정보통신기술협회", url: "https://edu.tta.or.kr/edu/view.do" }), false);
+  assert.equal(isWonkwang({ organizer: "주최기관", url: "https://notwku.ac.kr/x" }), false);
+  assert.equal(isWonkwang({ organizer: "주최기관", url: "https://wku.ac.kr.evil.example/x" }), false);
+});
+
+test("분야를 여러 개 고르면 고른 분야만 합집합으로 남고, 고르지 않으면 전체 분야다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const open = seed.find((item) => item.id === "krihs-397244")!;
+  const items = ["기획·아이디어", "데이터·IT", "영상·디자인", "교육"].map((category, index) =>
+    ({ ...open, id: `pick-${index}`, category: category as (typeof open)["category"], endsAt: "2026-12-20" }));
+  assert.deepEqual(browsableContests(items, ["기획·아이디어", "데이터·IT"], now).map(({ id }) => id), ["pick-0", "pick-1"]);
+  assert.deepEqual(browsableContests(items, ["교육"], now).map(({ id }) => id), ["pick-3"]);
+  // 선택이 없거나 '전체 분야'면 모든 분야가 보인다.
+  assert.equal(browsableContests(items, [], now).length, 4);
+  assert.equal(browsableContests(items, ["전체 분야"], now).length, 4);
+  // 고른 분야라도 마감 후 7일이 지난 공고는 감춘다.
+  const old = { ...items[0], id: "pick-old", endsAt: "2026-11-29" };
+  assert.equal(browsableContests([old], ["기획·아이디어"], now).length, 0);
+  assert.deepEqual(pickedCategories(["데이터·IT", "데이터·IT", "전체 분야"]), ["데이터·IT"]);
+});
+
+test("원광대 필터는 다른 분야 선택과 AND로 묶인다", () => {
+  const now = new Date("2026-12-07T19:00:00+09:00");
+  const open = seed.find((item) => item.id === "krihs-397244")!;
+  const wkuEducation = { ...open, id: "wku-education", category: "교육" as const, endsAt: "2026-12-20",
+    organizer: "원광대학교 생명교양교육원", url: "https://cyber.wku.ac.kr/Cyber/ComBoard/view.jsp?cid=1" };
+  const otherEducation = { ...open, id: "other-education", category: "교육" as const, endsAt: "2026-12-20",
+    organizer: "TTA 아카데미", url: "https://edu.tta.or.kr/edu/educationWebView.do" };
+  const wkuContest = { ...open, id: "wku-contest", category: "데이터·IT" as const, endsAt: "2026-12-21",
+    organizer: "원광대학교", url: "https://linkareer.com/activity/1" };
+  const all = [wkuEducation, otherEducation, wkuContest];
+  // 원광대만: 원광대교육 + 원광대공모전
+  assert.deepEqual(browsableContests(all, [], now, { wonkwangOnly: true }).map(({ id }) => id),
+    ["wku-education", "wku-contest"]);
+  // 교육 + 원광대 = 원광대 교육만(AND)
+  assert.deepEqual(browsableContests(all, ["교육"], now, { wonkwangOnly: true }).map(({ id }) => id),
+    ["wku-education"]);
+  // 분야만 고르면 원광대 여부와 관계없이 그 분야 전체
+  assert.deepEqual(browsableContests(all, ["교육"], now).map(({ id }) => id),
+    ["wku-education", "other-education"]);
+  // 캘린더도 같은 함수로 걸러지므로 좋아요 목록과 AND로 겹친다.
+  assert.deepEqual(likedContests(browsableContests(all, [], now, { wonkwangOnly: true }), ["wku-contest", "other-education"])
+    .map(({ id }) => id), ["wku-contest"]);
 });
 
 test("분야 필터에서 '교육'을 고르면 교육 항목만 남는다", () => {
