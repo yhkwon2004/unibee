@@ -270,6 +270,7 @@
   {
     "id": "wku-genai-intensive-2026",
     "title": "재학생 대상 생성형 AI 활용 심화 교육 프로그램",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-genai-intensive-2026.jpg",
     "organizer": "원광대학교 대학혁신사업과",
     "category": "교육",
     "audiences": ["대학생"],
@@ -284,7 +285,7 @@
   {
     "id": "wku-learning-strategy-lecture-2026",
     "title": "(온라인 학습법 특강) 성공적인 시험 대비 학습전략 - 집중과 환경을 활용한 학습",
-    "posterUrl": "https://cyberimg.wku.ac.kr/ComBoard/img/upload/1115983888724/1115985252888/2026/12/1796631065294/org/oht.jpg",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-learning-strategy-lecture-2026.jpg",
     "organizer": "원광대학교 교수학습개발센터",
     "category": "교육",
     "audiences": ["대학생"],
@@ -299,6 +300,7 @@
   {
     "id": "wku-cover-letter-class-2026",
     "title": "놀면 뭐하니? 자기소개서 완전 정복 - 작성법부터 첨삭까지 특강",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-cover-letter-class-2026.jpg",
     "organizer": "원광대학교 생명교양교육원 의사소통센터",
     "category": "교육",
     "audiences": ["대학생"],
@@ -313,6 +315,7 @@
   {
     "id": "wku-coffee-mentoring-2026",
     "title": "커피 한잔 할래요? 커피 드롭 원데이 클래스 (소규모 멘토링)",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-coffee-mentoring-2026.png",
     "organizer": "원광대학교 생명교양교육원 의사소통센터",
     "category": "교육",
     "audiences": ["대학생"],
@@ -327,6 +330,7 @@
   {
     "id": "wku-antigravity-gemini-webdev-2026",
     "title": "안티그라비티 IDE와 제미나이 AI를 활용한 웹개발 과정",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-antigravity-gemini-webdev-2026.jpg",
     "organizer": "원광대학교 대학일자리플러스센터",
     "category": "교육",
     "audiences": ["대학생", "일반인"],
