@@ -744,5 +744,24 @@
     "endsAt": "2027-01-10T23:59:00",
     "url": "https://aigc.adobaro.com/events",
     "note": "작품에 adobaRo AIGC Studio로 만든 장면이 반드시 들어가야 하고, 제작과 제출은 PC에서만 됩니다."
+  },
+  {
+    "id": "apple-developer-academy-6",
+    "title": "2027년도 Apple 디벨로퍼 아카데미 6기 일반 전형 모집",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/apple-developer-academy-6.jpg",
+    "organizer": "POSTECH · Apple Developer Academy",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "2027년 3월 1일 기준 만 19세 이상 해외여행 결격사유 없는 누구나(전공·경력 무관).",
+    "summary": "9개월간(2027.3~12) 포항 POSTECH에서 진행되는 전액 장학 앱 개발·디자인·비즈니스 실전 프로젝트 교육입니다. 매월 세후 110만 원 학습지원장학금과 Apple 장비 무상 대여가 지원되며, 접수는 12월 9일 13:00까지입니다.",
+    "startsAt": "2026-05-14",
+    "endsAt": "2026-12-09T13:00:00",
+    "url": "https://developeracademy.postech.ac.kr/apply/cohort2027-pb",
+    "applyUrl": "https://developeracademy.postech.ac.kr/apply/cohort2027-pb",
+    "note": "교육 장소: 경상북도 포항(POSTECH C5) 오프라인. 일반 전형은 12월 9일 13시 마감 후 12월 11~13일 온라인 테스트가 진행됩니다."
   }
 ]
