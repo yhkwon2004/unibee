@@ -118,6 +118,24 @@ export function isEducation(contest: Pick<Contest, "category">) {
   return contest.category === educationCategory;
 }
 
+/** 포스터 자리표시자가 쓰는 색조. 분야마다 다른 색조를 배정해 카드가 한눈에 구분되게 한다. */
+export const posterTones = ["amber", "slate", "gold", "paper"] as const;
+export type PosterTone = (typeof posterTones)[number];
+const categoryTones: Record<string, PosterTone> = {
+  "기획·아이디어": "amber",
+  "데이터·IT": "slate",
+  "영상·디자인": "gold",
+  "학술·논문": "paper",
+  "인문·사회": "gold",
+  "기타": "slate",
+  "교육": "amber",
+};
+
+/** 분야 이름에 맞는 자리표시자 색조. 새 분야가 생겼을 때는 중립 색조로 둔다. */
+export function posterTone(category: string): PosterTone {
+  return categoryTones[category] ?? "paper";
+}
+
 /**
  * 마감일로부터 7일이 지난(8일째인) 공고인지. 마감 당일부터 7일째까지는 그대로 보인다.
  * 감춤은 화면에서만 하고 data/contests.json 같은 데이터 행은 지우지 않는다(서버리스에서 쓰기 불가, 기록 보존).

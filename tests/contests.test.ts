@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
-import { browsableContests, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, snapshotSchema, supplementarySchema } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -273,4 +273,13 @@ test("분야 필터에서 '교육'을 고르면 교육 항목만 남는다", () 
   const educationList = browsableContests([contest, educationOpen], "교육", now).map(({ id }) => id);
   assert.deepEqual(educationList, [educationOpen.id]);
   assert.equal(browsableContests([contest, educationOpen], contest.category, now).some(({ category }) => category === "교육"), false);
+});
+
+test("포스터 자리표시자는 모든 분야에 색조를 배정하고 모르는 분야는 중립 색조로 둔다", () => {
+  for (const category of categories) {
+    assert.ok(posterTones.includes(posterTone(category)), category);
+  }
+  // 분야마다 색조가 갈려 카드가 한눈에 구분된다.
+  assert.ok(new Set(categories.map((category) => posterTone(category))).size >= 3);
+  assert.equal(posterTone("새로 생긴 분야"), "paper");
 });

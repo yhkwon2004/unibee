@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { fullDayLabel, monthLabel, monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
-import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, isWonkwang, likedContests, likesStorageKey, parseLikeIds, showDate, type Contest } from "../lib/contests";
+import { audiences, browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, isWonkwang, likedContests, likesStorageKey, parseLikeIds, posterTone, showDate, type Contest } from "../lib/contests";
 import { Brand } from "./brand";
 
 const statuses = ["전체", "접수 중", "접수 예정", "마감"] as const;
@@ -37,22 +37,45 @@ function WonkwangMark() {
   );
 }
 
-function Poster({ url, title, size = "thumb" }: { url: string; title: string; size?: "thumb" | "large" | "cover" }) {
+type PosterSize = "thumb" | "large" | "cover";
+
+/**
+ * 포스터가 없거나 불러오지 못한 카드의 포스터 자리를 채운다.
+ * 분야마다 다른 부드러운 색조 위에 분야 이름을 크게, '이미지 준비 중'을 작게 적어
+ * 빈 칸이 아니라 정보가 있는 면으로 보이게 한다. 분야 이름은 바로 아래 카드에 이미 있으므로
+ * 화면 읽기 프로그램에는 준비 상태 한 줄만 알린다(장식은 aria-hidden).
+ */
+function PosterFallback({ item, size, note = "포스터 이미지 준비 중" }: {
+  item: Contest; size: PosterSize; note?: string;
+}) {
+  return (
+    <div className={`poster-fallback poster-fallback-${size}`} data-tone={posterTone(item.category)}>
+      {size !== "thumb" && <span className="poster-fallback-field" aria-hidden="true">분야</span>}
+      <span className="poster-fallback-category" aria-hidden="true">{item.category}</span>
+      {size !== "thumb" && <span className="poster-fallback-rule" aria-hidden="true" />}
+      <span className={size === "thumb" ? "sr-only" : "poster-fallback-note"}>{note}</span>
+    </div>
+  );
+}
+
+function Poster({ item, size = "thumb" }: { item: Contest; size?: PosterSize }) {
   const [failed, setFailed] = useState(false);
-  const classes = size === "thumb" ? "poster" : "poster poster-" + size;
+  const url = item.posterUrl ?? "";
   function inspectImage(image: HTMLImageElement | null) {
     if (!image?.complete) return;
     if (!image.naturalWidth) setFailed(true);
     else if (size === "cover" && image.naturalWidth > 1.55 * image.naturalHeight) image.dataset.wide = "true";
   }
-  const poster = failed ? <span>{size === "cover" ? "포스터를 불러올 수 없습니다" : "포스터 원본 ↗"}</span> : (
-    <img src={url} alt={size === "large" ? `${title} 포스터` : ""} width={size === "thumb" ? 54 : 300} height={size === "thumb" ? 72 : 390}
+  // 깨진 주소·404·외부 차단으로 이미지를 못 읽으면 같은 자리표시자로 자연스럽게 대체한다.
+  if (failed) return <PosterFallback item={item} size={size} note="포스터 이미지를 불러오지 못했습니다" />;
+  const image = (
+    <img src={url} alt={size === "large" ? `${item.title} 포스터` : ""} width={size === "thumb" ? 54 : 300} height={size === "thumb" ? 72 : 390}
       ref={inspectImage} onLoad={(event) => inspectImage(event.currentTarget)}
       loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
   );
-  if (size === "cover") return <div className={classes}>{poster}</div>;
-  return <a className={classes} href={url} target="_blank" rel="noopener noreferrer"
-    aria-label={`${title} 포스터 원본 열기`}>{poster}</a>;
+  if (size === "cover") return <div className="poster poster-cover">{image}</div>;
+  return <a className={size === "thumb" ? "poster" : "poster poster-large"} href={url} target="_blank" rel="noopener noreferrer"
+    aria-label={`${item.title} 포스터 원본 열기`}>{image}</a>;
 }
 
 function LikeButton({ item, liked, onToggle, overlay = false }: {
@@ -94,7 +117,9 @@ function ContestCard({ item, now, gallery = false, liked = false, onToggleLike }
   );
   const content = (
     <div className="card-main">
-      {!gallery && item.posterUrl && <Poster key={item.posterUrl} title={item.title} url={item.posterUrl} />}
+      {!gallery && (item.posterUrl
+        ? <Poster key={item.posterUrl} item={item} />
+        : <PosterFallback item={item} size="thumb" />)}
       <div className="card-copy">
         <div className="card-meta">
           <span className="category">{item.category}</span>
@@ -118,9 +143,9 @@ function ContestCard({ item, now, gallery = false, liked = false, onToggleLike }
       {gallery ? (
         <div className="gallery-main">
           <div className="gallery-cover">
-            {item.posterUrl ? <Poster key={item.posterUrl} title={item.title} url={item.posterUrl} size="cover" /> : (
-              <div className="gallery-unavailable"><span className="image-symbol" aria-hidden="true" />포스터 미등록</div>
-            )}
+            {item.posterUrl
+              ? <Poster key={item.posterUrl} item={item} size="cover" />
+              : <PosterFallback item={item} size="cover" />}
             <LikeButton item={item} liked={liked} onToggle={onToggleLike} overlay />
             <div className={`cover-deadline ${tone}`}>
               <span className="cover-deadline-label">{deadlineLabel(item, now)}</span>
@@ -145,7 +170,7 @@ function ContestCard({ item, now, gallery = false, liked = false, onToggleLike }
       <details className="contest-details">
         <summary>공고 상세</summary>
         <div className="detail-body">
-          {item.posterUrl && !gallery && <Poster key={item.posterUrl} title={item.title} url={item.posterUrl} size="large" />}
+          {item.posterUrl && !gallery && <Poster key={item.posterUrl} item={item} size="large" />}
           {item.summary && <p>{item.summary}</p>}
           {item.note && <p className="contest-note"><strong>추가 안내</strong>{item.note}</p>}
           <dl>
