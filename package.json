@@ -1,0 +1,31 @@
+{
+  "name": "contest-radar",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test tests/contests.test.ts",
+    "typecheck": "tsc --noEmit",
+    "refresh": "tsx scripts/refresh.ts"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.4.0",
+    "cheerio": "1.2.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

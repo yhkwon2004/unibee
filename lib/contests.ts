@@ -1,0 +1,131 @@
+import { z } from "zod";
+
+export const audiences = ["대학생", "대학원생", "일반인"] as const;
+export const categories = ["기획·아이디어", "데이터·IT", "영상·디자인", "학술·논문", "인문·사회", "기타"] as const;
+export const sourceIds = ["korea", "krihs"] as const;
+export const materialExtensions = ["pdf", "hwp", "hwpx", "docx", "xlsx", "pptx", "jpg", "jpeg", "png", "zip"] as const;
+export const materialKeyPattern = new RegExp("^[a-f0-9]{64}\\.(" + materialExtensions.join("|") + ")$");
+export const materialRoutePrefix = "/api/materials/";
+export const materialMaxBytes = 3 * 1024 * 1024;
+export const maxPickleBytes = 64 * 1024;
+
+const date = z.iso.date();
+const kstDate = z.union([date, z.iso.datetime({ local: true }).refine((value) => !value.endsWith("Z"))]);
+const link = z.httpUrl().max(2048).refine((value) => {
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  return !url.username && !url.password;
+});
+
+export const posterLink = link.refine((value) => value.startsWith("https://"), "포스터에는 HTTPS 이미지 주소가 필요합니다.");
+const materialLink = z.union([link, z.string().refine((value) =>
+  value.startsWith(materialRoutePrefix) && materialKeyPattern.test(value.slice(materialRoutePrefix.length)))]);
+export const supplementarySchema = z.object({
+  eligibility: z.string().trim().min(1).max(240).optional(),
+  summary: z.string().trim().min(1).max(1500).optional(),
+  note: z.string().trim().min(1).max(1500).optional(),
+  applyUrl: link.optional(),
+  posterUrl: posterLink.optional(),
+  attachments: z.array(z.object({ label: z.string().trim().min(1).max(180), url: materialLink })).max(12).optional(),
+});
+
+const contestFields = supplementarySchema.extend({
+  id: z.string().min(1).max(140).regex(/^[a-z0-9-]+$/),
+  title: z.string().trim().min(1).max(220),
+  organizer: z.string().trim().min(1).max(160),
+  category: z.enum(categories),
+  audiences: z.array(z.enum(audiences)).max(3),
+  publishedOn: date.optional(),
+  startsAt: kstDate.optional(),
+  endsAt: kstDate,
+  url: link,
+  attachments: supplementarySchema.shape.attachments.default([]),
+  source: z.enum(sourceIds).optional(),
+});
+
+const validSchedule = (contest: { startsAt?: string; endsAt: string }) =>
+  !contest.startsAt || deadlineTime(contest.startsAt, false) <= deadlineTime(contest.endsAt);
+const scheduleIssue = {
+  path: ["endsAt"],
+  message: "The deadline must be on or after the start.",
+};
+
+export const contestSchema = contestFields.refine(validSchedule, scheduleIssue);
+export const pickleContestSchema = contestFields.omit({ id: true, source: true }).extend({
+  category: contestFields.shape.category.optional(),
+  audiences: contestFields.shape.audiences.optional(),
+  attachments: supplementarySchema.shape.attachments,
+}).strict().refine(validSchedule, scheduleIssue);
+
+export type Contest = z.infer<typeof contestSchema>;
+export type Audience = (typeof audiences)[number];
+export type SourceId = (typeof sourceIds)[number];
+
+export const snapshotSchema = z.object({
+  contests: z.array(contestSchema),
+  checkedAt: z.partialRecord(z.enum(sourceIds), z.iso.datetime()),
+  pickleContests: z.array(contestSchema).default([]),
+  supplements: z.record(z.string().regex(/^[a-f0-9]{32}$/), supplementarySchema).default({}),
+  pickleImportedAt: z.iso.datetime().optional(),
+});
+
+export type Snapshot = z.infer<typeof snapshotSchema>;
+export const emptySnapshot = snapshotSchema.parse({ contests: [], checkedAt: {} });
+
+const DAY_MS = 86_400_000;
+const koreanDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" });
+
+export function dateInKorea(now: Date) {
+  return koreanDay.format(now);
+}
+
+export function deadlineTime(value: string, end = true) {
+  const local = value.length === 10 ? `${value}T${end ? "23:59:59.999" : "00:00:00"}` : value;
+  return Date.parse(`${local}+09:00`);
+}
+
+export function contestStatus(contest: Contest, now: Date) {
+  if (now.getTime() > deadlineTime(contest.endsAt)) return "마감";
+  if (contest.startsAt && now.getTime() < deadlineTime(contest.startsAt, false)) return "접수 예정";
+  return "접수 중";
+}
+
+export function daysUntil(endsAt: string, now: Date) {
+  return (Date.parse(endsAt.slice(0, 10)) - Date.parse(dateInKorea(now))) / DAY_MS;
+}
+
+export function showDate(value: string) {
+  const [day, time] = value.split("T");
+  const clock = time?.endsWith(":00") ? time.slice(0, 5) : time;
+  return day.replaceAll("-", ".") + (clock ? ` ${clock}` : "");
+}
+
+export function latestFirst(a: Contest, b: Contest) {
+  const aDay = a.publishedOn ?? a.startsAt?.slice(0, 10) ?? "";
+  const bDay = b.publishedOn ?? b.startsAt?.slice(0, 10) ?? "";
+  return bDay.localeCompare(aDay) ||
+    Number(Boolean(b.publishedOn)) - Number(Boolean(a.publishedOn)) ||
+    (b.startsAt ?? "").localeCompare(a.startsAt ?? "") ||
+    a.title.localeCompare(b.title, "ko");
+}
+
+export function combineContests(curated: Contest[], collected: Contest[]) {
+  const records = new Map(collected.map((item) => [item.id, item]));
+  for (const item of curated) {
+    const current = records.get(item.id);
+    records.set(item.id, current ? {
+      ...current,
+      ...item,
+      startsAt: mergeSchedule(item.startsAt, current.startsAt),
+      endsAt: mergeSchedule(item.endsAt, current.endsAt) ?? item.endsAt,
+      attachments: item.attachments.length ? item.attachments : current.attachments,
+    } : item);
+  }
+  return [...records.values()].sort(latestFirst);
+}
+
+function mergeSchedule(curated?: string, current?: string) {
+  if (!current) return curated;
+  if (current.length === 10 && current === curated?.slice(0, 10)) return curated;
+  return current;
+}

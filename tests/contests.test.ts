@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { load } from "cheerio";
+import curated from "../data/contests.json";
+import { combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, materialRoutePrefix, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { allowedMaterial, selectedMaterial } from "../lib/materials";
+import { createManagerSession, validManagerSession } from "../lib/auth";
+import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
+import { contestKey, mergePickle, parsePicklePayload, visibleContests } from "../lib/pickle";
+import { mergeRefresh } from "../lib/refresh";
+import { parseKorea, parseKrihsList } from "../lib/sources";
+
+const seed = contestSchema.array().parse(curated);
+
+test("자료 첨부는 지원 형식과 고정된 공개 다운로드 경로를 검증한다", () => {
+  assert.equal(allowedMaterial("신청서.PDF", new TextEncoder().encode("%PDF-1.7")), "pdf");
+  assert.equal(allowedMaterial("신청서.pdf", new TextEncoder().encode("<html>")), undefined);
+  assert.equal(allowedMaterial("신청서.exe", new TextEncoder().encode("%PDF-1.7")), undefined);
+  assert.equal(supplementarySchema.safeParse({ attachments: [{ label: "신청서", url: materialRoutePrefix + "a".repeat(64) + ".pdf" }] }).success, true);
+  assert.equal(supplementarySchema.safeParse({ attachments: [{ label: "신청서", url: materialRoutePrefix + "../../manage" }] }).success, false);
+});
+
+test("첨부를 생략한 폼은 파일 선택으로 처리하지 않는다", () => {
+  assert.equal(selectedMaterial(null), undefined);
+  for (const placeholder of ["", "undefined", "blob"]) {
+    assert.equal(selectedMaterial(new File([], placeholder, { type: "application/octet-stream" })), undefined);
+  }
+  const emptyNamedFile = new File([], "신청서.pdf");
+  assert.equal(selectedMaterial(emptyNamedFile), emptyNamedFile);
+  const realFile = new File(["%PDF-1.7"], "신청서.pdf");
+  assert.equal(selectedMaterial(realFile), realFile);
+});
+
+test("월간 캘린더의 주 경계와 키보드 이동은 연말과 윤년을 정확히 처리한다", () => {
+  const weeks = monthWeeks("2026-12-04");
+  assert.equal(weeks[0][0], "2026-11-29");
+  assert.equal(weeks.at(-1)?.at(-1), "2027-01-02");
+  assert.ok(weeks.every((week) => week.length === 7));
+  assert.equal(weeks.flat().filter((day) => day.startsWith("2026-12")).length, 31);
+  assert.equal(shiftDay("2026-12-31", 1), "2027-01-01");
+  assert.equal(shiftMonth("2028-01-31", 1), "2028-02-29");
+  assert.equal(shiftMonth("2027-03-31", -1), "2027-02-28");
+});
+
+test("서울 날짜와 공고의 마감 시각을 적용한다", () => {
+  const contest = seed.find((item) => item.id === "krihs-397244")!;
+  const today = new Date("2026-12-11T00:01:00+09:00");
+  assert.equal(daysUntil(contest.endsAt, today), 0);
+  assert.equal(contestStatus(contest, new Date("2026-12-11T17:59:59+09:00")), "접수 중");
+  assert.equal(contestStatus(contest, new Date("2026-12-11T18:00:01+09:00")), "마감");
+  assert.equal(contestStatus(contest, new Date("2026-12-02T23:59:59+09:00")), "접수 예정");
+  assert.equal(contestStatus({ ...contest, endsAt: "2026-12-11" }, new Date("2026-12-11T23:59:59+09:00")), "접수 중");
+  assert.equal(contestSchema.safeParse({ ...contest, endsAt: "2026-12-01" }).success, false);
+});
+
+test("정책브리핑은 확정되지 않은 참가 대상을 채우지 않으며 원문 주소로 중복을 막는다", () => {
+  const page = load(`<div class="list_type event"><ul><li><a href="https://smartcity-ai.kr/?utm_source=korea">
+    <span class="thumb"><img src="/example-poster.jpg"></span>
+    <span class="text"><strong>[국토교통부] 시범도시 AI 공모전</strong>
+    <span class="source">기간 : 2026.11.16 ~ 2026.12.14</span></span>
+  </a></li></ul></div>`);
+  const fetched = parseKorea(page);
+  assert.equal(fetched.length, 1);
+  assert.deepEqual(fetched[0].audiences, []);
+  assert.equal(fetched[0].posterUrl, "https://www.korea.kr/example-poster.jpg");
+  const combined = combineContests(seed, fetched);
+  assert.equal(combined.length, seed.length);
+  assert.equal(combined.find((item) => item.id === fetched[0].id)?.endsAt, "2026-12-14T18:00:00");
+  assert.equal(combined[0].id, "db-insurance-finance-17");
+  assert.equal(combined[1].id, "krihs-397244");
+  const newlyCollected = { ...fetched[0], id: "new-contest", startsAt: "2026-12-04" };
+  assert.equal(combineContests(seed, [newlyCollected])[0].id, "new-contest");
+});
+
+test("피클 공고는 원문 주소로 갱신하고 관리 화면에서 보완한 내용을 유지한다", () => {
+  const oldSnapshot = snapshotSchema.parse({ contests: [], checkedAt: {} });
+  const url = "https://example.com/contest";
+  const now = new Date("2026-12-04T00:00:00Z");
+  const original = { title: "피클에서 받은 공고", organizer: "주최기관", url, endsAt: "2026-12-30" };
+  const pickup = parsePicklePayload({ contests: [{ ...original, posterUrl: "https://example.com/poster.png" }] });
+  const initial = mergePickle(oldSnapshot, pickup, now);
+  const edited = {
+    ...initial,
+    supplements: { [contestKey(url)]: { note: "운영자가 추가한 안내", posterUrl: "https://example.com/corrected.png" } },
+  };
+  const later = parsePicklePayload([{ ...original, url: `${url}/?utm_medium=link#top`, endsAt: "2026-12-31", summary: "피클 새 내용" }]);
+  const latest = mergePickle(edited, later, now);
+  assert.equal(latest.pickleContests.length, 1);
+  assert.equal(latest.pickleContests[0].posterUrl, "https://example.com/poster.png");
+  const refreshed = mergeRefresh(latest, { korea: [] }, now);
+  const displayed = visibleContests(refreshed).find(({ id }) => id.startsWith("pickle-"))!;
+  assert.equal(displayed.endsAt, "2026-12-31");
+  assert.equal(displayed.posterUrl, "https://example.com/corrected.png");
+  assert.equal(displayed.summary, "피클 새 내용");
+  assert.equal(displayed.note, "운영자가 추가한 안내");
+  assert.throws(() => parsePicklePayload([{ ...original, posterUrl: "javascript:alert(1)" }]));
+});
+
+test("기존 공고와 원문이 같은 피클 항목은 새 카드 대신 기존 공고의 빈 필드를 보완한다", () => {
+  const known = seed.find(({ id }) => id === "korea-7329311fe930b527")!;
+  const batch = parsePicklePayload([{ title: "다른 제목", organizer: known.organizer, url: known.url,
+    endsAt: known.endsAt, posterUrl: "https://example.com/db-poster.png" }]);
+  const snapshot = mergePickle(emptySnapshot, batch, new Date());
+  const contests = visibleContests(snapshot);
+  assert.equal(contests.length, seed.length);
+  assert.equal(contests.find(({ id }) => id === known.id)?.posterUrl, "https://example.com/db-poster.png");
+});
+
+test("관리 세션은 잘못된 서명과 변경된 관리 키를 거부한다", () => {
+  const key = "local-qa-test-key";
+  const session = createManagerSession(key);
+  assert.equal(validManagerSession(key, session), true);
+  assert.equal(validManagerSession("changed", session), false);
+  assert.equal(validManagerSession(key, session.replace(/^\d+/, "1000000000")), false);
+});
+
+test("국토연구원 목록에서 사용자 대상과 기간을 가져온다", () => {
+  const page = load(`<div class="competition"><ul class="c_list"><li><div class="c_txt">
+    <a href="/board.es?list_no=397244"><h3 class="tit">데이터 스토리 챌린지</h3><ul>
+      <li><strong>응모기간</strong><span>2026-12-03 ~ 2026-12-11</span></li>
+      <li><strong>응모대상</strong><span>전 국민 누구나(개인)</span></li>
+    </ul></a></div></li></ul></div>`);
+  const [item] = parseKrihsList(page);
+  assert.deepEqual(item.audiences, ["대학생", "대학원생", "일반인"]);
+  assert.equal(item.endsAt, "2026-12-11");
+  assert.equal(item.id, "krihs-397244");
+});
+
+test("갱신을 반복해도 기존 공고를 중복 추가하지 않고 새 마감일을 반영한다", () => {
+  const now = new Date("2026-12-04T00:00:00Z");
+  const item = seed.find((entry) => entry.source === "krihs")!;
+  const first = mergeRefresh(emptySnapshot, { krihs: [item] }, now);
+  const updated = { ...item, endsAt: "2026-12-15" };
+  const merged = mergeRefresh(first, { krihs: [updated] }, new Date("2026-12-05T00:00:00Z"));
+  const combined = combineContests(seed, merged.contests);
+  assert.equal(merged.contests.length, 1);
+  assert.equal(combined.find((entry) => entry.id === item.id)?.endsAt, "2026-12-15");
+  assert.equal(mergeRefresh(merged, { korea: [] }, new Date("2026-12-06T00:00:00Z")).contests.length, 1);
+  assert.deepEqual(mergeRefresh(merged, { krihs: [item] }, now), merged);
+  const earlierTime = { ...item, endsAt: "2026-12-11T12:00:00" };
+  assert.equal(combineContests([item], [earlierTime])[0].endsAt, "2026-12-11T12:00:00");
+});

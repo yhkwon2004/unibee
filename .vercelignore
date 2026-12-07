@@ -1,0 +1,9 @@
+.git/
+.next/
+.vercel/
+.env*
+node_modules/
+data/.snapshot*.json
+data/.materials/
+*.tsbuildinfo
+next-env.d.ts
