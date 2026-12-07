@@ -763,5 +763,94 @@
     "url": "https://developeracademy.postech.ac.kr/apply/cohort2027-pb",
     "applyUrl": "https://developeracademy.postech.ac.kr/apply/cohort2027-pb",
     "note": "교육 장소: 경상북도 포항(POSTECH C5) 오프라인. 일반 전형은 12월 9일 13시 마감 후 12월 11~13일 온라인 테스트가 진행됩니다."
+  },
+  {
+    "id": "seveneleven-photo-2026",
+    "title": "너의 곁에 세븐일레븐 사진공모전",
+    "posterUrl": "https://api.linkareer.com/attachments/1006980",
+    "organizer": "코리아세븐",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "대상 제한 없음. 직접 촬영한 세븐일레븐 점포 전경(간판 필수 노출) 사진으로 1인 최대 3점까지 출품 가능.",
+    "summary": "세븐일레븐 점포 전경 사진을 필수 태그·해시태그와 함께 인스타그램에 올린 뒤 구글폼으로 접수합니다. 총상금 150만 원 규모(1등 100만 원)이며, 접수는 12월 13일 23:59까지입니다.",
+    "startsAt": "2026-12-03",
+    "endsAt": "2026-12-13T23:59:00",
+    "url": "https://linkareer.com/activity/369713",
+    "note": "인스타그램 공개 계정 팔로우 필수, 긴 변 3,000px 이상 JPEG 원본(20MB 이하) 필요."
+  },
+  {
+    "id": "gapyeong-unnamed-space-naming-2026",
+    "title": "우리 동네 무명(無名) 공간 명칭 공모",
+    "posterUrl": "https://api.linkareer.com/attachments/1006955",
+    "organizer": "가평군",
+    "category": "아이디어·기획",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "가평군민을 포함한 대한민국 국민 누구나(1인 1건).",
+    "summary": "가평군 내 이름 없는 소규모 공공 공간(산책로·쉼터·소공원·광장·골목 등)을 발굴해 명칭과 의미를 제안하는 공모전입니다. 총상금 80만 원 규모이며 12월 14일 18:00까지 이메일·우편·방문 접수합니다.",
+    "startsAt": "2026-12-04",
+    "endsAt": "2026-12-14T18:00:00",
+    "url": "https://linkareer.com/activity/369704",
+    "note": "이메일 접수처: kkr93@korea.kr (제안서·동의서 각 1부)."
+  },
+  {
+    "id": "sbs-foundation-script-2027",
+    "title": "2027년 SBS문화재단 극본공모",
+    "posterUrl": "https://api.linkareer.com/attachments/1006946",
+    "organizer": "SBS문화재단",
+    "category": "아이디어·기획",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "기성·신인 작가 무관 누구나 참여 가능.",
+    "summary": "미니시리즈(8~16부작) 또는 2부작 단막 드라마의 시놉시스와 대본 1·2부를 공모합니다. 통합 대상 1억 원 규모이며 접수는 2027년 1월 6일 10:00 ~ 1월 18일 16:00입니다.",
+    "startsAt": "2027-01-06",
+    "endsAt": "2027-01-18T16:00:00",
+    "url": "https://linkareer.com/activity/369702",
+    "note": "아래아한글(.hwp/.hwpx) 파일로만 홈페이지 온라인 접수 가능."
+  },
+  {
+    "id": "oeeunyoung-song-festival-2026",
+    "title": "싱어송라이터 오은영 가요제",
+    "posterUrl": "https://api.linkareer.com/attachments/1006970",
+    "organizer": "싱어송라이터 오은영",
+    "category": "기타",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "순수 아마추어 누구나(선착순 총 15명).",
+    "summary": "싱어송라이터 오은영의 곡을 완곡으로 부르는 가요제입니다. 대상·금상 등 시상이 있으며 12월 31일 자정까지 참가 신청을 받습니다.",
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-31T23:59:00",
+    "url": "https://linkareer.com/activity/369708"
+  },
+  {
+    "id": "buam-intl-music-competition-13",
+    "title": "제13회 부암국제음악콩쿠르",
+    "posterUrl": "https://api.linkareer.com/attachments/1006960",
+    "organizer": "사단법인 부암아트센터",
+    "category": "기타",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "유치부 ~ 일반부 및 아마추어부(피아노·성악·관현악·타악·중주 및 앙상블).",
+    "summary": "전체 대상 상금 1,000달러 규모로 진행되는 국제 음악 콩쿠르입니다. 접수는 12월 15일까지입니다.",
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-15T23:59:00",
+    "url": "https://linkareer.com/activity/369705",
+    "note": "참가비 별도(개인 자유곡 1곡 15만 원 / 2곡 20만 원, 중주·앙상블 1인당 10만 원)."
   }
 ]
