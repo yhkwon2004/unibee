@@ -136,14 +136,19 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   align-content: center;
   justify-items: center;
   overflow: hidden;
-  background: linear-gradient(158deg, var(--ph-1), var(--ph-2));
+  background-color: var(--surface);
+  background-image: var(--ph-pattern, none), linear-gradient(158deg, var(--ph-1), var(--ph-2));
   color: var(--ph-ink);
   text-align: center;
 }
 .poster-fallback[data-tone="amber"] { --ph-1: color-mix(in srgb, var(--honey) 26%, var(--paper)); --ph-2: var(--honey-wash); --ph-ink: var(--honey-ink); --ph-accent: var(--honey-line); }
 .poster-fallback[data-tone="slate"] { --ph-1: color-mix(in srgb, var(--ink) 13%, var(--paper)); --ph-2: var(--surface); --ph-ink: var(--ink); --ph-accent: var(--input-line); }
 .poster-fallback[data-tone="gold"] { --ph-1: color-mix(in srgb, var(--wku-gold) 24%, var(--paper)); --ph-2: var(--wku-wash); --ph-ink: var(--wku-brown); --ph-accent: var(--wku-gold); }
-.poster-fallback[data-tone="paper"] { --ph-1: var(--paper); --ph-2: var(--surface); --ph-ink: var(--muted); --ph-accent: var(--line); }
+.poster-fallback[data-tone="paper"] {
+  --ph-1: var(--paper); --ph-2: var(--surface); --ph-ink: var(--ink); --ph-accent: var(--input-line);
+  /* 학슬 분야는 논문지처럼 얇은 줄을 깔아 빈 종이 대신 원고지 느낌을 준다. */
+  --ph-pattern: repeating-linear-gradient(180deg, transparent 0 26px, color-mix(in srgb, var(--line) 75%, transparent) 26px 27px);
+}
 /* 오른쪽 아래에 옅은 원 하나를 두어 빈 면이 아니라 짜인 면으로 보이게 한다. */
 .poster-fallback::after {
   content: "";
