@@ -5,7 +5,11 @@
     "posterUrl": "https://api.linkareer.com/attachments/1005904",
     "organizer": "문화출판 더하다",
     "category": "인문·사회",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "누구나 응모할 수 있습니다. 각 독서모임 소속 창작자를 우선 선정하며 독서모임이 없어도 됩니다. 미발표작이어야 합니다.",
     "summary": "문예지 《시울》이 책과 독서를 주제로 한 평론·시·소설·수필 원고를 모집합니다. 이메일로만 접수하고, 채택작은 지면에 실리며 해당 도서 2부를 받습니다(원고료 없음).",
     "startsAt": "2027-01-01",
@@ -18,7 +22,11 @@
     "posterUrl": "https://api.linkareer.com/attachments/1005941",
     "organizer": "경기도한의사회",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 개인 또는 4명 이내 팀. 3분 이내 롱폼과 1분 이내 숏폼을 모두 제출해야 수상할 수 있습니다.",
     "summary": "한의사 방문진료와 지역사회 통합돌봄 정책을 알리는 롱폼·숏폼 영상을 공모합니다. 총상금 750만 원, 대상 300만 원과 경기도의회의장상.",
     "startsAt": "2026-12-07T09:00:00",
@@ -32,7 +40,11 @@
     "posterUrl": "https://api.linkareer.com/attachments/1006068",
     "organizer": "꽃사자",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "SNS 계정이 있는 대한민국 국민 누구나(개인 또는 팀). AI 뮤직 툴로 만든 20~60초 CM송 숏폼을 본인 SNS에 전체공개로 올려야 합니다.",
     "summary": "착한전국꽃배달의 합리적인 가격과 전국 당일 직배송을 알리는 AI CM송 숏폼을 만들어 SNS에 공유하는 홍보 공모전입니다. 총상금 100만 원.",
     "startsAt": "2026-12-10T08:00:00",
@@ -46,7 +58,10 @@
     "posterUrl": "https://api.linkareer.com/attachments/1006376",
     "organizer": "쟈뎅",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "전국 대학생·대학원생. 공개 인스타그램 계정에 릴스를 올리고 필수 해시태그와 참가 신청서를 제출해야 합니다.",
     "summary": "겨울 말차 숏폼이나 말차 캐릭터 소개 숏폼을 만들어 인스타그램 릴스로 올리는 공모전입니다. 대상은 아이폰 듀오(256GB).",
     "startsAt": "2026-12-01",
@@ -60,7 +75,11 @@
     "posterUrl": "https://cdn.allforyoung.com/media/thumbnails/2026/12/07/8ac16d1686004a689dffee4cdfc2bb38.png",
     "organizer": "모두의 보스",
     "category": "기타",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대상 제한 없음. 네이버 카페 '모두의보스'에 가입해 신청서를 쓰고 '온라인 가요제' 카테고리에 노래 영상을 올리면 참여됩니다.",
     "summary": "노래 영상 한 편으로 참여하는 온라인 가요제입니다. 1등 상금 10만 원, 심사는 댓글 50%와 운영진 점수 50%로 반영됩니다.",
     "startsAt": "2026-12-01",
@@ -73,7 +92,11 @@
     "posterUrl": "https://api.linkareer.com/attachments/1005001",
     "organizer": "LangChain KR · AIFactory",
     "category": "데이터·IT",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대상 제한 없음. 개인 또는 팀. AIFactory 페이지와 Luma(luma.com/qh5j0yhv) 두 곳에서 모두 참가 신청을 마쳐야 합니다.",
     "summary": "LangChain Deep Agents로 한 사람의 업무·학습·생활을 돕는 퍼스널 AI 에이전트를 만들어 제출하는 온라인 해커톤입니다.",
     "startsAt": "2026-12-07",
@@ -87,7 +110,11 @@
     "posterUrl": "https://cdn.allforyoung.com/media/thumbnails/2026/12/04/433b222d3f03417fa4365464aebb21f1.webp",
     "organizer": "중소벤처기업부 · 중소기업기술정보진흥원",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 누구나(개인 또는 3인 이내 팀). 소재 기업의 동의 확인서가 필요하며 지역 중소기업 임직원도 응모할 수 있습니다.",
     "summary": "내 주변 중소기업의 숨은 가치를 1~2분 세로형 숏폼 영상(실사·AI)으로 소개하는 공모전입니다. 총상금 6,000만 원.",
     "startsAt": "2026-12-04",
@@ -101,7 +128,10 @@
     "posterUrl": "https://www.skku.edu/_attach/image/2026/12/FLyrOtQKEFYMTmBWgWlY.jpg",
     "organizer": "DB김준기문화재단",
     "category": "학술·논문",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "국내·외 대학생과 석사과정 또는 석·박사 통합과정 4학기 이내 대학원생. 개인 또는 2인 팀.",
     "summary": "경제, 보험·은행, 증권·자산운용 중 한 분야를 골라 논문이나 기획안을 제출합니다.",
     "publishedOn": "2026-12-03",
@@ -109,7 +139,12 @@
     "endsAt": "2027-02-28",
     "url": "https://www.dbifc.co.kr/fec/fecInfo/handbook",
     "applyUrl": "https://www.dbifc.co.kr/",
-    "attachments": [{ "label": "연세대학교 모집 안내", "url": "https://mirae.yonsei.ac.kr/bbs/sc/58/944789/artclView.do" }]
+    "attachments": [
+      {
+        "label": "연세대학교 모집 안내",
+        "url": "https://mirae.yonsei.ac.kr/bbs/sc/58/944789/artclView.do"
+      }
+    ]
   },
   {
     "id": "snu-moot-court-2027",
@@ -117,7 +152,10 @@
     "posterUrl": "https://lawyer.ssu.ac.kr/wp-content/uploads/sites/199/2026/12/웹포스터-2027-공익·인권-모의재판-경연대회.jpg",
     "organizer": "서울대학교 법학전문대학원 공익법률센터 외",
     "category": "인문·사회",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "국내·외 대학생 또는 대학원생 3인 팀. 휴학생 및 학부·대학원 연합팀 가능.",
     "summary": "공익·인권 사건의 서면 변론과 모의재판을 진행하는 학생 경연대회입니다.",
     "publishedOn": "2026-12-02",
@@ -126,7 +164,10 @@
     "url": "https://snu.ac.kr/snunow/events?bbsidx=180497&md=v",
     "applyUrl": "https://forms.gle/Ju48fkbqgg39WfEG8",
     "attachments": [
-      { "label": "숭실대학교 공고", "url": "https://lawyer.ssu.ac.kr/%ED%95%99%EA%B3%BC-%EC%86%8C%EC%8B%9D/%ED%95%99%EA%B3%BC-%EA%B3%B5%EC%A7%80/?slug=6155" }
+      {
+        "label": "숭실대학교 공고",
+        "url": "https://lawyer.ssu.ac.kr/%ED%95%99%EA%B3%BC-%EC%86%8C%EC%8B%9D/%ED%95%99%EA%B3%BC-%EA%B3%B5%EC%A7%80/?slug=6155"
+      }
     ]
   },
   {
@@ -135,7 +176,9 @@
     "posterUrl": "https://scatch.ssu.ac.kr/wp-content/uploads/sites/5/2026/11/Artboard-1@4.167x-724x1024.png",
     "organizer": "숭실대학교 중앙도서관",
     "category": "데이터·IT",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "숭실대 학부생 2~4인 팀. 팀에 재학생 1인 이상 포함.",
     "summary": "TDM Studio로 논문과 뉴스 데이터를 분석해 자유 주제의 결과물을 만드는 데이터톤입니다.",
     "publishedOn": "2026-11-23",
@@ -147,16 +190,25 @@
   {
     "id": "korea-695d3fe0885e945c",
     "title": "2027 고용패널조사 학술대회 논문 공모",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/korea-695d3fe0885e945c.jpg",
     "organizer": "한국고용정보원",
     "category": "학술·논문",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "학생 부문은 국내·외 대학 및 대학원 재학생·휴학생 등. 세부 학적 조건은 공고 참고.",
     "summary": "청년패널 등 고용정보원의 조사자료를 이용해 연구하고, 학생 부문은 논문 경진대회에 참여합니다.",
     "publishedOn": "2026-11-23",
     "startsAt": "2026-11-23",
     "endsAt": "2027-01-29T23:59:00",
     "url": "https://www.keis.or.kr/keis/ko/bbs/220/detail.do?pstSn=64832",
-    "attachments": [{ "label": "연구계획서 및 이력서 양식", "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?atchFileSn=2&bbsId=1601&dn=20261123032020635.hwpx&fn=%28%EB%B6%99%EC%9E%842%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EC%97%B0%EA%B5%AC%EA%B3%84%ED%9A%8D%EC%84%9C+%EB%B0%8F+%EC%9D%B4%EB%A0%A5%EC%84%9C.hwpx&path=%2Fbbs%2F1601&pstSn=64832" }],
+    "attachments": [
+      {
+        "label": "연구계획서 및 이력서 양식",
+        "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?atchFileSn=2&bbsId=1601&dn=20261123032020635.hwpx&fn=%28%EB%B6%99%EC%9E%842%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EC%97%B0%EA%B5%AC%EA%B3%84%ED%9A%8D%EC%84%9C+%EB%B0%8F+%EC%9D%B4%EB%A0%A5%EC%84%9C.hwpx&path=%2Fbbs%2F1601&pstSn=64832"
+      }
+    ],
     "source": "korea"
   },
   {
@@ -165,7 +217,10 @@
     "posterUrl": "https://www.ksga.org/common/file.do?file=/bBOobrlkhcsxCU5FiDM2XrZJcIqsg1w4xdDKkddncFkte4BYyp20VNkr2A48ykB/tQs+nBAjoY9A3EdvoivAA==",
     "organizer": "한국스마트그리드협회",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "스마트그리드 분야에 관심 있는 학부생과 대학원생.",
     "summary": "차세대 전력망과 에너지 관리 등 스마트그리드 분야의 기술·정책 아이디어를 제안합니다.",
     "publishedOn": "2026-11-19",
@@ -179,7 +234,11 @@
     "posterUrl": "https://www.mudfestival.or.kr/storage/ck/2026/10/lhjPR1CJ777ePDxnINva.png",
     "organizer": "보령축제관광재단",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 누구나. 개인 또는 팀으로 지원할 수 있습니다.",
     "summary": "보령머드축제 30주년을 알리는 공식 포스터를 디자인합니다. 이메일 제출과 실물 접수가 필요합니다.",
     "publishedOn": "2026-11-18",
@@ -187,16 +246,27 @@
     "endsAt": "2026-12-18T18:00:00",
     "url": "https://www.mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6",
     "attachments": [
-      { "label": "공고문 PDF", "url": "https://www.mudfestival.or.kr/download/BASIC_ATTACH?storageNo=2639" },
-      { "label": "신청서 HWP", "url": "https://www.mudfestival.or.kr/download/BASIC_ATTACH?storageNo=2640" }
+      {
+        "label": "공고문 PDF",
+        "url": "https://www.mudfestival.or.kr/download/BASIC_ATTACH?storageNo=2639"
+      },
+      {
+        "label": "신청서 HWP",
+        "url": "https://www.mudfestival.or.kr/download/BASIC_ATTACH?storageNo=2640"
+      }
     ]
   },
   {
     "id": "korea-7329311fe930b527",
     "title": "2026 국가시범도시 AI 아이디어·기술 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/korea-7329311fe930b527.jpg",
     "organizer": "국토교통부 · 스마트도시협회",
     "category": "데이터·IT",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "국민 AI 아이디어 트랙은 국민 누구나 개인으로 지원할 수 있습니다.",
     "summary": "세종·부산 시범도시의 문제를 해결할 AI 서비스 아이디어를 제안합니다.",
     "publishedOn": "2026-11-16",
@@ -209,9 +279,14 @@
   {
     "id": "korea-541f9a19e3f6d3ea",
     "title": "2027 국가유산 재난안전 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/korea-541f9a19e3f6d3ea.jpg",
     "organizer": "국가유산청",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 누구나. 개인 또는 3인 이하 팀.",
     "summary": "국가유산의 재난안전을 주제로 동영상이나 포스터를 제작합니다.",
     "publishedOn": "2026-11-23",
@@ -219,15 +294,25 @@
     "endsAt": "2026-12-28T18:00:00",
     "url": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/notice/1",
     "applyUrl": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/register",
-    "attachments": [{ "label": "공모요강", "url": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/summary" }],
+    "attachments": [
+      {
+        "label": "공모요강",
+        "url": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/summary"
+      }
+    ],
     "source": "korea"
   },
   {
     "id": "korea-d9654d29ec5bf8a7",
     "title": "복지급여 신청주의 개선 대국민 정책브랜드 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/korea-d9654d29ec5bf8a7.jpg",
     "organizer": "보건복지부",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 누구나.",
     "summary": "복지급여 신청 개선 정책의 이름과 슬로건, 또는 개선이 필요한 복지사업을 제안합니다.",
     "publishedOn": "2026-11-20",
@@ -240,9 +325,14 @@
   {
     "id": "korea-36994b8dc26a704d",
     "title": "2027 농촌창업 경진대회",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/korea-36994b8dc26a704d.jpg",
     "organizer": "농림축산식품부 · 한국농어촌공사",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "농촌 자원을 활용하는 예비창업자 또는 공고일 기준 7년 이내 창업자. 사업요건은 공고문 참고.",
     "summary": "농촌 지역의 자원을 활용한 비즈니스 모델과 사업화 계획을 평가합니다.",
     "publishedOn": "2026-11-13",
@@ -258,13 +348,22 @@
     "posterUrl": "https://www.krihs.re.kr/boardImgView.es?bid=0055&list_no=397244",
     "organizer": "국토연구원",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "국토연구원 인터랙티브 리포트에 관심 있는 국민 누구나. 개인 단위로만 참가할 수 있습니다.",
     "summary": "국토 데이터를 활용해 우리 지역의 변화를 설명하거나 지역 문제 해결책을 제안합니다.",
     "startsAt": "2026-12-03",
     "endsAt": "2026-12-11T18:00:00",
     "url": "https://www.krihs.re.kr/board.es?mid=a10403010000&bid=0055&act=view&list_no=397244",
-    "attachments": [{ "label": "신청서 및 제출 서류 ZIP", "url": "https://www.krihs.re.kr/boardDownload.es?bid=0055&list_no=397244&seq=1" }],
+    "attachments": [
+      {
+        "label": "신청서 및 제출 서류 ZIP",
+        "url": "https://www.krihs.re.kr/boardDownload.es?bid=0055&list_no=397244&seq=1"
+      }
+    ],
     "source": "krihs"
   },
   {
@@ -273,7 +372,9 @@
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-genai-intensive-2026.jpg",
     "organizer": "원광대학교 대학혁신사업과",
     "category": "교육",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "원광대학교 재학생(생성형 AI 심화 역량을 기르고 싶은 본교 재학생). 1회당 선착순 15명.",
     "summary": "12월 16일(수) 14:00~16:00 새천년관 3층 공동전산실 3에서 여는 생성형 AI 심화 교육. 겨울방학 실무 역량과 AI 활용 능력을 올리는 과정이며, 신청은 12월 15일까지 네이버폼 사전접수로 받습니다.",
     "endsAt": "2026-12-15",
@@ -288,7 +389,9 @@
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-learning-strategy-lecture-2026.jpg",
     "organizer": "원광대학교 교수학습개발센터",
     "category": "교육",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "원광대학교 재학생. WAFFLE-i 비학위 과정으로 수강신청하고, 수강 100%와 만족도 조사 후 W-Point 10점을 받습니다.",
     "summary": "시험 대비 심리적 불안·스트레스 관리와 몰입 환경 만들기를 두 편(박동혁·이국희 교수)으로 나눠 듣는 온라인 학습법 특강. 11월 11일~12월 10일 WAFFLE-i에서 수강할 수 있습니다.",
     "startsAt": "2026-11-11",
@@ -303,7 +406,9 @@
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-cover-letter-class-2026.jpg",
     "organizer": "원광대학교 생명교양교육원 의사소통센터",
     "category": "교육",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "원광대학교 재학생. 선착순 15명이며 3일 일정에 모두 참여해야 마지막 날 개별 첨삭을 받을 수 있습니다.",
     "summary": "12월 15일 자기소개서 작성법, 16일 면접 스피치, 17일 개별 첨삭으로 사흘 만에 자기소개서를 완성하는 소규모 특강. 장소는 학생지원관 1층 생명교양교육원 교양 101강의실입니다.",
     "endsAt": "2026-12-15",
@@ -318,7 +423,9 @@
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-coffee-mentoring-2026.png",
     "organizer": "원광대학교 생명교양교육원 의사소통센터",
     "category": "교육",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "원광대학교 재학생. 회차당 선착순 10명.",
     "summary": "12월 21일·22일 15:00~17:00, 직접 커피를 내려 마시며 가벼운 대화와 인문학 이야기를 나누는 소규모 멘토링 원데이 클래스입니다.",
     "endsAt": "2026-12-21",
@@ -333,7 +440,10 @@
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-antigravity-gemini-webdev-2026.jpg",
     "organizer": "원광대학교 대학일자리플러스센터",
     "category": "교육",
-    "audiences": ["대학생", "일반인"],
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
     "eligibility": "원광대 재학생·졸업생과 지역청년 모두 참여할 수 있습니다. 점프업 24시간(12월)·6시간(1월) 인정.",
     "summary": "12월 21일~2027년 1월 5일 매주 월~목 13:30~16:30, 총 10일 30시간 과정. 안티그라비티 IDE와 Gemini AI로 프롬프트 기반 코딩과 나만의 웹페이지 만들기를 실습하고, 신청은 12월 18일까지입니다.",
     "endsAt": "2026-12-18",
@@ -345,9 +455,13 @@
   {
     "id": "wku-ai-agent-bootcamp-2026",
     "title": "공학도를 위한 AI 에이전트 실전 부트캠프: 기획부터 자율 3D 설계·해석까지",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-ai-agent-bootcamp-2026.jpg",
     "organizer": "원광대학교 공학교육혁신센터·앵커사업단",
     "category": "교육",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "원광대 공과대학 학부생과 대학원 신입생. 선착순 15명.",
     "summary": "12월 21일~22일 공과대학 공동전산실3에서 여는 실전 부트캠프. ChatGPT·Gemini·Claude로 공학 문제를 기획하고, 자연어 지시만으로 3D 모델링과 구조해석(FEM)을 자동화하는 에이전트를 만들어 봅니다. 모집은 12월 11일까지입니다.",
     "endsAt": "2026-12-11",
@@ -359,9 +473,13 @@
   {
     "id": "tta-sw-testing-lecture-2026",
     "title": "예비개발자를 위한 SW테스팅 특강(동적테스트·정적테스트)",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/tta-sw-testing-lecture-2026.jpg",
     "organizer": "TTA 아카데미(한국정보통신기술협회)",
     "category": "교육",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "전국 대학생·대학원생(전공 무관) 100명, 교육비 전액 무료. 대학(원) 이메일로 신청하면 우선권이 주어집니다.",
     "summary": "12월 21일 10:00~17:00 Zoom 실시간 6시간 특강으로 화이트박스·블랙박스·정적 테스트 설계 기법을 다룹니다. 전체 시간 80% 이상 출석하면 수료증을 발급하고, 접수는 12월 17일까지입니다.",
     "startsAt": "2026-11-26",
@@ -373,9 +491,13 @@
   {
     "id": "snu-anchor-autonomous-drone-2027",
     "title": "2027 서울대 ANCHOR 소형 자율드론 미션 챌린지",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/snu-anchor-autonomous-drone-2027.jpg",
     "organizer": "서울대학교 ANCHOR 사업단",
     "category": "데이터·IT",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "전국 대학(원)생과 박사후연구원 2~4인 팀. 지도교수 확인서가 필수이고 참가비는 무료입니다.",
     "summary": "조종기 없이 코드만으로 실내 자율비행 미션(자율 이륙→장애물 회피→창문 판별·통과→목표물 투하→정밀 착륙)을 수행하는 대회입니다. 서면평가 20팀→시뮬레이터 예선 10팀→2027년 1월 29일 실기 본선 순으로 진행되고, 본선 진출팀에는 표준 드론 기체와 예비 부품을 무상 지원합니다. 서면 접수는 12월 14일 23:59까지입니다.",
     "startsAt": "2026-11-30",
@@ -386,9 +508,13 @@
   {
     "id": "superb-ai-bdai-vision-ai-hackathon-2027",
     "title": "2027 제2회 Superb AI X BDAI Vision AI 해커톤",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/superb-ai-bdai-vision-ai-hackathon-2027.jpg",
     "organizer": "Superb AI · BDAI",
     "category": "데이터·IT",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "대학(원)생과 취업 준비생(졸업생 포함). 개인 또는 최대 4인 팀으로 참가하고 현직 일반인은 참가할 수 없습니다.",
     "summary": "Superb AI 플랫폼으로 Vision AI 서비스를 만들어 실제 동작하는 데모(웹앱·API)까지 제출하는 해커톤입니다. 12월 14일과 1월 18일 온라인 온보딩과 중간 피드백이 제공되고, 2월 27일 오프라인 최종 발표·시상식이 열립니다. 신청과 팀 구성은 2027년 1월 10일까지입니다.",
     "startsAt": "2026-11-16",
@@ -399,9 +525,12 @@
   {
     "id": "campus-inconvenience-startup-idea-2027",
     "title": "캠퍼스 불편수집소 대학생 창업 아이디어 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/campus-inconvenience-startup-idea-2027.jpg",
     "organizer": "캠퍼스 불편수집소",
     "category": "기획·아이디어",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "전국 대학교 재학생·휴학생. 개인 또는 2~4인 팀이고 전공·학년 제한이 없습니다.",
     "summary": "대학생이 학교생활에서 겪는 불편(시설·통학·생활비·학업)을 관찰하고 설문·인터뷰로 검증해 창업 아이디어와 사업화 방안을 제안하는 공모전입니다. 참가신청서와 한 쪽 아이디어 제안서를 PDF로 이메일 제출하고, 4팀에 총 100만 원을 시상합니다. 접수는 2027년 1월 4일부터 1월 29일 18시까지입니다.",
     "startsAt": "2027-01-04",
@@ -412,9 +541,13 @@
   {
     "id": "lotte-design-challenge-2027",
     "title": "LOTTE Design Challenge 2027",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/lotte-design-challenge-2027.jpg",
     "organizer": "롯데지주",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "대한민국·일본에 거주하는 대학생·대학원생과 졸업 후 3년 이내 지원자. 개인 또는 2인 팀입니다.",
     "summary": "롯데 그룹 6개 브랜드 중 하나를 골라 브랜딩·공간·패키지·캐릭터·캠페인 디자인 아이디어를 제안하는 국제 디자인 공모전입니다. 총상금 5,700만 원 규모로 종합 대상은 1,500만 원이고, 접수는 2027년 1월 18일부터 2월 3일 18시까지 공식 홈페이지에서 받습니다.",
     "startsAt": "2027-01-18",
@@ -425,9 +558,13 @@
   {
     "id": "scientific-figure-student-award-2027",
     "title": "Scientific Figure 학생상 과학 논문 그림 공모",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/scientific-figure-student-award-2027.jpg",
     "organizer": "Scientific Figure",
     "category": "학술·논문",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "학사·석사·박사 과정 재학생(이공계·의학·보건 전 분야, 전 세계 대학). 학교 이메일로 1인 1작품을 냅니다.",
     "summary": "자신의 연구를 설명하는 과학 그림 한 장과 그 그림이 쓰인 논문·프리프린트·학위논문·연구실 페이지 링크를 제출하는 상입니다. 9명을 세 등급으로 시상하고 최우수 1명에게 200달러와 Pro 6개월을 줍니다. 참가는 무료이며 2027년 2월 15일(태평양시간 23:59)까지입니다.",
     "startsAt": "2026-11-19",
@@ -438,9 +575,13 @@
   {
     "id": "one-korea-youth-challenge-2027",
     "title": "2027 원코리아 유스챌린지 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/one-korea-youth-challenge-2027.jpg",
     "organizer": "GPY Korea(글로벌피스유스코리아)·원코리아청년연대",
     "category": "인문·사회",
-    "audiences": ["대학생", "일반인"],
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
     "eligibility": "만 19~34세 청년 누구나. 개인 참가는 안 되고 4~5인 팀으로만 참가합니다.",
     "summary": "통일 정책 제언 또는 시민 통일 캠페인 아이디어를 기획안과 발표자료로 제출하는 공모전입니다. 본선 10팀이 2027년 3월 1일 원코리아 유스서밋 무대에서 결선 발표를 하고, 대상 팀원 전원에게 해외 청년교류프로그램 경비를 지원합니다. 접수는 2027년 1월 31일 23:59까지입니다.",
     "startsAt": "2026-12-01",
@@ -451,9 +592,13 @@
   {
     "id": "ai-x-seoul-content-2026",
     "title": "AI x Seoul 혁신 콘텐츠 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ai-x-seoul-content-2026.jpg",
     "organizer": "성균관대학교 문화예술미디어융합원·서울앵커센터·AI중심대학사업단",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "국내외 학부생·대학원생. 개인 또는 4인 이하 팀입니다.",
     "summary": "생성형 AI로 서울의 기술·문화·사회 혁신을 표현하거나 교통·주거·환경 문제의 해결 방향을 제시하는 영상 콘텐츠 공모전입니다. 10분 내외 영상과 1분 요약본 유튜브 링크를 이메일로 내고, 10개 작품에 총 260만 원을 시상합니다. 접수는 12월 13일 23:59까지입니다.",
     "startsAt": "2026-11-09",
@@ -464,9 +609,12 @@
   {
     "id": "honam-jeju-startup-competition-2026",
     "title": "2026 호남·제주권 대학생 창업경진대회",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/honam-jeju-startup-competition-2026.jpg",
     "organizer": "교육부·한국연구재단·호남제주권 창업교육혁신선도대학(SCOUT)사업단",
     "category": "기획·아이디어",
-    "audiences": ["대학생"],
+    "audiences": [
+      "대학생"
+    ],
     "eligibility": "호남·제주권 소재 대학 재학생·휴학생으로 구성된 1~5인 예비창업팀(대학 간 연합 가능). 원광대 재학생도 참가할 수 있습니다.",
     "summary": "기술창업·지식서비스·AI·디지털·로컬창업 등 분야 제한 없이 창업 아이템과 사업계획서를 평가하는 권역 경진대회입니다. 서류평가로 20팀을 뽑아 12월 29일 전남대에서 본선 발표를 열고 본선 진출팀 전원에게 상금과 상장을 줍니다. 접수는 12월 11일 17시까지입니다.",
     "endsAt": "2026-12-11T17:00:00",
@@ -476,9 +624,14 @@
   {
     "id": "lg-aimers-ai-education-2026",
     "title": "LG Aimers AI 교육 및 해커톤(겨울 기수)",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/lg-aimers-ai-education-2026.jpg",
     "organizer": "LG AI연구원",
     "category": "교육",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "만 19~29세 미취업 청년으로 학력·전공 제한이 없습니다. 다만 AI 기초 지식과 파이썬 등 코딩 역량이 필요합니다.",
     "summary": "약 두 달간 온라인 AI 이론 교육을 듣고 LG 계열사 실제 데이터로 해커톤을 수행하는 청년 AI 교육 프로그램입니다. 수료자에게 참여확인증을 주고 우수자에게 별도 혜택을 제공하며, 지원은 12월 22일 18시까지입니다.",
     "startsAt": "2026-12-05",
@@ -489,9 +642,14 @@
   {
     "id": "tta-physical-ai-standards-2026",
     "title": "제조 피지컬 AI와 표준의 진화 세미나",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/tta-physical-ai-standards-2026.jpg",
     "organizer": "TTA 아카데미(한국정보통신기술협회)",
     "category": "교육",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "제조 피지컬 AI와 표준 분야에 관심 있는 산·학·연 관계자와 누구나. 정원 400명이고 무료입니다.",
     "summary": "12월 10일 14:00~16:30 Zoom으로 열리는 무료 세미나로, 제조 현장의 피지컬 AI와 관련 표준의 변화를 다룹니다. 온라인 참석 시간이 80% 이상이면 참석 확인서를 발급하고, 접수는 12월 9일까지입니다.",
     "startsAt": "2026-11-24",
@@ -502,9 +660,14 @@
   {
     "id": "chest-sharing-idea-2027",
     "title": "사랑의열매 배분사업 아이디어 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/chest-sharing-idea-2027.jpg",
     "organizer": "사회복지공동모금회 사랑의열매",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "사회문제 해결에 관심 있는 국민 누구나. 개인, 5인 이내 팀, 기관 단위로 참가할 수 있습니다.",
     "summary": "사랑의열매가 지원할 배분사업 아이디어를 A4 2매 제안서로 공모합니다. 필요성·창의성·실현가능성·효과성·구체성으로 심사해 2027년 3월에 발표하며, 접수는 2027년 1월 15일까지 공모전 홈페이지에서 받습니다.",
     "startsAt": "2026-11-16",
@@ -515,9 +678,13 @@
   {
     "id": "dbew-award-2027",
     "title": "DBEW Award 2027 국제 디자인 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/dbew-award-2027.jpg",
     "organizer": "국민대학교·ADI Design Museum",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "전 세계 디자인 관련 학부·대학원생(휴학 포함)과 졸업 2년 이내 졸업생. 개인 또는 학생 4인 이하 팀입니다.",
     "summary": "동·서양을 넘어서는 디자인을 주제로 공간·시각·제품·공예·패션·AI·퓨처 디자인 5개 분야의 작품을 공모하는 국제 상입니다. 총상금 2만 5천 달러 이상이고 수상작은 2027년 5월 서울에서 전시되며, 접수는 2027년 2월 14일 23:59까지입니다.",
     "startsAt": "2026-12-01",
@@ -528,9 +695,13 @@
   {
     "id": "kpr-pr-idea-24",
     "title": "제24회 KPR 대학생 PR 아이디어 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kpr-pr-idea-24.jpg",
     "organizer": "KPR",
     "category": "기획·아이디어",
-    "audiences": ["대학생", "대학원생"],
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
     "eligibility": "대학(전문대 포함)·대학원(석·박사) 재학생과 휴학생. 팀당 최대 4명입니다.",
     "summary": "기업·디지털·마케팅·브랜드 PR과 SNS 캠페인을 주제로 PR 기획서(PPT 50장 내외)를 공모합니다. 1차 서류 심사를 통과하면 영상 원본을 내고 시상식은 2027년 2월 24일이며, 접수는 2027년 1월 5일 17:59까지입니다.",
     "startsAt": "2026-11-09",
@@ -541,9 +712,14 @@
   {
     "id": "kvca-ai-shortform-2026",
     "title": "스타트업에 날개를! 대국민 AI 숏폼 영상 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kvca-ai-shortform-2026.jpg",
     "organizer": "한국벤처투자",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "대한민국 국민 누구나. 개인 또는 3인 이하 팀이고 1인·팀당 1편을 냅니다.",
     "summary": "모태펀드와 벤처투자 정책을 국민 눈높이로 설명하는 생성형 AI 세로형 숏폼(1분 내외)을 공모합니다. 정책이해·성과확산 2개 부문 10편에 온누리상품권 500만 원을 시상하고, 접수는 12월 29일 23:59까지입니다.",
     "startsAt": "2026-12-02",
@@ -554,9 +730,14 @@
   {
     "id": "adobaro-beyond-imagination-2027",
     "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/adobaro-beyond-imagination-2027.jpg",
     "organizer": "아도바(adobaRo)",
     "category": "영상·디자인",
-    "audiences": ["대학생", "대학원생", "일반인"],
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
     "eligibility": "AI 콘텐츠 제작에 관심 있는 국내 성인 누구나. 영상 제작 경험이 없어도 참여할 수 있습니다.",
     "summary": "2027년의 미래 일상·사람과 연결·도시와 공간 등을 주제로 adobaRo AIGC Studio로 만든 AI 숏폼 영상을 공모합니다. 대상 200만 원 등 총 450만 원 상금과 크레딧을 주고, 접수는 2026년 12월 9일부터 2027년 1월 10일 23:59까지입니다.",
     "startsAt": "2026-12-09",
