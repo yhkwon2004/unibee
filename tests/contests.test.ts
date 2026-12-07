@@ -100,11 +100,14 @@ test("피클 공고는 원문 주소로 갱신하고 관리 화면에서 보완�
 test("기존 공고와 원문이 같은 피클 항목은 새 카드 대신 기존 공고의 빈 필드를 보완한다", () => {
   const known = seed.find(({ id }) => id === "korea-7329311fe930b527")!;
   const batch = parsePicklePayload([{ title: "다른 제목", organizer: known.organizer, url: known.url,
-    endsAt: known.endsAt, posterUrl: "https://example.com/db-poster.png" }]);
+    endsAt: known.endsAt, note: "피클이 보완한 안내" }]);
   const snapshot = mergePickle(emptySnapshot, batch, new Date());
   const contests = visibleContests(snapshot);
   assert.equal(contests.length, seed.length);
-  assert.equal(contests.find(({ id }) => id === known.id)?.posterUrl, "https://example.com/db-poster.png");
+  const displayed = contests.find(({ id }) => id === known.id)!;
+  assert.equal(displayed.note, "피클이 보완한 안내");
+  assert.equal(displayed.title, known.title);
+  assert.equal(displayed.posterUrl, known.posterUrl);
 });
 
 test("관리 세션은 잘못된 서명과 변경된 관리 키를 거부한다", () => {
