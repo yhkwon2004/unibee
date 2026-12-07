@@ -17,6 +17,8 @@
   --wku-brown: #4b2e14;
   --wku-gold: #b8862b;
   --wku-wash: #fbf4e3;
+  /* 체크박스 선택 표시(화면 당김). CSS 글자 대신 모양을 써 화면 낭독기 읽기 이름에 섞이지 않게 한다. */
+  --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.8 6.4 4.6 9.2 10.2 2.8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -77,7 +79,8 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .chip-label { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 720; white-space: nowrap; transition: background-color .12s, border-color .12s, color .12s; }
 .chip:hover .chip-label { border-color: var(--input-line); color: var(--ink); }
 .chip input:checked + .chip-label { border-color: var(--honey-line); background: var(--honey-wash); color: var(--ink); font-weight: 800; }
-.chip:not(.chip-wonkwang) input:checked + .chip-label::before { content: "✓"; font-size: 11px; line-height: 1; }
+.chip:not(.chip-wonkwang) input:checked + .chip-label::before { content: ""; flex: none; width: 11px; height: 11px; background-color: currentColor;
+  -webkit-mask: var(--check-mark) center / contain no-repeat; mask: var(--check-mark) center / contain no-repeat; }
 .chip input:focus-visible + .chip-label { outline: 3px solid var(--focus); outline-offset: 2px; }
 .chip-wonkwang .chip-label { border-color: var(--wku-gold); background: var(--wku-wash); color: var(--wku-brown); font-weight: 780; }
 .chip-wonkwang input:checked + .chip-label { border-color: var(--wku-brown); background: var(--wku-brown); color: var(--wku-wash); }
