@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
+import { buildFeed } from "../lib/bot";
 import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, snapshotSchema, supplementarySchema } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
@@ -285,4 +286,37 @@ test("포스터 자리표시자는 모든 분야에 색조를 배정하고 모�
   // 분야마다 색조가 갈려 카드가 한눈에 구분된다.
   assert.ok(new Set(categories.map((category) => posterTone(category))).size >= 3);
   assert.equal(posterTone("새로 생긴 분야"), "paper");
+});
+
+test("카톡 봇 피드는 마감이 남은 공고만 마감 임박 순으로 주고 교육은 기본으로 뺀다", () => {
+  const now = new Date("2026-12-08T09:00:00+09:00");
+  const make = (id: string, title: string, category: (typeof categories)[number], endsAt: string) =>
+    contestSchema.parse({ id, title, organizer: "테스트재단", category, audiences: ["대학생"], endsAt, url: `https://example.com/${id}` });
+  const samples = [
+    make("feed-a", "가을 창업 경진대회", "기획·아이디어", "2026-12-12T18:00:00"),
+    make("feed-b", "겨울 데이터 해커톤", "데이터·IT", "2026-12-10"),
+    make("feed-ended", "지난 공모전", "기타", "2026-12-07"),
+    make("feed-education", "동계 AI 부트캠프", "교육", "2026-12-20"),
+  ];
+
+  const basic = buildFeed(samples, now, { limit: 5, categories: [], includeEducation: false });
+  assert.equal(basic.totalActive, 2);
+  assert.deepEqual(basic.items.map(({ id }) => id), ["feed-b", "feed-a"]);
+  assert.equal(basic.items[0].dDay, 2);
+  assert.match(basic.message, /^📢 \[유니비\]/);
+  assert.ok(basic.message.includes("D-2"));
+  assert.ok(!basic.message.includes("지난 공모전"));
+  assert.ok(!basic.message.includes("동계 AI 부트캠프"));
+  assert.ok(basic.message.includes("👉 전체 보기: https://contest-radar-tau.vercel.app/"));
+
+  // includeEducation=true 면 교육 과정까지 마감 임박 순으로 함께 들어간다.
+  const withEducation = buildFeed(samples, now, { limit: 5, categories: [], includeEducation: true });
+  assert.equal(withEducation.totalActive, 3);
+  assert.ok(withEducation.message.includes("동계 AI 부트캠프"));
+
+  // 분야를 고르면 그 분야만, limit 만큼만 자르고 전체 건수는 그대로 알린다.
+  const narrowed = buildFeed(samples, now, { limit: 1, categories: ["데이터·IT"], includeEducation: false });
+  assert.deepEqual(narrowed.items.map(({ id }) => id), ["feed-b"]);
+  assert.equal(narrowed.totalActive, 1);
+  assert.ok(narrowed.message.includes("진행 중 1건"));
 });
