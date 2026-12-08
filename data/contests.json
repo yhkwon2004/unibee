@@ -1,5 +1,22 @@
 [
   {
+    "id": "oval-korea-kibc-2027",
+    "title": "[OVAL KOREA] 대학생 국제 창업 경진대회 2027 K-IBC 참가자 모집",
+    "organizer": "오발코리아",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-13",
+    "url": "https://www.allforyoung.com/posts/91361",
+    "applyUrl": "https://forms.gle/xHnpmxfrgKuwyT549",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/oval-korea-kibc-2027.jpg",
+    "eligibility": "대학생 누구나 (한국어·영어 의사소통 및 최종 영어 발표 가능자)",
+    "summary": "3인 1팀 비즈니스 케이스 해결·발표 국제 창업 경진대회 (2027.01.02~01.03 서울창업허브 공덕, 1차 ~12.13 / 2차 ~12.20)",
+    "publishedOn": "2026-12-08"
+  },
+  {
     "id": "wku-confucius-winter-chinese-2026",
     "title": "2026학년도 공자학원 동계 중국어수업 수강생 모집",
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-confucius-winter-chinese-2026.jpg",
