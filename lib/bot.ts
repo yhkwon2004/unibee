@@ -7,9 +7,10 @@ import {
   showDate,
   type Contest,
 } from "./contests";
+import { siteUrl } from "./site";
 
 /** 홈페이지 주소. 피드 메시지 맨 아래 '전체 보기' 링크로 쓴다. */
-export const botHomeUrl = "https://contest-radar-tau.vercel.app/";
+export const botHomeUrl = `${siteUrl}/`;
 /** 한 번에 보낼 공고 수 기본값과 상한. */
 export const botFeedDefaultLimit = 5;
 export const botFeedMaxLimit = 15;
@@ -50,7 +51,7 @@ function oneLine(value: string) {
   return value.replace(/\s+/g, " ").trim();
 }
 
-function clip(value: string, max: number) {
+export function clip(value: string, max: number) {
   const text = oneLine(value);
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }

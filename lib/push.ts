@@ -52,6 +52,8 @@ export const pushStateSchema = z.object({
   seenKeys: z.array(z.string()).nullable().default(null),
   /** 관심 공고 마감 알림을 마지막으로 보낸 날(한국 날짜). 하루에 한 번만 보낸다. */
   deadlineSentOn: z.iso.date().nullable().default(null),
+  /** 새로 올라온 공고 기록(단톡방 봇 공지용). 오래된 것부터 지운다. */
+  recent: z.array(z.object({ id: z.string(), at: z.iso.datetime() })).default([]),
 });
 export type PushState = z.infer<typeof pushStateSchema>;
 export const emptyPushState: PushState = pushStateSchema.parse({});
@@ -75,6 +77,7 @@ export type PushMessage = { title: string; body: string; url: string; tag: strin
 export type Outgoing = { subscription: PushSubscriptionRecord; message: PushMessage };
 
 const seenLimit = 5000;
+const recentLimit = 300;
 
 /**
  * 새로 보이는 공고를 찾아 구독자별 알림을 만든다. 마감된 공고는 알리지 않는다.
@@ -96,7 +99,9 @@ export function planNewContestPush(state: PushState, contests: Contest[], now: D
       if (wanted.length) outgoing.push({ subscription, message: newContestMessage(wanted) });
     }
   }
-  return { state: { ...state, seenKeys: nextSeen }, outgoing };
+  const at = now.toISOString();
+  const recent = [...state.recent, ...fresh.map((item) => ({ id: item.id, at }))].slice(-recentLimit);
+  return { state: { ...state, seenKeys: nextSeen, recent }, outgoing };
 }
 
 export function newContestMessage(items: Contest[]): PushMessage {

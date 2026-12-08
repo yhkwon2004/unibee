@@ -41,23 +41,25 @@ async function deliver(outgoing: Outgoing[]) {
 /**
  * 공고가 바뀐 뒤(피클 업로드, 관리 화면, 자동 수집) 부른다.
  * 처음 보는 공고를 구독자에게 알리고, deadlines가 true면 관심 공고 마감 알림도 하루 한 번 보낸다.
- * 알림 설정(VAPID 키)이 없으면 아무것도 하지 않는다.
+ * 알림 설정(VAPID 키)이 없으면 푸시는 건너뛰고 새 공고 기록만 남긴다.
  */
 export async function notifySubscribers(contests: Contest[], options: { deadlines?: boolean } = {}) {
-  if (!pushConfigured()) return { skipped: true as const };
+  // 새 공고 기록(단톡방 봇 공지)은 푸시 설정과 상관없이 남긴다. 푸시는 키가 있을 때만 보낸다.
+  const canPush = pushConfigured();
   const now = new Date();
   let outgoing: Outgoing[] = [];
   await pushStore.update((state) => {
     const fresh = planNewContestPush(state, contests, now);
     let next = fresh.state;
     outgoing = fresh.outgoing;
-    if (options.deadlines) {
+    if (options.deadlines && canPush) {
       const due = planDeadlinePush(next, contests, now, dateInKorea(now));
       next = due.state;
       outgoing = [...outgoing, ...due.outgoing];
     }
     return next;
   });
+  if (!canPush) return { skipped: true as const };
   return { skipped: false as const, ...(await deliver(outgoing)) };
 }
 
