@@ -1,5 +1,23 @@
 [
   {
+    "id": "anseong-artgoods-2026",
+    "title": "2026 안성 아트굿즈 디자인 공모전",
+    "organizer": "안성시",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-16",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJc9YYGXFWiV4mRLiYF3KjZd6ulzne_cKM3x_AqzUvGo-ilbvTTxX1BeGP_olGwaADPrpsLhFmpPoglXSlaiNTpU",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/anseong-artgoods-2026.jpg",
+    "eligibility": "전국 신진 창작자(만 18~39세·학생 등) 및 전문 창작자 누구나",
+    "summary": "전통문화 IP·생활 공예형·안성 유기형 아트굿즈 디자인 공모(총상금 6,500만 원, 신진 12팀 150~300만 원). 이메일 접수(~12/16 18:00)."
+  },
+  {
     "id": "oval-korea-kibc-2027",
     "title": "[OVAL KOREA] 대학생 국제 창업 경진대회 2027 K-IBC 참가자 모집",
     "organizer": "오발코리아",
