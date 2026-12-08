@@ -1,0 +1,74 @@
+import { audiences, categories } from "./contests";
+
+/**
+ * 갤러리·캘린더 화면 상태를 주소(쿼리 문자열)와 주고받는다.
+ * 주소만으로 같은 화면을 다시 열 수 있어 공유·북마크·뒤로 가기에 그대로 쓰인다.
+ */
+export const statusOptions = ["전체", "접수 중", "접수 예정", "마감"] as const;
+export const audienceOptions = ["전체 대상", ...audiences] as const;
+export const sortOptions = { latest: "신규 공고순", deadline: "마감 임박순" } as const;
+
+export type BoardView = "gallery" | "calendar";
+export type BoardSort = keyof typeof sortOptions;
+export type BoardState = {
+  q: string;
+  view: BoardView;
+  categories: string[];
+  wonkwang: boolean;
+  liked: boolean;
+  audience: (typeof audienceOptions)[number];
+  status: (typeof statusOptions)[number];
+  sort: BoardSort;
+  /** 상세 창으로 연 공고 id */
+  contest: string | null;
+};
+
+export const defaultBoardState: BoardState = {
+  q: "", view: "gallery", categories: [], wonkwang: false, liked: false,
+  audience: "전체 대상", status: "전체", sort: "latest", contest: null,
+};
+
+type Params = URLSearchParams | Record<string, string | string[] | undefined>;
+
+function all(params: Params, name: string): string[] {
+  if (params instanceof URLSearchParams) return params.getAll(name);
+  const value = params[name];
+  return value === undefined ? [] : Array.isArray(value) ? value : [value];
+}
+
+const one = (params: Params, name: string) => all(params, name)[0]?.trim() ?? "";
+const flag = (params: Params, name: string) => ["1", "true", "on"].includes(one(params, name).toLowerCase());
+const pick = <T extends string>(options: readonly T[], value: string, fallback: T) =>
+  (options as readonly string[]).includes(value) ? (value as T) : fallback;
+
+export function parseBoardState(params: Params): BoardState {
+  const picked = all(params, "cat").flatMap((value) => value.split(",")).map((value) => value.trim());
+  const contest = one(params, "c");
+  return {
+    q: one(params, "q").slice(0, 80),
+    view: one(params, "view") === "calendar" ? "calendar" : "gallery",
+    categories: [...new Set(picked.filter((value) => (categories as readonly string[]).includes(value)))],
+    wonkwang: flag(params, "wku"),
+    liked: flag(params, "liked"),
+    audience: pick(audienceOptions, one(params, "aud"), "전체 대상"),
+    status: pick(statusOptions, one(params, "status"), "전체"),
+    sort: one(params, "sort") === "deadline" ? "deadline" : "latest",
+    contest: /^[a-z0-9-]{1,140}$/.test(contest) ? contest : null,
+  };
+}
+
+/** 기본값과 다른 항목만 담은 쿼리 문자열. 모두 기본값이면 빈 문자열이다. */
+export function boardSearch(state: BoardState): string {
+  const params = new URLSearchParams();
+  if (state.q.trim()) params.set("q", state.q.trim());
+  if (state.view !== "gallery") params.set("view", state.view);
+  for (const category of state.categories) params.append("cat", category);
+  if (state.wonkwang) params.set("wku", "1");
+  if (state.liked) params.set("liked", "1");
+  if (state.audience !== "전체 대상") params.set("aud", state.audience);
+  if (state.status !== "전체") params.set("status", state.status);
+  if (state.sort !== "latest") params.set("sort", state.sort);
+  if (state.contest) params.set("c", state.contest);
+  const text = params.toString();
+  return text ? `?${text}` : "";
+}

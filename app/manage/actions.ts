@@ -1,12 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { ZodError } from "zod";
 import { createManagerSession, managerCookie, managerSessionSeconds, managerSigningKey, secretsMatch, validManagerSession } from "../../lib/auth";
 import { materialMaxBytes, materialRoutePrefix, maxPickleBytes, supplementarySchema } from "../../lib/contests";
 import { allowedMaterial, saveMaterial, selectedMaterial } from "../../lib/materials";
-import { contestKey, mergePickle, parsePicklePayload, visibleContests } from "../../lib/pickle";
+import { applySupplement, ContestMissingError, contestKey, mergePickle, parsePicklePayload, planPickleImport, visibleContests, type ImportPlan } from "../../lib/pickle";
+import { contestsTag } from "../../lib/site";
 import { readSnapshot, SnapshotStorageError, updateSnapshot } from "../../lib/store";
 
 type Result = { message: string; success?: boolean };
@@ -51,10 +52,16 @@ export async function importPickle(_previous: Result, form: FormData): Promise<R
 
   try {
     const batch = parsePicklePayload(value);
-    await updateSnapshot((snapshot) => mergePickle(snapshot, batch, new Date()));
-    revalidatePath("/");
-    revalidatePath("/manage");
-    return { message: `공고 ${batch.length}건을 반영했습니다.`, success: true };
+    let plan: ImportPlan | undefined;
+    await updateSnapshot((snapshot) => {
+      plan = planPickleImport(snapshot, batch);
+      return plan.accepted.length ? mergePickle(snapshot, plan.accepted, new Date()) : snapshot;
+    });
+    updateTag(contestsTag);
+    const { created, updated, duplicates } = plan!;
+    const parts = [`새 공고 ${created}건`, `기존 공고 갱신 ${updated}건`];
+    if (duplicates.length) parts.push(`중복으로 건너뜀 ${duplicates.length}건(${duplicates.map((item) => item.title).slice(0, 3).join(", ")}${duplicates.length > 3 ? " 외" : ""})`);
+    return { message: `${parts.join(" · ")}을 반영했습니다.`, success: created + updated > 0 };
   } catch (error) {
     if (error instanceof ZodError) {
       const issue = error.issues[0];
@@ -99,17 +106,11 @@ export async function saveSupplement(_previous: Result, form: FormData): Promise
       const materialKey = await saveMaterial(bytes, extension);
       supplement.attachments = [{ label: fileLabel || upload.name.slice(0, 180), url: materialRoutePrefix + materialKey }];
     }
-    await updateSnapshot((snapshot) => {
-      if (!visibleContests(snapshot).some((item) => contestKey(item.url) === key)) throw new Error("Contest missing");
-      const previous = snapshot.supplements[key];
-      const attachments = new Map([...(previous?.attachments ?? []), ...(supplement.attachments ?? [])].map((file) => [file.url, file]));
-      const updated = supplementarySchema.parse({ ...previous, ...supplement, attachments: [...attachments.values()] });
-      return { ...snapshot, supplements: { ...snapshot.supplements, [key]: updated } };
-    });
-    revalidatePath("/");
-    revalidatePath("/manage");
+    await updateSnapshot((snapshot) => applySupplement(snapshot, key, supplement));
+    updateTag(contestsTag);
     return { message: "공고에 보완 내용을 저장했습니다.", success: true };
   } catch (error) {
+    if (error instanceof ContestMissingError) return { message: "공고를 다시 선택해 주세요." };
     console.error("Could not save contest supplement.", error);
     if (error instanceof SnapshotStorageError) return { message: error.message };
     return { message: "보완 내용을 저장하지 못했습니다. 공고와 첨부파일 개수를 확인해 주세요." };
