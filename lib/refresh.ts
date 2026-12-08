@@ -30,5 +30,5 @@ export async function refreshContests() {
   }
   if (failures.length === sourceIds.length) return { ok: false, failures };
   const snapshot = await updateSnapshot((previous) => mergeRefresh(previous, results, now));
-  return { ok: failures.length === 0, failures, checkedAt: snapshot.checkedAt, count: snapshot.contests.length };
+  return { ok: failures.length === 0, failures, checkedAt: snapshot.checkedAt, count: snapshot.contests.length, snapshot };
 }

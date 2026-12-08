@@ -1,9 +1,7 @@
 import { botCategoryNames, botFeedDefaultLimit, botFeedMaxLimit, buildFeed, type FeedOptions } from "../../../../lib/bot";
 import { allCategories } from "../../../../lib/contests";
-import { visibleContests } from "../../../../lib/pickle";
-import { readSnapshot } from "../../../../lib/store";
-
-export const dynamic = "force-dynamic";
+import { connection } from "next/server";
+import { getContests } from "../../../data";
 
 const truthy = ["true", "1", "yes", "y", "on"];
 
@@ -24,6 +22,7 @@ function badRequest(error: string) {
  * message 문자열을 함께 담는다.
  */
 export async function GET(request: Request) {
+  await connection();
   const params = new URL(request.url).searchParams;
 
   const rawLimit = params.get("limit")?.trim();
@@ -51,8 +50,8 @@ export async function GET(request: Request) {
 
   const now = new Date();
   try {
-    const snapshot = await readSnapshot();
-    const feed = buildFeed(visibleContests(snapshot), now, options);
+    const { contests } = await getContests();
+    const feed = buildFeed(contests, now, options);
     return Response.json(
       {
         ok: true,

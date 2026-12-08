@@ -1,12 +1,11 @@
 import { materialKeyPattern, materialRoutePrefix } from "../../../../lib/contests";
 import { readMaterial } from "../../../../lib/materials";
-import { visibleContests } from "../../../../lib/pickle";
-import { readSnapshot } from "../../../../lib/store";
+import { getContests } from "../../../data";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
   if (!materialKeyPattern.test(key)) return new Response(null, { status: 404 });
-  const material = visibleContests(await readSnapshot()).flatMap((item) => item.attachments)
+  const material = (await getContests()).contests.flatMap((item) => item.attachments)
     .find((file) => file.url === materialRoutePrefix + key);
   if (!material) return new Response(null, { status: 404 });
   const body = await readMaterial(key);
