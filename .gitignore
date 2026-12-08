@@ -6,4 +6,6 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 data/.snapshot*.json
+data/.push*.json
+data/.tmp-*.json
 data/.materials/

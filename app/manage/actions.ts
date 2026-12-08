@@ -2,11 +2,13 @@
 
 import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { ZodError } from "zod";
 import { createManagerSession, managerCookie, managerSessionSeconds, managerSigningKey, secretsMatch, validManagerSession } from "../../lib/auth";
 import { materialMaxBytes, materialRoutePrefix, maxPickleBytes, supplementarySchema } from "../../lib/contests";
 import { allowedMaterial, saveMaterial, selectedMaterial } from "../../lib/materials";
 import { applySupplement, ContestMissingError, contestKey, mergePickle, parsePicklePayload, planPickleImport, visibleContests, type ImportPlan } from "../../lib/pickle";
+import { notifyLater } from "../../lib/push-send";
 import { contestsTag } from "../../lib/site";
 import { readSnapshot, SnapshotStorageError, updateSnapshot } from "../../lib/store";
 
@@ -53,11 +55,12 @@ export async function importPickle(_previous: Result, form: FormData): Promise<R
   try {
     const batch = parsePicklePayload(value);
     let plan: ImportPlan | undefined;
-    await updateSnapshot((snapshot) => {
+    const saved = await updateSnapshot((snapshot) => {
       plan = planPickleImport(snapshot, batch);
       return plan.accepted.length ? mergePickle(snapshot, plan.accepted, new Date()) : snapshot;
     });
     updateTag(contestsTag);
+    if (plan!.created) after(notifyLater(visibleContests(saved)));
     const { created, updated, duplicates } = plan!;
     const parts = [`새 공고 ${created}건`, `기존 공고 갱신 ${updated}건`];
     if (duplicates.length) parts.push(`중복으로 건너뜀 ${duplicates.length}건(${duplicates.map((item) => item.title).slice(0, 3).join(", ")}${duplicates.length > 3 ? " 외" : ""})`);

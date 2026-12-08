@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   title: { default: `${siteName} | 공모전 갤러리`, template: `%s | ${siteName}` },
   description: siteDescription,
   applicationName: siteName,
-  icons: { icon: "/unibi-bee.png", apple: "/unibi-bee.png" },
+  icons: { icon: "/unibi-bee.png", apple: "/icons/apple-touch-icon.png" },
+  // 아이폰 홈 화면에 설치했을 때 앱처럼 전체 화면으로 열린다.
+  appleWebApp: { capable: true, title: siteName, statusBarStyle: "default" },
   openGraph: { type: "website", locale: "ko_KR", siteName, title: `${siteName} | 공모전 갤러리`, description: siteDescription, url: "/", images: [{ url: "/unibi-bee.png", width: 192, height: 192 }] },
   twitter: { card: "summary", title: `${siteName} | 공모전 갤러리`, description: siteDescription },
   alternates: { canonical: "/" },

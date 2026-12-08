@@ -5,6 +5,7 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState, Vie
 import { browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, likedContests, type Contest } from "../lib/contests";
 import { boardSearch, defaultBoardState, dueDays, type BoardState } from "../lib/filters";
 import { Brand } from "./brand";
+import { AppRuntime, AppSheet } from "./ui/app-runtime";
 import { CalendarView } from "./ui/calendar-view";
 import { ContestCard } from "./ui/contest-card";
 import { ContestDialog } from "./ui/contest-dialog";
@@ -23,6 +24,7 @@ export function Board({ contests, nowIso, readFailed, initial }: {
   const today = dateInKorea(now);
   const [state, setState] = useState<BoardState>(initial);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [appOpen, setAppOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   const { ids: likeIds, toggle: toggleLike } = useLikes();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -61,6 +63,17 @@ export function Board({ contests, nowIso, readFailed, initial }: {
     const timer = setTimeout(() => setToast(null), 3200);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  // 연결된 상태에서 새로 받은 목록에 처음 보는 공고가 있으면 알려 준다.
+  const knownIds = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const ids = contests.map((item) => item.id);
+    const known = knownIds.current;
+    knownIds.current = new Set(ids);
+    if (!known) return;
+    const added = ids.filter((id) => !known.has(id)).length;
+    if (added) notify(`새 공고 ${added}건이 올라왔어요.`);
+  }, [contests, notify]);
 
   const hrefFor = (id: string) => boardSearch({ ...state, contest: id }) || "/";
 
@@ -121,18 +134,18 @@ export function Board({ contests, nowIso, readFailed, initial }: {
               <kbd aria-hidden="true">/</kbd>
             </label>
           </search>
-          <a className="icon-button app-bar-manage" href="/manage" aria-label="공고 관리" title="공고 관리">
-            <Icon name="settings" />
-          </a>
+          <button type="button" className="icon-button app-bar-manage" onClick={() => setAppOpen(true)}
+            aria-haspopup="dialog" aria-label="앱 설치 · 알림 설정" title="앱 설치 · 알림">
+            <Icon name="bell" />
+          </button>
         </div>
       </header>
 
       <main className="page main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">대학생 · 대학원생 · 일반인 공모전</p>
-            <h1 id="hero-title">{state.view === "gallery" ? <>꿀같은 공모전,<br />놓치지 말고 챙기세요</> : "관심 공고 마감 캘린더"}</h1>
-            <p className="hero-sub">매일 새 공고를 모아요. 하트로 담으면 마감일을 캘린더에서 챙길 수 있어요.</p>
+            <h1 id="hero-title">{state.view === "gallery" ? <>공모전,<br />한눈에.</> : "관심 공고 마감 캘린더"}</h1>
+            <p className="hero-sub">대학생·대학원생·일반인 공모전을 매일 모아 둡니다.<br />하트로 담고, 마감은 알림으로 받으세요.</p>
           </div>
           <Image className="hero-bee" src="/unibi-bee.png" width={120} height={120} alt="" priority />
           <ul className="stats" aria-label="공고 요약">
@@ -207,6 +220,8 @@ export function Board({ contests, nowIso, readFailed, initial }: {
 
       {/* 시트가 열려 있을 때는 전환 애니메이션 없이 바로 반영한다(카드 애니메이션이 시트 위에 그려지지 않게). */}
       <FilterSheet {...filterProps} onChange={(patch) => setState((current) => ({ ...current, ...patch }))} open={sheetOpen} onClose={() => setSheetOpen(false)} resultCount={sorted.length} />
+      <AppSheet open={appOpen} onClose={() => setAppOpen(false)} likes={likeIds} notify={notify} />
+      <AppRuntime likes={likeIds} notify={notify} />
       <ContestDialog item={selected} now={now} liked={selected ? likeIds.includes(selected.id) : false}
         onToggleLike={toggleLike} onClose={close} notify={notify} />
 

@@ -1,8 +1,11 @@
 import { revalidateTag } from "next/cache";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { secretsMatch } from "../../../../lib/auth";
+import { visibleContests } from "../../../../lib/pickle";
+import { notifyLater } from "../../../../lib/push-send";
 import { refreshContests } from "../../../../lib/refresh";
 import { contestsTag } from "../../../../lib/site";
+import { readSnapshot } from "../../../../lib/store";
 
 export const maxDuration = 45;
 
@@ -16,8 +19,10 @@ export async function GET(request: Request) {
   }
 
   try {
-    const result = await refreshContests();
+    const { snapshot, ...result } = await refreshContests();
     if (result.count !== undefined) revalidateTag(contestsTag, "max");
+    // 하루 한 번 도는 수집 뒤에 새 공고 알림과 관심 공고 마감(오늘·내일) 알림을 보낸다.
+    after(notifyLater(visibleContests(snapshot ?? await readSnapshot()), { deadlines: true }));
     return Response.json(result, { status: result.ok ? 200 : 502 });
   } catch (error) {
     console.error("Could not save the contest snapshot.", error);

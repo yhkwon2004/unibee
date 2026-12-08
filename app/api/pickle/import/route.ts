@@ -1,9 +1,11 @@
 import { revalidateTag } from "next/cache";
+import { after } from "next/server";
 import { ZodError } from "zod";
 import { pickleAuthError } from "../../../../lib/auth";
 import { maxPickleBytes } from "../../../../lib/contests";
 import { readJsonBody } from "../../../../lib/http";
-import { mergePickle, parsePicklePayload, planPickleImport, type ImportPlan } from "../../../../lib/pickle";
+import { mergePickle, parsePicklePayload, planPickleImport, visibleContests, type ImportPlan } from "../../../../lib/pickle";
+import { notifyLater } from "../../../../lib/push-send";
 import { contestsTag } from "../../../../lib/site";
 import { updateSnapshot } from "../../../../lib/store";
 
@@ -25,6 +27,8 @@ export async function POST(request: Request) {
       return plan.accepted.length ? mergePickle(previous, plan.accepted, new Date()) : previous;
     });
     revalidateTag(contestsTag, { expire: 0 });
+    // 새 공고가 있으면 응답을 보낸 뒤 구독자에게 푸시 알림을 보낸다.
+    if (plan!.created) after(notifyLater(visibleContests(snapshot)));
     return Response.json({
       accepted: plan!.accepted.length,
       created: plan!.created,
