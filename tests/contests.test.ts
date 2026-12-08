@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
 import { buildFeed } from "../lib/bot";
-import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, snapshotSchema, supplementarySchema } from "../lib/contests";
+import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, latestFirst, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, snapshotSchema, supplementarySchema, uploadedFirst, uploadedRanks } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -96,6 +96,46 @@ test("피클 공고는 원문 주소로 갱신하고 관리 화면에서 보완�
   assert.equal(displayed.summary, "피클 새 내용");
   assert.equal(displayed.note, "운영자가 추가한 안내");
   assert.throws(() => parsePicklePayload([{ ...original, posterUrl: "javascript:alert(1)" }]));
+});
+
+test("'새로 올린 순' 정렬은 같은 공고일이면 파일에 올린 순서를 지키고, 파일에 없는 공고는 그날 뒤에 둔다", () => {
+  const base = seed.find((item) => item.id === "krihs-397244")!;
+  const make = (id: string, title: string, startsAt: string) => contestSchema.parse({
+    ...base, id, title, publishedOn: "2026-12-08", startsAt, endsAt: "2026-12-31", url: `https://example.com/${id}`,
+  });
+  // 파일 맨 앞(index 0)이 가장 최근에 올린 공고다. '신규 공고순'은 접수 시작일이 늦은 쪽을 먼저 놓는다.
+  const curated = [make("just-added", "방금 올린 공고", "2026-12-01"), make("added-before", "그 전에 올린 공고", "2026-12-10")];
+  const uploaded = (items: typeof curated) => [...items].sort((a, b) => uploadedFirst(a, b, uploadedRanks(curated))).map(({ id }) => id);
+  assert.deepEqual(uploaded(curated), ["just-added", "added-before"]);
+  assert.deepEqual([...curated].sort(latestFirst).map(({ id }) => id), ["added-before", "just-added"]);
+  // 자동 수집분(파일에 없는 공고)은 같은 날의 맨 뒤에 붙는다.
+  const collected = contestSchema.parse({
+    ...base, id: "collected", title: "자동 수집 공고", publishedOn: "2026-12-08", startsAt: "2026-12-20",
+    endsAt: "2026-12-31", url: "https://example.com/collected",
+  });
+  assert.deepEqual(uploaded([collected, ...curated]), ["just-added", "added-before", "collected"]);
+});
+
+test("기본 목록은 data/contests.json 맨 앞에 올린 공고를 올린 순서 그대로 맨 위에 보여 준다", () => {
+  const shown = visibleContests(emptySnapshot);
+  const newestDay = seed.reduce((day, item) => ((item.publishedOn ?? "") > day ? item.publishedOn! : day), "");
+  const sameDayInFile = seed.filter((item) => item.publishedOn === newestDay).map(({ id }) => id);
+  assert.deepEqual(shown.slice(0, sameDayInFile.length).map(({ id }) => id), sameDayInFile);
+  // 공고일이 같은 공고끼리는 파일에 올린 순서를 그대로 지킨다.
+  const byDay = new Map<string, string[]>();
+  for (const item of seed) byDay.set(item.publishedOn ?? "", [...(byDay.get(item.publishedOn ?? "") ?? []), item.id]);
+  for (const [day, ids] of byDay) {
+    if (!day) continue;
+    assert.deepEqual(shown.filter((item) => item.publishedOn === day).map(({ id }) => id), ids, day);
+  }
+  // 공고일이 없는 옛 공고는 뒤에 모여, 방금 올린 공고를 아래로 밀지 않는다.
+  const firstUndated = shown.findIndex(({ publishedOn }) => !publishedOn);
+  assert.ok(shown.slice(firstUndated).every(({ publishedOn }) => !publishedOn));
+  // 피클 API로 새로 들어온 공고도 맨 위에 온다.
+  const url = "https://example.com/brand-new";
+  const batch = parsePicklePayload([{ title: "방금 들어온 공고", organizer: "주최", url, publishedOn: newestDay, endsAt: "2026-12-31" }]);
+  const pickup = visibleContests(mergePickle(emptySnapshot, batch, new Date("2026-12-08T09:00:00+09:00")));
+  assert.equal(pickup[0].url, url);
 });
 
 test("기존 공고와 원문이 같은 피클 항목은 새 카드 대신 기존 공고의 빈 필드를 보완한다", () => {

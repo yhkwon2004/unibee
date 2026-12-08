@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState, ViewTransition } from "react";
-import { browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, likedContests, type Contest } from "../lib/contests";
+import { browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, latestFirst, likedContests, type Contest } from "../lib/contests";
 import { boardSearch, defaultBoardState, dueDays, type BoardState } from "../lib/filters";
 import { Brand } from "./brand";
 import { AppRuntime, AppSheet } from "./ui/app-runtime";
@@ -92,11 +92,12 @@ export function Board({ contests, nowIso, readFailed, initial }: {
     if (!term) return true;
     return normalize([item.title, item.organizer, item.category, item.eligibility, item.summary, item.note, ...item.audiences].join(" ")).includes(term);
   });
+  // 기본 '새로 올린 순'은 서버가 준 순서(공고일 최신, 같은 날은 올린 순)를 그대로 쓴다.
   const sorted = state.sort === "deadline"
     ? [...visible].sort((a, b) =>
       Number(contestStatus(a, now) === "마감") - Number(contestStatus(b, now) === "마감") ||
       deadlineTime(a.endsAt) - deadlineTime(b.endsAt))
-    : visible;
+    : state.sort === "latest" ? [...visible].sort(latestFirst) : visible;
 
   const categoryCounts = Object.fromEntries(categories.map((category) => [category, listed.filter((item) => item.category === category).length]));
   const openNow = listed.filter((item) => contestStatus(item, now) === "접수 중");
@@ -149,11 +150,11 @@ export function Board({ contests, nowIso, readFailed, initial }: {
           </div>
           <Image className="hero-bee" src="/unibi-bee.png" width={120} height={120} alt="" priority />
           <ul className="stats" aria-label="공고 요약">
-            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "접수 중", due: "all", sort: "latest" })}>
+            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "접수 중", due: "all", sort: "uploaded" })}>
               <strong>{stats.open}</strong><span>접수 중</span></button></li>
             <li><button type="button" className="stat stat-urgent" onClick={() => go({ view: "gallery", status: "접수 중", due: "week", sort: "deadline" })}>
               <strong>{stats.week}</strong><span>7일 내 마감</span></button></li>
-            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "전체", due: "all", sort: "latest" })}>
+            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "전체", due: "all", sort: "uploaded" })}>
               <strong>{stats.fresh}</strong><span>새 공고</span></button></li>
             <li><button type="button" className="stat stat-liked" onClick={() => go({ view: "calendar" })}>
               <strong>{stats.liked}</strong><span>관심</span></button></li>

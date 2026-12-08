@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import curated from "../data/contests.json";
 import {
-  combineContests, contestSchema, contestStatus, daysUntil, latestFirst, pickleContestSchema, supplementarySchema,
-  type Contest, type Snapshot,
+  combineContests, contestSchema, contestStatus, daysUntil, pickleContestSchema, supplementarySchema, uploadedFirst,
+  uploadedRanks, type Contest, type Snapshot,
 } from "./contests";
 
 const initialContests = contestSchema.array().parse(curated);
@@ -45,6 +45,12 @@ export function mergePickle(snapshot: Snapshot, batch: PickleBatch, now: Date): 
 }
 
 export function visibleContests(snapshot: Snapshot) {
+  // '새로 올린 순' 정렬에 쓰는 올린 순서. 파일에 올린 공고가 앞쪽 index일수록 최근이고,
+  // 피클 API로만 들어온 공고는 파일 뒤에 덧붙인 셈이므로 가장 최근에 올린 것으로 본다(배열의 뒤쪽이 더 최근).
+  const uploaded = uploadedRanks(initialContests);
+  snapshot.pickleContests.forEach((item, index) => {
+    if (!uploaded.has(item.id)) uploaded.set(item.id, -index - 1);
+  });
   const byUrl = new Map(snapshot.pickleContests.map((item) => [contestKey(item.url), item]));
   for (const item of combineContests(initialContests, snapshot.contests)) {
     const key = contestKey(item.url);
@@ -65,7 +71,7 @@ export function visibleContests(snapshot: Snapshot) {
     if (!supplement) return item;
     const attachments = new Map([...item.attachments, ...(supplement.attachments ?? [])].map((file) => [file.url, file]));
     return { ...item, ...supplement, attachments: [...attachments.values()] };
-  }).sort(latestFirst);
+  }).sort((a, b) => uploadedFirst(a, b, uploaded));
 }
 
 /* ───────────── 피클이 기존 공고를 찾고 이어서 올리기 위한 도구 ───────────── */

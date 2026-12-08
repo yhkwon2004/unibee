@@ -6,7 +6,11 @@ import { audiences, categories } from "./contests";
  */
 export const statusOptions = ["전체", "접수 중", "접수 예정", "마감"] as const;
 export const audienceOptions = ["전체 대상", ...audiences] as const;
-export const sortOptions = { latest: "신규 공고순", deadline: "마감 임박순" } as const;
+/**
+ * 정렬. 기본값은 '새로 올린 순'으로, 방금 올린 공고가 맨 위에 온다.
+ * '신규 공고순'은 예전처럼 공고일(없으면 접수 시작일)을 날짜로 보고 정렬한다.
+ */
+export const sortOptions = { uploaded: "새로 올린 순", latest: "신규 공고순", deadline: "마감 임박순" } as const;
 /** 마감까지 남은 기간으로 좁히기. all이면 제한 없음. */
 export const dueOptions = { all: "전체", week: "7일 이내", month: "30일 이내" } as const;
 export type BoardDue = keyof typeof dueOptions;
@@ -30,7 +34,7 @@ export type BoardState = {
 
 export const defaultBoardState: BoardState = {
   q: "", view: "gallery", categories: [], wonkwang: false, liked: false,
-  audience: "전체 대상", status: "전체", sort: "latest", due: "all", contest: null,
+  audience: "전체 대상", status: "전체", sort: "uploaded", due: "all", contest: null,
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -57,7 +61,8 @@ export function parseBoardState(params: Params): BoardState {
     liked: flag(params, "liked"),
     audience: pick(audienceOptions, one(params, "aud"), "전체 대상"),
     status: pick(statusOptions, one(params, "status"), "전체"),
-    sort: one(params, "sort") === "deadline" ? "deadline" : "latest",
+    // 예전 주소의 ?sort=latest, ?sort=deadline은 그대로 받는다.
+    sort: pick(Object.keys(sortOptions) as BoardSort[], one(params, "sort"), "uploaded"),
     due: pick(["week", "month"] as const, one(params, "due"), "all" as BoardDue) as BoardDue,
     contest: /^[a-z0-9-]{1,140}$/.test(contest) ? contest : null,
   };
@@ -79,7 +84,7 @@ export function boardSearch(state: BoardState): string {
   if (state.liked) params.set("liked", "1");
   if (state.audience !== "전체 대상") params.set("aud", state.audience);
   if (state.status !== "전체") params.set("status", state.status);
-  if (state.sort !== "latest") params.set("sort", state.sort);
+  if (state.sort !== "uploaded") params.set("sort", state.sort);
   if (state.due !== "all") params.set("due", state.due);
   if (state.contest) params.set("c", state.contest);
   const text = params.toString();

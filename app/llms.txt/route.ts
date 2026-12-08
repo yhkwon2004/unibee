@@ -40,6 +40,7 @@ export async function GET() {
 날짜는 YYYY-MM-DD, 시간이 확인되면 한국시간 YYYY-MM-DDTHH:mm:ss. 한 번에 최대 30건, 64KB.
 audiences는 "대학생", "대학원생", "일반인" 중 해당하는 값. category는 "기획·아이디어", "데이터·IT", "영상·디자인", "학술·논문", "인문·사회", "교육", "기타" 중 하나.
 posterUrl은 공식 포스터를 바로 여는 HTTPS 이미지 주소일 때만 넣습니다. 확인되지 않은 선택 항목은 뺍니다.
+publishedOn에는 원문에 적힌 게시일을 넣습니다. 갤러리 기본 정렬("새로 올린 순")이 게시일 최신순으로 보여 주고, 게시일이 없으면 목록 뒤로 밀립니다.
 
 \`\`\`json
 {"contests":[{"title":"공고명","organizer":"주최기관","url":"공고 원문 URL","endsAt":"2027-01-31","startsAt":"2027-01-02","publishedOn":"2027-01-02","category":"기획·아이디어","audiences":["대학생"],"eligibility":"참가 자격","summary":"공고 요약","applyUrl":"신청 URL","posterUrl":"https://…/poster.jpg","attachments":[{"label":"신청서","url":"자료 URL"}]}]}

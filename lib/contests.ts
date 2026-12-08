@@ -207,6 +207,7 @@ export function showDate(value: string) {
   return day.replaceAll("-", ".") + (clock ? ` ${clock}` : "");
 }
 
+/** '신규 공고순': 공고일(없으면 접수 시작일)이 최근인 것 먼저, 접수 시작일·제목 순. */
 export function latestFirst(a: Contest, b: Contest) {
   const aDay = a.publishedOn ?? a.startsAt?.slice(0, 10) ?? "";
   const bDay = b.publishedOn ?? b.startsAt?.slice(0, 10) ?? "";
@@ -214,6 +215,26 @@ export function latestFirst(a: Contest, b: Contest) {
     Number(Boolean(b.publishedOn)) - Number(Boolean(a.publishedOn)) ||
     (b.startsAt ?? "").localeCompare(a.startsAt ?? "") ||
     a.title.localeCompare(b.title, "ko");
+}
+
+/**
+ * '새로 올린 순': 공고일(publishedOn)이 최근인 공고 먼저, 같은 날이면 목록 파일에 올린 순서대로.
+ * uploaded는 공고 id별로 '몇 번째로 올렸는지'를 담은 지도이고, 작을수록 최근에 올린 공고다
+ * (data/contests.json은 새 공고를 맨 앞에 넣는다). 지도에 없는 공고(자동 수집분)는 그날의 맨 뒤에 둔다.
+ * 공고일이 없는 옛 공고는 뒤로 모아 두어, 방금 올린 공고가 그 아래로 밀리지 않게 한다.
+ */
+export function uploadedFirst(a: Contest, b: Contest, uploaded: ReadonlyMap<string, number> = new Map()) {
+  const day = (b.publishedOn ?? "").localeCompare(a.publishedOn ?? "");
+  if (day) return day;
+  const aPosted = uploaded.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+  const bPosted = uploaded.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+  if (aPosted !== bPosted) return aPosted - bPosted;
+  return latestFirst(a, b);
+}
+
+/** 목록 파일에 올린 순서: 배열의 앞쪽 index일수록 최근에 올린 공고다. */
+export function uploadedRanks(items: { id: string }[]) {
+  return new Map(items.map((item, index) => [item.id, index]));
 }
 
 export function combineContests(curated: Contest[], collected: Contest[]) {

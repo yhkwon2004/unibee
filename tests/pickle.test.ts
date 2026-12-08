@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { emptySnapshot } from "../lib/contests";
-import { activeFilterCount, boardSearch, defaultBoardState, parseBoardState } from "../lib/filters";
+import { activeFilterCount, boardSearch, defaultBoardState, parseBoardState, sortOptions } from "../lib/filters";
 import { deadlineIcs, googleCalendarUrl } from "../lib/ics";
 import {
   applySupplementBatch, contestKey, mergePickle, parsePicklePayload, parseSupplementPayload, pickleCatalog,
@@ -74,6 +74,18 @@ test("화면 상태는 주소로 주고받고 잘못된 값은 기본값으로 �
   assert.equal(activeFilterCount(state), 5);
   assert.equal(activeFilterCount(defaultBoardState), 0);
   assert.deepEqual(parseBoardState({ cat: ["교육,기타"] }).categories, ["교육", "기타"]);
+});
+
+test("정렬 기본값은 '새로 올린 순'이고 예전 주소의 정렬값도 그대로 읽는다", () => {
+  assert.equal(defaultBoardState.sort, "uploaded");
+  assert.equal(sortOptions.uploaded, "새로 올린 순");
+  assert.deepEqual(parseBoardState(new URLSearchParams("")), defaultBoardState);
+  assert.equal(parseBoardState(new URLSearchParams("sort=latest")).sort, "latest");
+  assert.equal(parseBoardState(new URLSearchParams("sort=uploaded")).sort, "uploaded");
+  assert.equal(parseBoardState(new URLSearchParams("sort=없는정렬")).sort, "uploaded");
+  // 기본값과 같으면 주소에 쓰지 않고, 다른 정렬만 주소에 담는다.
+  assert.equal(boardSearch({ ...defaultBoardState, sort: "deadline" }), "?sort=deadline");
+  assert.equal(boardSearch({ ...defaultBoardState, sort: "latest" }), "?sort=latest");
 });
 
 test("마감일은 하루 일정 .ics와 Google 캘린더 주소로 내보낸다", () => {
