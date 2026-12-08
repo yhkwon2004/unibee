@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import { browsableContests, categories, contestStatus, dateInKorea, daysUntil, deadlineTime, likedContests, type Contest } from "../lib/contests";
-import { boardSearch, defaultBoardState, type BoardState } from "../lib/filters";
+import { boardSearch, defaultBoardState, dueDays, type BoardState } from "../lib/filters";
 import { Brand } from "./brand";
 import { CalendarView } from "./ui/calendar-view";
 import { ContestCard } from "./ui/contest-card";
 import { ContestDialog } from "./ui/contest-dialog";
-import { Filters } from "./ui/filters";
+import { ActiveFilters, FilterSheet, SortSelect, Toolbar } from "./ui/filters";
+import { SiteFooter } from "./ui/footer";
 import { Icon } from "./ui/icons";
 import { isFresh } from "./ui/model";
 import { useLikes } from "./ui/use-likes";
@@ -20,6 +22,7 @@ export function Board({ contests, nowIso, readFailed, initial }: {
   const now = useMemo(() => new Date(nowIso), [nowIso]);
   const today = dateInKorea(now);
   const [state, setState] = useState<BoardState>(initial);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   const { ids: likeIds, toggle: toggleLike } = useLikes();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -46,6 +49,10 @@ export function Board({ contests, nowIso, readFailed, initial }: {
   const update = useCallback((patch: Partial<BoardState>) => {
     startTransition(() => setState((current) => ({ ...current, ...patch })));
   }, []);
+  const go = useCallback((patch: Partial<BoardState>) => {
+    update(patch);
+    document.getElementById("listings")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [update]);
   const open = useCallback((id: string) => setState((current) => ({ ...current, contest: id })), []);
   const close = useCallback(() => setState((current) => (current.contest ? { ...current, contest: null } : current)), []);
   const notify = useCallback((message: string) => setToast({ id: Date.now(), message }), []);
@@ -63,9 +70,14 @@ export function Board({ contests, nowIso, readFailed, initial }: {
   const visible = browsableContests(contests, state.categories, now, { wonkwangOnly: state.wonkwang }).filter((item) => {
     if (state.liked && !likeIds.includes(item.id)) return false;
     if (state.audience !== "전체 대상" && !item.audiences.includes(state.audience)) return false;
-    if (state.status !== "전체" && contestStatus(item, now) !== state.status) return false;
+    const status = contestStatus(item, now);
+    if (state.status !== "전체" && status !== state.status) return false;
+    if (state.due !== "all") {
+      const days = daysUntil(item.endsAt, now);
+      if (status === "마감" || days < 0 || days > dueDays[state.due]) return false;
+    }
     if (!term) return true;
-    return normalize([item.title, item.organizer, item.category, item.eligibility, item.summary, item.note].join(" ")).includes(term);
+    return normalize([item.title, item.organizer, item.category, item.eligibility, item.summary, item.note, ...item.audiences].join(" ")).includes(term);
   });
   const sorted = state.sort === "deadline"
     ? [...visible].sort((a, b) =>
@@ -74,14 +86,17 @@ export function Board({ contests, nowIso, readFailed, initial }: {
     : visible;
 
   const categoryCounts = Object.fromEntries(categories.map((category) => [category, listed.filter((item) => item.category === category).length]));
-  const open7 = listed.filter((item) => contestStatus(item, now) === "접수 중");
+  const openNow = listed.filter((item) => contestStatus(item, now) === "접수 중");
   const stats = {
-    open: open7.length,
-    week: open7.filter((item) => daysUntil(item.endsAt, now) <= 7).length,
+    open: openNow.length,
+    week: openNow.filter((item) => daysUntil(item.endsAt, now) <= 7).length,
     fresh: listed.filter((item) => isFresh(item, now)).length,
     liked: likedContests(contests, likeIds).length,
   };
   const selected = state.contest ? contests.find((item) => item.id === state.contest) : undefined;
+  const filterProps = { state, onChange: update, categoryCounts, likeCount: stats.liked };
+  const galleryTab = state.view === "gallery" && !state.liked;
+  const likedTab = state.view === "gallery" && state.liked;
 
   return (
     <>
@@ -90,7 +105,7 @@ export function Board({ contests, nowIso, readFailed, initial }: {
           <Brand />
           <div className="segmented" role="tablist" aria-label="공고 보기">
             <button type="button" role="tab" aria-selected={state.view === "gallery"} onClick={() => update({ view: "gallery" })}>
-              <Icon name="grid" size={18} />갤러리
+              <Icon name="grid" size={18} />공모전
             </button>
             <button type="button" role="tab" aria-selected={state.view === "calendar"} onClick={() => update({ view: "calendar" })}>
               <Icon name="calendar" size={18} />마감 캘린더
@@ -112,35 +127,38 @@ export function Board({ contests, nowIso, readFailed, initial }: {
         </div>
       </header>
 
-      <main id="listings" className="page main" tabIndex={-1}>
+      <main className="page main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><Icon name="bolt" size={16} />매일 업데이트되는 공모전 큐레이션</p>
-            <h1 id="hero-title">{state.view === "gallery" ? "지금 도전할 공모전을 찾아보세요" : "관심 공고 마감 캘린더"}</h1>
-            <p className="hero-sub">대학생 · 대학원생 · 일반인이 참여할 수 있는 공모전과 교육을 모았어요. 하트로 담고 마감일을 놓치지 마세요.</p>
+            <p className="eyebrow">대학생 · 대학원생 · 일반인 공모전</p>
+            <h1 id="hero-title">{state.view === "gallery" ? <>꿀같은 공모전,<br />놓치지 말고 챙기세요</> : "관심 공고 마감 캘린더"}</h1>
+            <p className="hero-sub">매일 새 공고를 모아요. 하트로 담으면 마감일을 캘린더에서 챙길 수 있어요.</p>
           </div>
+          <Image className="hero-bee" src="/unibi-bee.png" width={120} height={120} alt="" priority />
           <ul className="stats" aria-label="공고 요약">
-            <li><button type="button" className="stat" onClick={() => update({ view: "gallery", status: "접수 중", sort: "latest" })}>
+            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "접수 중", due: "all", sort: "latest" })}>
               <strong>{stats.open}</strong><span>접수 중</span></button></li>
-            <li><button type="button" className="stat stat-urgent" onClick={() => update({ view: "gallery", status: "접수 중", sort: "deadline" })}>
+            <li><button type="button" className="stat stat-urgent" onClick={() => go({ view: "gallery", status: "접수 중", due: "week", sort: "deadline" })}>
               <strong>{stats.week}</strong><span>7일 내 마감</span></button></li>
-            <li><button type="button" className="stat" onClick={() => update({ view: "gallery", sort: "latest", status: "전체" })}>
-              <strong>{stats.fresh}</strong><span>새로 올라옴</span></button></li>
-            <li><button type="button" className="stat stat-liked" onClick={() => update({ view: "calendar" })}>
-              <strong>{stats.liked}</strong><span>관심 공고</span></button></li>
+            <li><button type="button" className="stat" onClick={() => go({ view: "gallery", status: "전체", due: "all", sort: "latest" })}>
+              <strong>{stats.fresh}</strong><span>새 공고</span></button></li>
+            <li><button type="button" className="stat stat-liked" onClick={() => go({ view: "calendar" })}>
+              <strong>{stats.liked}</strong><span>관심</span></button></li>
           </ul>
         </section>
 
         {readFailed && <p className="notice" role="status">최신 공고를 불러오지 못해 초기 등록 공고를 표시합니다.</p>}
 
-        <Filters state={state} onChange={update} categoryCounts={categoryCounts} likeCount={stats.liked} />
+        <div id="listings" className="listings-anchor" tabIndex={-1} />
+        <Toolbar {...filterProps} onOpenSheet={() => setSheetOpen(true)} />
+        <ActiveFilters state={state} onChange={update} />
 
         <ViewTransition key={state.view} enter="vt-slide-up" exit="vt-fade-out" default="none">
           {state.view === "gallery" ? (
             <section aria-labelledby="results-heading" className="results">
               <div className="results-head">
                 <h2 id="results-heading" aria-live="polite">공고 <strong>{sorted.length}</strong>건</h2>
-                {state.q && <p className="results-query">‘{state.q}’ 검색 결과</p>}
+                <SortSelect value={state.sort} onChange={(sort) => update({ sort })} />
               </div>
               {sorted.length ? (
                 <ul className="card-grid" role="list">
@@ -153,10 +171,10 @@ export function Board({ contests, nowIso, readFailed, initial }: {
                 </ul>
               ) : (
                 <div className="empty-state">
-                  <div className="empty-art" aria-hidden="true"><Icon name="search" size={40} /></div>
-                  <h3>조건에 맞는 공고가 없어요</h3>
-                  <p>검색어를 줄이거나 필터를 초기화해 보세요.</p>
-                  <button type="button" className="button button-tonal" onClick={() => update({ ...defaultBoardState })}>
+                  <div className="empty-art" aria-hidden="true"><Icon name={state.liked ? "heart" : "search"} size={34} /></div>
+                  <h3>{state.liked && stats.liked === 0 ? "아직 관심 공고가 없어요" : "조건에 맞는 공고가 없어요"}</h3>
+                  <p>{state.liked && stats.liked === 0 ? "공고 카드의 하트를 누르면 여기에 모여요." : "검색어를 줄이거나 필터를 지워 보세요."}</p>
+                  <button type="button" className="button button-filled" onClick={() => update({ ...defaultBoardState })}>
                     전체 공고 보기
                   </button>
                 </div>
@@ -170,17 +188,25 @@ export function Board({ contests, nowIso, readFailed, initial }: {
         </ViewTransition>
       </main>
 
-      <footer className="site-footer">
-        <div className="page footer-inner">
-          <p>유니비는 공개된 공모전 공고를 모아 보여 줍니다. 접수 조건과 일정은 반드시 주최기관 원문에서 확인하세요.</p>
-          <nav aria-label="바로가기">
-            <a href="/manage">공고 관리</a>
-            <a href="/llms.txt">AI 에이전트 안내(llms.txt)</a>
-            <a href="/api/bot/feed">카톡 봇 피드</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter year={Number(today.slice(0, 4))} />
 
+      <nav className="bottom-nav" aria-label="주요 화면">
+        <button type="button" aria-current={galleryTab ? "page" : undefined} onClick={() => go({ view: "gallery", liked: false })}>
+          <span className="bottom-nav-icon"><Icon name="grid" /></span>공모전
+        </button>
+        <button type="button" aria-current={state.view === "calendar" ? "page" : undefined} onClick={() => go({ view: "calendar" })}>
+          <span className="bottom-nav-icon"><Icon name="calendar" /></span>캘린더
+        </button>
+        <button type="button" aria-current={likedTab ? "page" : undefined} onClick={() => go({ view: "gallery", liked: true })}>
+          <span className="bottom-nav-icon"><Icon name="heart" />{stats.liked > 0 && <span className="bottom-nav-badge">{stats.liked}</span>}</span>관심
+        </button>
+        <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); searchRef.current?.focus({ preventScroll: true }); }}>
+          <span className="bottom-nav-icon"><Icon name="search" /></span>검색
+        </button>
+      </nav>
+
+      {/* 시트가 열려 있을 때는 전환 애니메이션 없이 바로 반영한다(카드 애니메이션이 시트 위에 그려지지 않게). */}
+      <FilterSheet {...filterProps} onChange={(patch) => setState((current) => ({ ...current, ...patch }))} open={sheetOpen} onClose={() => setSheetOpen(false)} resultCount={sorted.length} />
       <ContestDialog item={selected} now={now} liked={selected ? likeIds.includes(selected.id) : false}
         onToggleLike={toggleLike} onClose={close} notify={notify} />
 

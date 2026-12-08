@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { emptySnapshot } from "../lib/contests";
-import { boardSearch, defaultBoardState, parseBoardState } from "../lib/filters";
+import { activeFilterCount, boardSearch, defaultBoardState, parseBoardState } from "../lib/filters";
 import { deadlineIcs, googleCalendarUrl } from "../lib/ics";
 import {
   applySupplementBatch, contestKey, mergePickle, parsePicklePayload, parseSupplementPayload, pickleCatalog,
@@ -63,14 +63,16 @@ test("피클 보완 API 형식은 key나 url로 공고를 고르고 없는 공�
 });
 
 test("화면 상태는 주소로 주고받고 잘못된 값은 기본값으로 둔다", () => {
-  const state = parseBoardState(new URLSearchParams("q=AI&view=calendar&cat=데이터·IT&cat=없는분야&wku=1&aud=대학원생&status=접수 중&sort=deadline&c=gling-2026"));
+  const state = parseBoardState(new URLSearchParams("q=AI&view=calendar&cat=데이터·IT&cat=없는분야&wku=1&aud=대학원생&status=접수 중&sort=deadline&due=week&c=gling-2026"));
   assert.deepEqual(state, {
     q: "AI", view: "calendar", categories: ["데이터·IT"], wonkwang: true, liked: false,
-    audience: "대학원생", status: "접수 중", sort: "deadline", contest: "gling-2026",
+    audience: "대학원생", status: "접수 중", sort: "deadline", due: "week", contest: "gling-2026",
   });
   assert.deepEqual(parseBoardState(new URLSearchParams(boardSearch(state))), state);
   assert.equal(boardSearch(defaultBoardState), "");
-  assert.deepEqual(parseBoardState({ aud: "외계인", c: "<script>", view: "x" }), defaultBoardState);
+  assert.deepEqual(parseBoardState({ aud: "외계인", c: "<script>", view: "x", due: "year" }), defaultBoardState);
+  assert.equal(activeFilterCount(state), 5);
+  assert.equal(activeFilterCount(defaultBoardState), 0);
   assert.deepEqual(parseBoardState({ cat: ["교육,기타"] }).categories, ["교육", "기타"]);
 });
 

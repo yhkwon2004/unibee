@@ -8,6 +8,7 @@ import { contestKey, missingFields, supplementLabels } from "../../lib/pickle";
 import { siteUrl } from "../../lib/site";
 import { Brand } from "../brand";
 import { getContests } from "../data";
+import { SiteFooter } from "../ui/footer";
 import { Icon } from "../ui/icons";
 import { signOut } from "./actions";
 import { ContestEditor, Login, PickleImport, PicklePrompt } from "./forms";
@@ -22,7 +23,7 @@ export default function Manage() {
   );
 }
 
-function ManageShell({ signedIn, children }: { signedIn: boolean; children: React.ReactNode }) {
+function ManageShell({ signedIn, children, year }: { signedIn: boolean; children: React.ReactNode; year?: number }) {
   return (
     <>
       <header className="app-bar">
@@ -35,6 +36,7 @@ function ManageShell({ signedIn, children }: { signedIn: boolean; children: Reac
         </div>
       </header>
       <main className={`page main manage${signedIn ? "" : " manage-sign-in"}`}>{children}</main>
+      {year && <SiteFooter year={year} />}
     </>
   );
 }
@@ -43,10 +45,11 @@ const kst = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "
 
 async function ManageContent() {
   const signedIn = validManagerSession(managerSigningKey(), (await cookies()).get(managerCookie)?.value);
-  if (!signedIn) return <ManageShell signedIn={false}><Login /></ManageShell>;
-
   await connection();
   const now = new Date();
+  const year = Number(now.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).slice(0, 4));
+  if (!signedIn) return <ManageShell signedIn={false} year={year}><Login /></ManageShell>;
+
   const { contests, pickleImportedAt } = await getContests();
   const editable = contests.map((item) => ({
     key: contestKey(item.url), title: item.title, organizer: item.organizer, eligibility: item.eligibility,
@@ -59,7 +62,7 @@ async function ManageContent() {
   const fromPickle = contests.filter((item) => item.id.startsWith("pickle-")).length;
 
   return (
-    <ManageShell signedIn>
+    <ManageShell signedIn year={year}>
       <header className="manage-heading">
         <div>
           <p className="eyebrow"><Icon name="settings" size={16} />운영자 전용</p>

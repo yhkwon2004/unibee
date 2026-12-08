@@ -7,6 +7,10 @@ import { audiences, categories } from "./contests";
 export const statusOptions = ["전체", "접수 중", "접수 예정", "마감"] as const;
 export const audienceOptions = ["전체 대상", ...audiences] as const;
 export const sortOptions = { latest: "신규 공고순", deadline: "마감 임박순" } as const;
+/** 마감까지 남은 기간으로 좁히기. all이면 제한 없음. */
+export const dueOptions = { all: "전체", week: "7일 이내", month: "30일 이내" } as const;
+export type BoardDue = keyof typeof dueOptions;
+export const dueDays: Record<Exclude<BoardDue, "all">, number> = { week: 7, month: 30 };
 
 export type BoardView = "gallery" | "calendar";
 export type BoardSort = keyof typeof sortOptions;
@@ -19,13 +23,14 @@ export type BoardState = {
   audience: (typeof audienceOptions)[number];
   status: (typeof statusOptions)[number];
   sort: BoardSort;
+  due: BoardDue;
   /** 상세 창으로 연 공고 id */
   contest: string | null;
 };
 
 export const defaultBoardState: BoardState = {
   q: "", view: "gallery", categories: [], wonkwang: false, liked: false,
-  audience: "전체 대상", status: "전체", sort: "latest", contest: null,
+  audience: "전체 대상", status: "전체", sort: "latest", due: "all", contest: null,
 };
 
 type Params = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -53,8 +58,15 @@ export function parseBoardState(params: Params): BoardState {
     audience: pick(audienceOptions, one(params, "aud"), "전체 대상"),
     status: pick(statusOptions, one(params, "status"), "전체"),
     sort: one(params, "sort") === "deadline" ? "deadline" : "latest",
+    due: pick(["week", "month"] as const, one(params, "due"), "all" as BoardDue) as BoardDue,
     contest: /^[a-z0-9-]{1,140}$/.test(contest) ? contest : null,
   };
+}
+
+/** 결과를 좁히는 필터 수(검색어·정렬·보기 제외). 필터 버튼 배지에 쓴다. */
+export function activeFilterCount(state: BoardState) {
+  return state.categories.length + Number(state.wonkwang) + Number(state.liked) +
+    Number(state.audience !== "전체 대상") + Number(state.status !== "전체") + Number(state.due !== "all");
 }
 
 /** 기본값과 다른 항목만 담은 쿼리 문자열. 모두 기본값이면 빈 문자열이다. */
@@ -68,6 +80,7 @@ export function boardSearch(state: BoardState): string {
   if (state.audience !== "전체 대상") params.set("aud", state.audience);
   if (state.status !== "전체") params.set("status", state.status);
   if (state.sort !== "latest") params.set("sort", state.sort);
+  if (state.due !== "all") params.set("due", state.due);
   if (state.contest) params.set("c", state.contest);
   const text = params.toString();
   return text ? `?${text}` : "";
