@@ -1,5 +1,43 @@
 [
   {
+    "id": "kotra-export-1trillion-idea-2026",
+    "title": "Post 수출 1조 달러 청년 아이디어 공모전",
+    "organizer": "대한무역투자진흥공사(KOTRA)",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "eligibility": "대학생·일반인 개인 또는 3인 이하 팀(팀당 최대 2건).",
+    "summary": "수출 1조 달러 달성 이후 한국 수출의 방향성(시장·품목·방식 변화, 일자리 창출 등)을 제안하는 아이디어 공모전. 총 300만 원 규모(대상 100만 원), A4 10페이지 이내 제출.",
+    "startsAt": "2026-11-24",
+    "endsAt": "2026-12-13",
+    "url": "https://linkareer.com/activity/366898",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kotra-export-1trillion-idea-2026.jpg",
+    "note": "1차 발표 12-18(총 7팀), 최종 PT 12-22 코트라 본사. 무역투자24 양식 작성 후 rc_hq@kotra.or.kr 제출, 참가상 3.5만 원 상당.",
+    "publishedOn": "2026-12-08"
+  },
+  {
+    "id": "miryang-arirang-ai-poster-2026",
+    "title": "[밀양시] 밀양아리랑대축제 AI 포스터 공모전",
+    "organizer": "밀양시청",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "밀양아리랑대축제에 관심 있는 누구나(만 14세 미만은 법정대리인 동의). 개인 참여만 가능, 1인 1점.",
+    "summary": "생성형 AI로 밀양아리랑대축제 홍보 포스터 이미지를 만드는 공모전. 최우수 50만 원 1명, 우수 20만 원 2명, 총 90만 원 규모. 세로형 4:5 비율 JPG/PNG(10MB 이하) 제출.",
+    "startsAt": "2026-11-16",
+    "endsAt": "2026-12-11T18:00:00",
+    "url": "https://linkareer.com/activity/365775",
+    "applyUrl": "https://naver.me/5imiCfUX",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/miryang-arirang-ai-poster-2026.jpg",
+    "note": "결과 발표 2026-12-18 밀양시 누리집 게시 및 개별 안내. 문의 밀양시청 관광진흥과 055-359-5790.",
+    "publishedOn": "2026-12-08"
+  },
+  {
     "id": "knu-banguseok-concert-ai-next-2027",
     "title": "방구석콘서트 : AI NEXT 2027",
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/knu-banguseok-concert-ai-next-2027.jpg",
