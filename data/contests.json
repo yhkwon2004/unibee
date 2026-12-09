@@ -1,5 +1,59 @@
 [
   {
+    "id": "sangha-photo-2027",
+    "title": "제8회 상하사진전",
+    "organizer": "상하농원(유)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-03-31",
+    "publishedOn": "2026-12-09",
+    "url": "https://m.site.naver.com/2mJvG",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/sangha-photo-2027.jpg",
+    "eligibility": "응모대상 제한 없음 — 사진을 좋아하는 누구나. 고창 상하농원에서 담은 작품이어야 합니다.",
+    "summary": "상하농원의 겨울과 초봄을 담는 사진 공모전. 인물·동물·풍경 3개 부문, 대상 300만 원과 스위트룸 숙박권을 포함해 13점을 시상합니다(접수 2026-12-01~2027-03-31, 상하농원 홈페이지에서만 접수)."
+  },
+  {
+    "id": "fishing-gear-video-photo-2026",
+    "title": "「어구는 돌아오는거야!」 영상·사진 공모전",
+    "organizer": "한국수산자원공단",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-10-06",
+    "endsAt": "2026-12-31",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.renet-contest.com/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/fishing-gear-video-photo-2026.png",
+    "eligibility": "대한민국 전 국민 — 영상은 개인 또는 팀(대표자 포함 4인 이하), 사진은 개인만. 공단 현 재직자는 제외되고, 생성형 AI로 만든 영상·사진은 출품할 수 없습니다.",
+    "summary": "폐어구로 인한 유령어업·해양오염 문제와 어구·부표 보증금제를 알리는 창작 영상(1분 내외) 공모. 영상 부문 접수가 2026-12-31 16:00까지 연장됐습니다(사진 부문은 11-05 마감)."
+  },
+  {
+    "id": "news-diary-8",
+    "title": "제8회 뉴스읽기 뉴스일기 공모전",
+    "organizer": "한국언론진흥재단",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-08-03",
+    "endsAt": "2027-07-31",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.xn--ok0ba883aba238rca497fea.org/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/news-diary-8.jpg",
+    "eligibility": "성인 부문 2008년 이전 출생자면 참여 가능하고 초·중·고 부문도 따로 있습니다. 개인 접수만 되며, 뉴스일기를 25회 이상 작성해 내야 합니다.",
+    "summary": "뉴스를 읽고 느낀 점을 '뉴스일기'로 25회 이상 써서 내는 공모전. 일기장 양식을 내려받아 자유롭게 작성하고 2027년 3~7월에 제출하며, 시상 내역은 2027년 3월 공지 예정입니다."
+  },
+  {
     "id": "siadaff-hidden-korea-2027",
     "title": "제1회 서울국제AI광고영상제(SIADAFF) - HIDDEN KOREA",
     "organizer": "(주)케이미디어진흥원",
