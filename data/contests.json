@@ -1,5 +1,22 @@
 [
   {
+    "id": "deepx-npu-physical-ai-challenge-2027",
+    "title": "DEEPX NPU Physical AI Challenge 2027",
+    "organizer": "(주)딥엑스·한국AI반도체팹리스산업협회·서울대 AI반도체대학원사업단",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-28",
+    "endsAt": "2027-01-08",
+    "publishedOn": "2026-12-09",
+    "url": "https://see.knu.ac.kr/mobile/content/notice.html?fidx=105958",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/deepx-npu-physical-ai-challenge-2027.jpg",
+    "eligibility": "국내외 대학 학부생·대학원생·휴학생(개인 또는 5인 이하 팀, 타 대학 연합팀 가능).",
+    "summary": "딥엑스 AI 반도체(NPU)로 실제 기기에서 작동하는 온디바이스 AI 구현(Vision / LLM·VLM 트랙 택 1). 접수 2026-12-28~2027-01-08 18:00(접수 페이지 12-14 이후 오픈), 총상금 4,000만 원(대상 1,000만 원, 18팀 시상), 본선 50팀에 개발키트(딥엑스 NPU+라즈베리 파이) 무상 제공 및 4주 멘토링."
+  },
+  {
     "id": "kamco-corona-debt-name-2026",
     "title": "'코로나 피해 소상공인 특별채무조정 프로그램' 명칭 공모전",
     "organizer": "캠코(한국자산관리공사)",
