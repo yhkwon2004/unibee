@@ -1,5 +1,24 @@
 [
   {
+    "id": "newtake-ai-video-2026",
+    "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+    "organizer": "뉴테이크 / ㈜스튜디오프리윌루전(AI-Kive)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-07",
+    "endsAt": "2027-01-05",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
+    "applyUrl": "https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/newtake-ai-video-2026.jpg",
+    "eligibility": "만 14세 이상 개인 또는 팀 누구나",
+    "summary": "생성형 AI로 만드는 AI 스토리텔링(단편영화·드라마)과 AI 광고 영상 공모(총 5,024만 원 상당, 대상 현금 1,000만 원). AI-Kive 페이지에서 접수(~2027-01-05 23:59)."
+  },
+  {
     "id": "anseong-artgoods-2026",
     "title": "2026 안성 아트굿즈 디자인 공모전",
     "organizer": "안성시",
