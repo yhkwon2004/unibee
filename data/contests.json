@@ -1,5 +1,23 @@
 [
   {
+    "id": "cramong-winter-design-85",
+    "title": "제85회 CRAMONG WINTER 디자인 공모전",
+    "organizer": "끄라몽",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-04",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.allforyoung.com/posts/91403",
+    "applyUrl": "https://cramong.com/challenge/contest_design",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/cramong-winter-design-85.jpg",
+    "eligibility": "디자인에 관심 있는 학생 및 일반인 누구나(1인 최대 2작품, AI를 이용한 디자인 제외).",
+    "summary": "겨울을 주제로 한 티셔츠·굿즈 디자인 공모전. 1등 상금 50만 원·2~3등 적립금 5만 원, 1차 선정 시 상품 출시 및 판매 수익 창출 기회, 원본 AI/PSD 제출 필수, ~2026-12-20 마감."
+  },
+  {
     "id": "cheonan-ai-basic-society-2026",
     "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
     "organizer": "한국기술교육대학교 앵커사업단",
