@@ -80,6 +80,14 @@ npm run dev
   - 필요한 환경 변수: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`(`npx web-push generate-vapid-keys`로 생성), 선택 `VAPID_SUBJECT`. 공개 키를 바꾸면 다시 빌드해야 한다.
 - **온라인일 때만 최신 반영**: 연결되어 있으면 화면을 볼 때 3분마다, 다시 화면으로 돌아왔을 때, 그리고 연결이 돌아온 순간 새 공고를 받아 반영한다. 끊겨 있으면 서비스 워커가 마지막으로 본 화면을 보여 주고 아래에 오프라인 안내를 띄운다(`experimental.useOffline`).
 
+## 카카오톡 단톡방 공지 봇
+
+새 공모전이 올라오면 단체 채팅방에 자동으로 공지하고, `!마감`·`!새공고`·`!검색 키워드` 같은 명령에 답한다. 휴대폰 대신 클라우드 서버의 가상 안드로이드(Redroid)에서 돌릴 수 있다. 설치 순서는 [docs/kakao-bot.md](docs/kakao-bot.md)를 따른다.
+
+- 봇 스크립트: `bot/unibee-bot.js` (MessengerBot R). 서버가 준 글을 올리기만 한다.
+- 가상 안드로이드: `deploy/kakao-bot/` (`compose.yaml`, `setup.sh`, `after-login.sh`)
+- 서버 주소: `/api/bot/updates`(새 공고 공지), `/api/bot/command`(명령 답글), `/api/bot/feed`(마감 임박 요약)
+
 ## 화면과 기술 구성
 
 - **갤러리**: 포스터 카드, 마감 배지(D-day·접수 예정·마감), NEW 표시, 분야 칩(건수 포함)·원광대·관심만·대상·상태·정렬 필터. 정렬은 **새로 올린 순**(기본값, `data/contests.json`에 올린 차례) · 신규 공고순 · 마감 임박순 중에서 고릅니다. `/` 키로 검색창에 바로 들어갑니다.

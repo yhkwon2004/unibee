@@ -9,3 +9,4 @@ data/.snapshot*.json
 data/.push*.json
 data/.tmp-*.json
 data/.materials/
+deploy/kakao-bot/data/

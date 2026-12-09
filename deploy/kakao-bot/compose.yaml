@@ -1,0 +1,18 @@
+# 유니비 단톡방 봇용 가상 안드로이드(Redroid). 휴대폰 대신 클라우드 서버에서 카카오톡 + MessengerBot R을 돌린다.
+# ARM64 서버(예: Oracle Cloud Ampere, AWS Graviton)를 권장한다. 카카오톡 앱이 ARM용이라 x86 서버에서는 따로 변환 계층이 필요하다.
+services:
+  android:
+    image: redroid/redroid:12.0.0_64only-latest
+    container_name: unibee-android
+    privileged: true            # Redroid는 커널 binder를 써야 해서 필요하다.
+    restart: unless-stopped     # 서버가 재부팅돼도 자동으로 다시 켠다.
+    ports:
+      - "127.0.0.1:5555:5555"   # adb는 서버 안에서만. 밖에서는 SSH 터널로 접속한다(절대 0.0.0.0으로 열지 말 것).
+    volumes:
+      - ./data:/data            # 카카오톡 로그인, 봇 스크립트·상태가 여기에 남는다.
+    command:
+      - androidboot.redroid_width=720
+      - androidboot.redroid_height=1280
+      - androidboot.redroid_dpi=320
+      - androidboot.redroid_gpu_mode=guest
+      - ro.product.model=UnibeeBot
