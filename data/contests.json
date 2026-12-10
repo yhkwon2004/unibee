@@ -1,5 +1,76 @@
 [
   {
+    "id": "aladdinx-ai-startup-2026",
+    "title": "매경 AladdinX AI 창업경진대회",
+    "organizer": "매일경제·고투엑스(GotoX)",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-12-01",
+    "url": "https://challenge.aladdinx.app/int",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/aladdinx-ai-startup-2026.jpg",
+    "eligibility": "제한 없음(AI 활용 기획·개발 관심자 누구나, 선착순 1,000명, 참가비 무료).",
+    "summary": "AladdinX 기반 AI 창업 아이디어·프로토타입 경진대회. 접수 ~2026-12-20. 총상금 1,700만 원."
+  },
+  {
+    "id": "sjcu-ai-ember-2026",
+    "title": "[세종사이버대학교] 2026 전국민 AI 공모전 AI 불씨",
+    "organizer": "세종사이버대학교",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-24",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-11-24",
+    "url": "https://www.sjcu.ac.kr/aispark/main/index.asp",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/sjcu-ai-ember-2026.jpg",
+    "eligibility": "대한민국 국민 누구나(개인 또는 팀).",
+    "summary": "일상·사회 문제를 해결하는 AI 아이디어·콘텐츠 공모전. 접수 ~2026-12-20 24:00. 총상금 1,500만 원."
+  },
+  {
+    "id": "kdia-equipment-sw-2027",
+    "title": "[한국디스플레이산업협회] 2027 디스플레이아카데미 「장비 제어 SW 실무 과정」",
+    "organizer": "한국디스플레이산업협회",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-17",
+    "publishedOn": "2026-12-09",
+    "url": "https://academy.kdia.org/lecture/offline/detail/82",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kdia-equipment-sw-2027.jpg",
+    "eligibility": "장비·공정 분야 취업을 준비하는 학생·취업준비생(C/C++, 아두이노 등 H/W 제어 및 전기·전자·기계·제어 관련 전공 우대).",
+    "summary": "현직 엔지니어 직강 6주 장비 제어 SW(EasyCluster)·진공 챔버 제어 팀 프로젝트. 교육 2027-01-11~02-23(서울 강남, 중식 제공), 우수 성과자 산업부 장관상·상금."
+  },
+  {
+    "id": "kb-its-your-life-8",
+    "title": "[KB국민은행] KB IT's Your Life 8기 (미래 IT 인재 양성 프로젝트)",
+    "organizer": "KB국민은행·멀티캠퍼스",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-25",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-12-09",
+    "url": "https://bootcamp.multicampus.com/course/crsDetail?corsCd=FN0112&corsDgrCd=10104&corsYr=2026",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kb-its-your-life-8.jpg",
+    "eligibility": "국민내일배움카드 소지자 및 발급 가능자, 대한민국 국적 구직자(대면 서울 광진구 / 비대면 실시간 ZOOM 트랙 택1, 150명).",
+    "summary": "6개월(960시간) LLM 기반 금융 AI 서비스 개발·배포 KDT 과정(2026-12-31~2027-06-25). KDT 월 최대 30만 원 + KB 추가 월 25만 원(총 125만 원)·AI 실습 장비·우수팀 제주 연수 지원."
+  },
+  {
     "id": "archon-aidea-awards-2026",
     "title": "아르콘의 AI디어 어워즈",
     "organizer": "컴투스 <제우스: 오만의 신>",
