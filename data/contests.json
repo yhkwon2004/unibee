@@ -1,5 +1,39 @@
 [
   {
+    "id": "xstage-digital-art-winter-2026",
+    "title": "AI게임·아트 페스타 2026 WINTER (대학생 디지털아트 공모전 with NC AI)",
+    "organizer": "AI게임·아트 페스타 조직위원회·NC AI·XSTAGE",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-13",
+    "publishedOn": "2026-12-08",
+    "url": "https://www.xstage.co/ko/contest/af26w",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/xstage-digital-art-winter-2026.jpg",
+    "eligibility": "국내외 대학(전문대학 포함)·평생교육원 등 재학생·휴학생(개인 또는 3인 이하 팀, 작품등록비 1점당 3만 원).",
+    "summary": "AI·Non-AI 부문 자유 주제 디지털아트 공모전(A2 세로형). 접수 ~2026-12-13 23:59. 총상금 170만 원 + 특선 이상 VARCO 3D 크레딧 1개월."
+  },
+  {
+    "id": "soldesk-ai-campus-2",
+    "title": "[고용노동부] AI캠퍼스 2기 · 피지컬 AI 캠퍼스 실무 교육생 모집",
+    "organizer": "고용노동부·솔데스크",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-28",
+    "publishedOn": "2026-12-09",
+    "url": "https://aicampus.ai.kr/",
+    "applyUrl": "https://forms.gle/kw7qYtkTHFoKQnhV8",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/soldesk-ai-campus-2.jpg",
+    "eligibility": "국민내일배움카드 발급(가능)자 대상(전공 무관). 서울 종로본원(5대 트랙: AI에이전트·피지컬로봇AI·온디바이스DEEPX NPU·AI클라우드, 12-29 개강) / 대전·울산(피지컬 AI 제조업 AX, 12-21 개강).",
+    "summary": "수강료 100% 무료·훈련장려금·NVIDIA H200 GPU·DEEPX NPU 키트 및 현직자 멘토링 지원 K-디지털 트레이닝 과정."
+  },
+  {
     "id": "aladdinx-ai-startup-2026",
     "title": "매경 AladdinX AI 창업경진대회",
     "organizer": "매일경제·고투엑스(GotoX)",
