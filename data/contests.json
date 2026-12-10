@@ -1,5 +1,23 @@
 [
   {
+    "id": "esg-youth-forum-academy-2027",
+    "title": "[ESG Youth Forum] 2027 상반기 ESG 교육 아카데미",
+    "organizer": "ESG Youth Forum",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-13",
+    "publishedOn": "2026-12-10",
+    "url": "https://www.esgyouthforum.kr/",
+    "applyUrl": "https://naver.me/5YoprjIB",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/esg-youth-forum-academy-2027.jpg",
+    "eligibility": "ESG에 관심 있는 누구나(대학생·일반인, Zoom 실시간 비대면).",
+    "summary": "2027-01-09~02-27 매주 토요일 오전 09:00~12:00 실시간 Zoom 강의(기초·심화·온실가스 인벤토리 실습 과정 선택 수강 가능). 유료(대학생 전체 15만 원·기초 4만 원·심화/실습 각 8만 원), 수료증 발급 및 우수 수료자 ESG 인턴십 연계."
+  },
+  {
     "id": "jeju-incheon-aws-ai-space-challenge-2027",
     "title": "제주·인천·AWS 글로벌 AI × SPACE 챌린지",
     "organizer": "제주특별자치도·인천광역시·제주한라대학교·항공우주산학융합원·AWS",
