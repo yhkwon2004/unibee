@@ -1,5 +1,39 @@
 [
   {
+    "id": "saaskr-game-awards-2026",
+    "title": "2026 saaskr 게임 어워드",
+    "organizer": "saaskr·엠제이커넥트·루미코딩",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-10-20",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-11-19",
+    "url": "https://game.saaskr.com/awards",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/saaskr-game-awards-2026.jpg",
+    "eligibility": "나이·학교·사업자 제한 없음(닉네임만으로 참가).",
+    "summary": "AI·바이브코딩으로 만든 웹게임을 HTML 파일 1개(최대 4MB) 또는 배포 주소로 올리면 자동 후보 등록. 후보 ~12-20, 결선 투표 ~12-31, 2027-01 둘째 주 발표. 현금 상금 대신 발급번호·QR 진위 확인 수상 확인서·메인 배너 게시 제공."
+  },
+  {
+    "id": "jeju-ai-music-contest-1",
+    "title": "제1회 제주어 AI 음악 경진대회",
+    "organizer": "월드 AI 사운드 마스터즈 협회(WASMA)",
+    "category": "기타",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-18",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-11-18",
+    "url": "https://aimusicstudio.store/contest.html",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jeju-ai-music-contest-1.jpg",
+    "eligibility": "대한민국 국민 누구나(나이·지역·경력·전공 제한 없음, 개인 또는 팀 1작품).",
+    "summary": "제주 신화·설화 소재 제주어 AI 보컬 가창 음악(3~5분 MP3/WAV 음원 1개, 참가비 무료). 접수 ~2026-12-20 24:00, 발표 12-31, 총상금 600만 원(대상 300만·우수 200만·장려 100만)."
+  },
+  {
     "id": "dermadry-ai-video-ad-2026",
     "title": "더마드라이 AI디어 영상 광고 공모전",
     "organizer": "더마드라이 코리아((주)트루석세스헬스앤메디컬)",
