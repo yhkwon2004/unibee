@@ -1,5 +1,58 @@
 [
   {
+    "id": "archon-aidea-awards-2026",
+    "title": "아르콘의 AI디어 어워즈",
+    "organizer": "컴투스 <제우스: 오만의 신>",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-10",
+    "endsAt": "2026-12-31",
+    "publishedOn": "2026-12-10",
+    "url": "https://zeus.com2us.com/events/aidea-awards",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/archon-aidea-awards-2026.jpg",
+    "eligibility": "만 19세 이상 누구나.",
+    "summary": "<제우스: 오만의 신> 'AI 모드'의 매력을 AI로 표현한 이미지·4컷 만화·짧은 영상 등 창작물. 접수 ~2026-12-31 23:59, 발표 2027-01-07. 총상금 1,000만 원(대상 300만·최우수 200만·우수 3명 각 100만·특별상 총 200만 원)."
+  },
+  {
+    "id": "spacepeople-webtoon-naming-2026",
+    "title": "웹툰캐릭터 & 네이밍 공모전 (18만원-돈의 설계자 시즌1)",
+    "organizer": "(주) 스페이스피플",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-02-25",
+    "publishedOn": "2026-12-10",
+    "url": "http://slssp.co.kr/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/spacepeople-webtoon-naming-2026.jpg",
+    "eligibility": "누구나 참여 가능(연령·자격 제한 없음).",
+    "summary": "웹툰 3부작 『18만원-돈의 설계자 시즌1』 캐릭터·네이밍 공모전(SLS중공업·SLS조선·우경건설 후원). 접수 2026-12-14~2027-02-25. 총상금 2,000만 원(캐릭터 대상 1,000만·금상 300만·은상 2명 각 100만, 네이밍 1명 500만 원)."
+  },
+  {
+    "id": "konicof-nuclear-ai-bootcamp-2027",
+    "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프",
+    "organizer": "한국원자력협력재단",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-11-26",
+    "endsAt": "2026-12-20",
+    "publishedOn": "2026-11-26",
+    "url": "https://www.konicof.or.kr/neti/html/sub05/0501.html?mode=V&no=41af0915179ff71c4d865dab55e8821f&GotoPage=1&category=",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/konicof-nuclear-ai-bootcamp-2027.jpg",
+    "eligibility": "이공계 학부생 및 대학원생(휴학생·졸업생 지원 가능, 32명 내외).",
+    "summary": "머신러닝 기반 원자력 열수력 시뮬레이션 대리모델 개발 집중교육. 온라인 사전교육('27.1.4~1.22) + 한양대 대면 실습·멘토링·경진대회(1.25~1.29). 참가비 무료(교통비·식비·숙소 지원), 경진대회 대상 120만 원 등 시상."
+  },
+  {
     "id": "saaskr-game-awards-2026",
     "title": "2026 saaskr 게임 어워드",
     "organizer": "saaskr·엠제이커넥트·루미코딩",
