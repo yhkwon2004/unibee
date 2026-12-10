@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isWonkwang, showDate, type Contest } from "../../lib/contests";
+import { showDate, type Contest } from "../../lib/contests";
 import { deadlineIcs, googleCalendarUrl } from "../../lib/ics";
-import { LikeButton, WonkwangMark } from "./contest-card";
+import { LikeButton, SchoolMarks } from "./contest-card";
 import { Icon } from "./icons";
 import { deadlineInfo } from "./model";
 import { Poster } from "./poster";
@@ -77,7 +77,7 @@ export function ContestDialog({ item, now, liked, onToggleLike, onClose, notify 
             <div className="card-tags">
               <span className={`badge badge-${deadline.tone}`}>{deadline.label}</span>
               <span className="tag">{item.category}</span>
-              {isWonkwang(item) && <WonkwangMark />}
+              <SchoolMarks item={item} />
             </div>
             <h2 id="sheet-title" className="sheet-title">{item.title}</h2>
             <p className="sheet-org">{item.organizer}</p>

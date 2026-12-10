@@ -1,19 +1,28 @@
 "use client";
 
 import { ViewTransition, type MouseEvent } from "react";
-import { isWonkwang, showDate, type Contest } from "../../lib/contests";
+import { schoolFilters, schoolMarks, showDate, type Contest, type SchoolId } from "../../lib/contests";
 import { Icon } from "./icons";
 import { brief, deadlineInfo, isFresh } from "./model";
 import { Poster } from "./poster";
 
-/** 원광대학교 주최·주관 공고 표시. 학교 로고 대신 학교 색 배지와 학사모 모양을 쓴다. */
-export function WonkwangMark() {
+/**
+ * 대학 주최·주관 공고 표시. 학교 로고 대신 학교 색 배지와 학사모 모양을 쓴다.
+ * 학교 색은 globals.css의 .school-mark[data-school]에 둔다.
+ */
+export function SchoolMark({ school }: { school: SchoolId }) {
+  const { name, full } = schoolFilters[school];
   return (
-    <span className="wku-mark" role="img" aria-label="원광대학교 주최·주관">
+    <span className="school-mark" data-school={school} role="img" aria-label={`${full} 주최·주관`}>
       <Icon name="school" size={14} />
-      <span aria-hidden="true">원광대</span>
+      <span aria-hidden="true">{name}</span>
     </span>
   );
+}
+
+/** 카드·상세에 붙는 학교 배지 묶음(원광대·한양대 등). */
+export function SchoolMarks({ item }: { item: Pick<Contest, "organizer" | "url" | "applyUrl"> }) {
+  return <>{schoolMarks(item).map((school) => <SchoolMark key={school} school={school} />)}</>;
 }
 
 export function LikeButton({ item, liked, onToggle, variant = "overlay" }: {
@@ -63,7 +72,7 @@ export function ContestCard({ item, now, liked, href, priority, onToggleLike, on
         <div className="card-body">
           <div className="card-tags">
             <span className="tag">{item.category}</span>
-            {isWonkwang(item) && <WonkwangMark />}
+            <SchoolMarks item={item} />
           </div>
           <h3 className="card-title" id={`title-${item.id}`}>
             <a className="card-link" href={href} onClick={openHandler(item.id, onOpen)}>{item.title}</a>
@@ -92,7 +101,7 @@ export function ContestRow({ item, now, liked, href, onToggleLike, onOpen }: {
       <div className="row-body">
         <div className="card-tags">
           <span className="tag">{item.category}</span>
-          {isWonkwang(item) && <WonkwangMark />}
+          <SchoolMarks item={item} />
         </div>
         <h3 className="row-title"><a className="card-link" href={href} onClick={openHandler(item.id, onOpen)}>{item.title}</a></h3>
         <p className="card-org">{item.organizer}</p>

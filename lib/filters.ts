@@ -1,4 +1,4 @@
-import { audiences, categories } from "./contests";
+import { audiences, categories, schoolIds, type SchoolId } from "./contests";
 
 /**
  * 갤러리·캘린더 화면 상태를 주소(쿼리 문자열)와 주고받는다.
@@ -22,7 +22,8 @@ export type BoardState = {
   q: string;
   view: BoardView;
   categories: string[];
-  wonkwang: boolean;
+  /** 대학 전용 필터로 고른 학교(여러 개면 합집합). */
+  schools: SchoolId[];
   liked: boolean;
   audience: (typeof audienceOptions)[number];
   status: (typeof statusOptions)[number];
@@ -33,7 +34,7 @@ export type BoardState = {
 };
 
 export const defaultBoardState: BoardState = {
-  q: "", view: "gallery", categories: [], wonkwang: false, liked: false,
+  q: "", view: "gallery", categories: [], schools: [], liked: false,
   audience: "전체 대상", status: "전체", sort: "uploaded", due: "all", contest: null,
 };
 
@@ -57,7 +58,7 @@ export function parseBoardState(params: Params): BoardState {
     q: one(params, "q").slice(0, 80),
     view: one(params, "view") === "calendar" ? "calendar" : "gallery",
     categories: [...new Set(picked.filter((value) => (categories as readonly string[]).includes(value)))],
-    wonkwang: flag(params, "wku"),
+    schools: schoolIds.filter((school) => flag(params, school)),
     liked: flag(params, "liked"),
     audience: pick(audienceOptions, one(params, "aud"), "전체 대상"),
     status: pick(statusOptions, one(params, "status"), "전체"),
@@ -70,7 +71,7 @@ export function parseBoardState(params: Params): BoardState {
 
 /** 결과를 좁히는 필터 수(검색어·정렬·보기 제외). 필터 버튼 배지에 쓴다. */
 export function activeFilterCount(state: BoardState) {
-  return state.categories.length + Number(state.wonkwang) + Number(state.liked) +
+  return state.categories.length + state.schools.length + Number(state.liked) +
     Number(state.audience !== "전체 대상") + Number(state.status !== "전체") + Number(state.due !== "all");
 }
 
@@ -80,7 +81,7 @@ export function boardSearch(state: BoardState): string {
   if (state.q.trim()) params.set("q", state.q.trim());
   if (state.view !== "gallery") params.set("view", state.view);
   for (const category of state.categories) params.append("cat", category);
-  if (state.wonkwang) params.set("wku", "1");
+  for (const school of state.schools) params.set(school, "1");
   if (state.liked) params.set("liked", "1");
   if (state.audience !== "전체 대상") params.set("aud", state.audience);
   if (state.status !== "전체") params.set("status", state.status);

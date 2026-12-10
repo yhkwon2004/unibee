@@ -101,17 +101,53 @@ export const allCategories = "전체 분야";
 /** 분야 필터에서 따로 좁혀 볼 수 있는 분류(기본 '전체 분야' 목록에도 함께 보인다). */
 export const educationCategory = "교육";
 
+/** 학교 전용 필터의 판별 근거가 되는 공고 필드. */
+type SchoolSource = { organizer?: string; url?: string; applyUrl?: string };
+
 /**
- * 원광대학교가 주최·주관한 공고인지. 주최기관 이름에 '원광대'가 들어 있거나
- * 원문·신청 주소가 wku.ac.kr(하위 도메인 포함)이면 그렇게 본다.
+ * 대학 전용 필터 목록. 키는 주소 쿼리 이름이기도 하다(`?wku=1`, `?hyu=1`).
+ * organizers는 주최기관 이름에 들어 있으면 그 학교로 보는 말(소문자로 비교), hosts는
+ * 원문·신청 주소의 호스트(하위 도메인 포함)다. 학교를 더하려면 여기에 한 줄만 넣으면
+ * 필터 칩·주소 상태·카드 배지가 함께 따라온다.
  */
-export function isWonkwang(contest: { organizer?: string; url?: string; applyUrl?: string }) {
-  if (contest.organizer?.includes("원광대")) return true;
-  return [contest.url, contest.applyUrl].some((value) => {
-    if (!value || !URL.canParse(value)) return false;
-    const host = new URL(value).hostname.toLowerCase().replace(/\.$/, "");
-    return host === "wku.ac.kr" || host.endsWith(".wku.ac.kr");
-  });
+export const schoolFilters = {
+  wku: { name: "원광대", full: "원광대학교", organizers: ["원광대"], hosts: ["wku.ac.kr"] },
+  // 한양대 ERICA(안산) 캠퍼스는 erica.hanyang.ac.kr이라 hosts에 함께 걸린다.
+  hyu: { name: "한양대", full: "한양대학교", organizers: ["한양대", "erica"], hosts: ["hanyang.ac.kr"] },
+} as const;
+export type SchoolId = keyof typeof schoolFilters;
+export const schoolIds = Object.keys(schoolFilters) as SchoolId[];
+
+function hostUnder(value: string | undefined, hosts: readonly string[]) {
+  if (!value || !URL.canParse(value)) return false;
+  const host = new URL(value).hostname.toLowerCase().replace(/\.$/, "");
+  return hosts.some((domain) => host === domain || host.endsWith(`.${domain}`));
+}
+
+/**
+ * 그 학교가 주최·주관한 공고인지. 주최기관 이름에 학교 이름이 들어 있거나
+ * 원문·신청 주소가 그 학교 도메인(하위 도메인 포함)이면 그렇게 본다.
+ */
+export function isSchool(contest: SchoolSource, school: SchoolId) {
+  const spec = schoolFilters[school];
+  const organizer = contest.organizer?.toLocaleLowerCase("ko") ?? "";
+  if (spec.organizers.some((hint) => organizer.includes(hint))) return true;
+  return [contest.url, contest.applyUrl].some((value) => hostUnder(value, spec.hosts));
+}
+
+/** 원광대학교가 주최·주관한 공고인지. */
+export function isWonkwang(contest: SchoolSource) {
+  return isSchool(contest, "wku");
+}
+
+/** 한양대학교(ERICA 포함)가 주최·주관한 공고인지. */
+export function isHanyang(contest: SchoolSource) {
+  return isSchool(contest, "hyu");
+}
+
+/** 공고 카드에 붙일 학교 배지(보통 0~1개, 둘 다면 둘 다). */
+export function schoolMarks(contest: SchoolSource) {
+  return schoolIds.filter((school) => isSchool(contest, school));
 }
 
 export function isEducation(contest: Pick<Contest, "category">) {
@@ -161,18 +197,17 @@ export function pickedCategories(filter: string | readonly string[]): string[] {
 /**
  * 분야 필터에 맞춘 화면 노출 목록. 모든 분야에서 마감 후 7일이 지난 공고는 빠지고,
  * 분야를 고르지 않으면 모든 분류(교육 포함)가, 여러 개를 고르면 그 분야들이 모두 남는다.
- * 원광대만 보기(wonkwangOnly)는 분야 선택과 AND로 묶인다.
+ * 대학 전용 필터(schools)는 고른 학교 중 하나에 해당하면 남기고(여러 개면 합집합),
+ * 분야 선택과는 AND로 묶인다.
  */
-export function browsableContests<T extends Pick<Contest, "category" | "endsAt"> & {
-  organizer?: string; url?: string; applyUrl?: string;
-}>(
-  contests: T[], filter: string | readonly string[], now: Date, options: { wonkwangOnly?: boolean } = {},
+export function browsableContests<T extends Pick<Contest, "category" | "endsAt"> & SchoolSource>(
+  contests: T[], filter: string | readonly string[], now: Date, options: { schools?: readonly SchoolId[] } = {},
 ): T[] {
   const picked = new Set(pickedCategories(filter));
-  const wonkwangOnly = options.wonkwangOnly === true;
+  const schools = options.schools ?? [];
   return contests.filter((item) => defaultBrowsable(item, now) &&
     (picked.size === 0 || picked.has(item.category)) &&
-    (!wonkwangOnly || isWonkwang(item)));
+    (schools.length === 0 || schools.some((school) => isSchool(item, school))));
 }
 
 /** 좋아요(관심) 표시를 브라우저에 보관하는 localStorage 키. 서버에는 쓰지 않는다. */

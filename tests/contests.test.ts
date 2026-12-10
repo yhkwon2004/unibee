@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { load } from "cheerio";
 import curated from "../data/contests.json";
 import { buildFeed } from "../lib/bot";
-import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isWonkwang, latestFirst, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, snapshotSchema, supplementarySchema, uploadedFirst, uploadedRanks } from "../lib/contests";
+import { browsableContests, categories, combineContests, contestSchema, contestStatus, daysUntil, emptySnapshot, isHanyang, isSchool, isWonkwang, latestFirst, likedContests, likesStorageKey, materialRoutePrefix, parseLikeIds, pickedCategories, posterTone, posterTones, schoolFilters, schoolIds, schoolMarks, snapshotSchema, supplementarySchema, uploadedFirst, uploadedRanks } from "../lib/contests";
 import { allowedMaterial, selectedMaterial } from "../lib/materials";
 import { createManagerSession, validManagerSession } from "../lib/auth";
 import { monthWeeks, shiftDay, shiftMonth } from "../lib/calendar";
@@ -266,6 +266,33 @@ test("원광대학교 주최·주관 공고는 주최기관 이름과 wku.ac.kr 
   assert.equal(isWonkwang({ organizer: "한국정보통신기술협회", url: "https://edu.tta.or.kr/edu/view.do" }), false);
   assert.equal(isWonkwang({ organizer: "주최기관", url: "https://notwku.ac.kr/x" }), false);
   assert.equal(isWonkwang({ organizer: "주최기관", url: "https://wku.ac.kr.evil.example/x" }), false);
+  // 한양대 공고는 원광대 필터에 걸리지 않는다.
+  assert.equal(isWonkwang({ organizer: "한양대학교 ERICA 창업지원단", url: "https://erica.hanyang.ac.kr/a" }), false);
+});
+
+test("한양대학교(ERICA 포함) 주최·주관 공고는 주최기관 이름과 hanyang.ac.kr 주소로 판별한다", () => {
+  // 주최기관 문자열: '한양대'는 한양대학교·한양대 ERICA를 함께 잡는다.
+  assert.equal(isHanyang({ organizer: "한양대학교 창업지원단", url: "https://linkareer.com/activity/2" }), true);
+  assert.equal(isHanyang({ organizer: "한양대 ERICA 캠퍼스 학생처", url: "https://example.com/b" }), true);
+  assert.equal(isHanyang({ organizer: "erica 창업교육센터", url: "https://example.com/c" }), true);
+  // 원문·신청 주소의 호스트(hanyang.ac.kr 하위 도메인 포함)
+  assert.equal(isHanyang({ organizer: "주최기관", url: "https://www.hanyang.ac.kr/web/www/notice" }), true);
+  assert.equal(isHanyang({ organizer: "주최기관", applyUrl: "https://erica.hanyang.ac.kr/prog/view.do?sId=1" }), true);
+  assert.equal(isHanyang({ organizer: "주최기관", url: "https://hanyang.ac.kr/notice" }), true);
+  // 한양대가 아닌 기관·비슷한 이름의 호스트
+  assert.equal(isHanyang({ organizer: "한국정보통신기술협회", url: "https://edu.tta.or.kr/edu/view.do" }), false);
+  assert.equal(isHanyang({ organizer: "주최기관", url: "https://not-hanyang.ac.kr/x" }), false);
+  assert.equal(isHanyang({ organizer: "주최기관", url: "https://hanyang.ac.kr.evil.example/x" }), false);
+  assert.equal(isHanyang({ organizer: "한양여자대학교 산학협력단", url: "https://example.com/d" }), false);
+  // 원광대 공고는 한양대 필터에 걸리지 않는다.
+  assert.equal(isHanyang({ organizer: "원광대학교", url: "https://cyber.wku.ac.kr/a" }), false);
+  // 학교 목록은 주소 쿼리 이름과 같고, 칩·배지에 쓰는 이름을 함께 둔다.
+  assert.deepEqual(schoolIds, ["wku", "hyu"]);
+  assert.equal(schoolFilters.hyu.name, "한양대");
+  assert.equal(schoolFilters.hyu.full, "한양대학교");
+  assert.deepEqual(schoolMarks({ organizer: "한양대학교", url: "https://example.com/e" }), ["hyu"]);
+  assert.deepEqual(schoolMarks({ organizer: "테스트재단", url: "https://example.com/f" }), []);
+  assert.equal(isSchool({ organizer: "한양대학교", url: "https://example.com/g" }, "wku"), false);
 });
 
 test("분야를 여러 개 고르면 고른 분야만 합집합으로 남고, 고르지 않으면 전체 분야다", () => {
@@ -284,7 +311,7 @@ test("분야를 여러 개 고르면 고른 분야만 합집합으로 남고, �
   assert.deepEqual(pickedCategories(["데이터·IT", "데이터·IT", "전체 분야"]), ["데이터·IT"]);
 });
 
-test("원광대 필터는 다른 분야 선택과 AND로 묶인다", () => {
+test("대학 전용 필터는 분야 선택과 AND, 고른 학교끼리는 합집합으로 묶인다", () => {
   const now = new Date("2026-12-07T19:00:00+09:00");
   const open = seed.find((item) => item.id === "krihs-397244")!;
   const wkuEducation = { ...open, id: "wku-education", category: "교육" as const, endsAt: "2026-12-20",
@@ -293,19 +320,31 @@ test("원광대 필터는 다른 분야 선택과 AND로 묶인다", () => {
     organizer: "TTA 아카데미", url: "https://edu.tta.or.kr/edu/educationWebView.do" };
   const wkuContest = { ...open, id: "wku-contest", category: "데이터·IT" as const, endsAt: "2026-12-21",
     organizer: "원광대학교", url: "https://linkareer.com/activity/1" };
-  const all = [wkuEducation, otherEducation, wkuContest];
+  const hyuContest = { ...open, id: "hyu-contest", category: "데이터·IT" as const, endsAt: "2026-12-22",
+    organizer: "한양대학교 창업지원단", url: "https://linkareer.com/activity/2" };
+  const hyuEducation = { ...open, id: "hyu-education", category: "교육" as const, endsAt: "2026-12-23",
+    organizer: "한양대 ERICA 비교과센터", applyUrl: "https://erica.hanyang.ac.kr/prog/view.do?sId=7" };
+  const all = [wkuEducation, otherEducation, wkuContest, hyuContest, hyuEducation];
   // 원광대만: 원광대교육 + 원광대공모전
-  assert.deepEqual(browsableContests(all, [], now, { wonkwangOnly: true }).map(({ id }) => id),
+  assert.deepEqual(browsableContests(all, [], now, { schools: ["wku"] }).map(({ id }) => id),
     ["wku-education", "wku-contest"]);
-  // 교육 + 원광대 = 원광대 교육만(AND)
-  assert.deepEqual(browsableContests(all, ["교육"], now, { wonkwangOnly: true }).map(({ id }) => id),
+  // 한양대만: 한양대공모전 + 한양대교육
+  assert.deepEqual(browsableContests(all, [], now, { schools: ["hyu"] }).map(({ id }) => id),
+    ["hyu-contest", "hyu-education"]);
+  // 둘 다 고르면 두 학교를 합집합으로 남긴다.
+  assert.deepEqual(browsableContests(all, [], now, { schools: ["wku", "hyu"] }).map(({ id }) => id),
+    ["wku-education", "wku-contest", "hyu-contest", "hyu-education"]);
+  // 교육 + 한양대 = 한양대 교육만(AND)
+  assert.deepEqual(browsableContests(all, ["교육"], now, { schools: ["hyu"] }).map(({ id }) => id),
+    ["hyu-education"]);
+  assert.deepEqual(browsableContests(all, ["교육"], now, { schools: ["wku"] }).map(({ id }) => id),
     ["wku-education"]);
-  // 분야만 고르면 원광대 여부와 관계없이 그 분야 전체
+  // 분야만 고르면 학교 여부와 관계없이 그 분야 전체
   assert.deepEqual(browsableContests(all, ["교육"], now).map(({ id }) => id),
-    ["wku-education", "other-education"]);
+    ["wku-education", "other-education", "hyu-education"]);
   // 캘린더도 같은 함수로 걸러지므로 좋아요 목록과 AND로 겹친다.
-  assert.deepEqual(likedContests(browsableContests(all, [], now, { wonkwangOnly: true }), ["wku-contest", "other-education"])
-    .map(({ id }) => id), ["wku-contest"]);
+  assert.deepEqual(likedContests(browsableContests(all, [], now, { schools: ["hyu"] }), ["hyu-contest", "wku-contest"])
+    .map(({ id }) => id), ["hyu-contest"]);
 });
 
 test("분야 필터에서 '교육'을 고르면 교육 항목만 남는다", () => {

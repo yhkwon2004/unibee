@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { audiences, categories } from "../../lib/contests";
+import { audiences, categories, schoolFilters, schoolIds } from "../../lib/contests";
 import { activeFilterCount, dueOptions, sortOptions, type BoardDue, type BoardSort, type BoardState } from "../../lib/filters";
 import { Icon, type IconName } from "./icons";
 
@@ -17,7 +17,7 @@ const statusChoices = ["접수 중", "접수 예정", "마감"] as const;
 const dueChoices = (Object.keys(dueOptions) as BoardDue[]).filter((value) => value !== "all");
 
 export const resetFilters: Patch = {
-  categories: [], wonkwang: false, liked: false, audience: "전체 대상", status: "전체", due: "all",
+  categories: [], schools: [], liked: false, audience: "전체 대상", status: "전체", due: "all",
 };
 
 /** 여러 개를 고르는 분야 칩(체크박스). */
@@ -89,8 +89,18 @@ export function FilterGroups({ state, onChange, categoryCounts, likeCount }: Pro
         ))}
       </Group>
       <Group label="더 보기">
-        <CheckChip checked={state.wonkwang} icon="school" title="원광대학교가 주최·주관한 공고만 봅니다"
-          onChange={(wonkwang) => onChange({ wonkwang })}>원광대</CheckChip>
+        {schoolIds.map((school) => (
+          <CheckChip key={school} checked={state.schools.includes(school)} icon="school"
+            title={`${schoolFilters[school].full}가 주최·주관한 공고만 봅니다`}
+            onChange={(checked) => {
+              // 주소에서 다시 읽은 순서와 같게 학교 목록 순서로 담는다.
+              const next = new Set(state.schools);
+              if (checked) next.add(school); else next.delete(school);
+              onChange({ schools: schoolIds.filter((value) => next.has(value)) });
+            }}>
+            {schoolFilters[school].name}
+          </CheckChip>
+        ))}
         <CheckChip checked={state.liked} icon="heart" count={likeCount}
           onChange={(liked) => onChange({ liked })}>관심만</CheckChip>
       </Group>
@@ -108,7 +118,10 @@ export function ActiveFilters({ state, onChange }: Pick<Props, "state" | "onChan
   if (state.status !== "전체") items.push({ key: "status", label: state.status, clear: { status: "전체" } });
   if (state.due !== "all") items.push({ key: "due", label: `마감 ${dueOptions[state.due]}`, clear: { due: "all" } });
   if (state.audience !== "전체 대상") items.push({ key: "aud", label: state.audience, clear: { audience: "전체 대상" } });
-  if (state.wonkwang) items.push({ key: "wku", label: "원광대", clear: { wonkwang: false } });
+  for (const school of state.schools) {
+    items.push({ key: school, label: schoolFilters[school].name,
+      clear: { schools: state.schools.filter((value) => value !== school) } });
+  }
   if (state.liked) items.push({ key: "liked", label: "관심 공고", clear: { liked: false } });
   if (!items.length) return null;
   return (

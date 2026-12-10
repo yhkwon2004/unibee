@@ -80,7 +80,7 @@ export function Board({ contests, nowIso, readFailed, initial }: {
   // 마감 후 7일이 지난 공고는 화면에서만 감춘다(데이터는 그대로 둔다).
   const listed = useMemo(() => browsableContests(contests, [], now), [contests, now]);
   const term = normalize(state.q);
-  const visible = browsableContests(contests, state.categories, now, { wonkwangOnly: state.wonkwang }).filter((item) => {
+  const visible = browsableContests(contests, state.categories, now, { schools: state.schools }).filter((item) => {
     if (state.liked && !likeIds.includes(item.id)) return false;
     if (state.audience !== "전체 대상" && !item.audiences.includes(state.audience)) return false;
     const status = contestStatus(item, now);

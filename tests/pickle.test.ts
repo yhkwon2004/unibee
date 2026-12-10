@@ -63,17 +63,32 @@ test("피클 보완 API 형식은 key나 url로 공고를 고르고 없는 공�
 });
 
 test("화면 상태는 주소로 주고받고 잘못된 값은 기본값으로 둔다", () => {
-  const state = parseBoardState(new URLSearchParams("q=AI&view=calendar&cat=데이터·IT&cat=없는분야&wku=1&aud=대학원생&status=접수 중&sort=deadline&due=week&c=gling-2026"));
+  const state = parseBoardState(new URLSearchParams("q=AI&view=calendar&cat=데이터·IT&cat=없는분야&wku=1&hyu=1&aud=대학원생&status=접수 중&sort=deadline&due=week&c=gling-2026"));
   assert.deepEqual(state, {
-    q: "AI", view: "calendar", categories: ["데이터·IT"], wonkwang: true, liked: false,
+    q: "AI", view: "calendar", categories: ["데이터·IT"], schools: ["wku", "hyu"], liked: false,
     audience: "대학원생", status: "접수 중", sort: "deadline", due: "week", contest: "gling-2026",
   });
   assert.deepEqual(parseBoardState(new URLSearchParams(boardSearch(state))), state);
   assert.equal(boardSearch(defaultBoardState), "");
   assert.deepEqual(parseBoardState({ aud: "외계인", c: "<script>", view: "x", due: "year" }), defaultBoardState);
-  assert.equal(activeFilterCount(state), 5);
+  assert.equal(activeFilterCount(state), 6);
   assert.equal(activeFilterCount(defaultBoardState), 0);
   assert.deepEqual(parseBoardState({ cat: ["교육,기타"] }).categories, ["교육", "기타"]);
+});
+
+test("대학 전용 필터는 주소에 학교별 플래그로 남고 예전 원광대 주소도 그대로 읽는다", () => {
+  assert.deepEqual(defaultBoardState.schools, []);
+  // 예전 주소(?wku=1)는 원광대 선택 하나로 읽힌다.
+  assert.deepEqual(parseBoardState(new URLSearchParams("wku=1")).schools, ["wku"]);
+  assert.deepEqual(parseBoardState(new URLSearchParams("hyu=1")).schools, ["hyu"]);
+  assert.deepEqual(parseBoardState(new URLSearchParams("wku=1&hyu=1")).schools, ["wku", "hyu"]);
+  // 값이 꺼진 플래그·모르는 학교는 선택으로 보지 않는다.
+  assert.deepEqual(parseBoardState(new URLSearchParams("wku=0&hyu=off&knu=1")).schools, []);
+  assert.equal(boardSearch({ ...defaultBoardState, schools: ["hyu"] }), "?hyu=1");
+  assert.equal(boardSearch({ ...defaultBoardState, schools: ["wku", "hyu"] }), "?wku=1&hyu=1");
+  assert.equal(boardSearch({ ...defaultBoardState, schools: ["wku"], categories: ["교육"] }), "?cat=%EA%B5%90%EC%9C%A1&wku=1");
+  assert.equal(activeFilterCount({ ...defaultBoardState, schools: ["hyu"] }), 1);
+  assert.equal(activeFilterCount({ ...defaultBoardState, schools: ["wku", "hyu"] }), 2);
 });
 
 test("정렬 기본값은 '새로 올린 순'이고 예전 주소의 정렬값도 그대로 읽는다", () => {

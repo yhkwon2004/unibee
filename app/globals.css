@@ -65,6 +65,11 @@
     --wku-gold: #b8862b;
     --wku-wash: light-dark(#fbf1dc, #3b2b14);
 
+    /* 한양대학교: 학교 색(짙은 청색) */
+    --hyu-navy: light-dark(#123a6b, #aacbf2);
+    --hyu-blue: #2f6fb5;
+    --hyu-wash: light-dark(#e9f1fb, #17263a);
+
     /* 모양 */
     --radius-xs: 6px;
     --radius-sm: 10px;
@@ -320,10 +325,12 @@
   }
   .tag-outline { background: transparent; border: 1px solid var(--outline-variant); color: var(--on-surface-variant); }
   .tag-warn { background: var(--urgent-container); color: var(--on-urgent-container); }
-  .wku-mark {
+  .school-mark {
     display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px 0 6px; border-radius: var(--radius-xs);
-    border: 1px solid color-mix(in oklab, var(--wku-gold) 55%, transparent); background: var(--wku-wash); color: var(--wku-brown);
+    border: 1px solid color-mix(in oklab, var(--school-accent) 55%, transparent); background: var(--school-wash); color: var(--school-ink);
     font-size: 12px; font-weight: 800; white-space: nowrap;
+    &[data-school="wku"] { --school-accent: var(--wku-gold); --school-wash: var(--wku-wash); --school-ink: var(--wku-brown); }
+    &[data-school="hyu"] { --school-accent: var(--hyu-blue); --school-wash: var(--hyu-wash); --school-ink: var(--hyu-navy); }
   }
 
   /* 필터 칩 (M3 filter chip) */
