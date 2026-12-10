@@ -1,5 +1,23 @@
 [
   {
+    "id": "jeju-incheon-aws-ai-space-challenge-2027",
+    "title": "제주·인천·AWS 글로벌 AI × SPACE 챌린지",
+    "organizer": "제주특별자치도·인천광역시·제주한라대학교·항공우주산학융합원·AWS",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-10",
+    "endsAt": "2026-12-18",
+    "publishedOn": "2026-12-10",
+    "url": "https://buly.kr/1GMmsw8",
+    "applyUrl": "https://forms.gle/bB5hNPpd3byeDQi99",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jeju-incheon-aws-ai-space-challenge-2027.jpg",
+    "eligibility": "AI 및 우주·항공 분야에 관심 있는 대학생·대학원생 및 외국인 유학생 50명(전공 무관, 재학증명서 발급 가능자·휴학생 가능·졸업유예생 불가).",
+    "summary": "AWS 기반 AI 교육(온라인 ~12-29), 위성·항공 데이터 분석 및 바이브코딩 프로젝트, 제주 현장 교육(1/4~22, 숙박·평일 중석식 제공·항공권 미제공)과 SPACE 해커톤(1/24~26)까지 연계하는 실무형 챌린지."
+  },
+  {
     "id": "xstage-digital-art-winter-2026",
     "title": "AI게임·아트 페스타 2026 WINTER (대학생 디지털아트 공모전 with NC AI)",
     "organizer": "AI게임·아트 페스타 조직위원회·NC AI·XSTAGE",
