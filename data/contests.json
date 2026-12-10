@@ -1,5 +1,23 @@
 [
   {
+    "id": "battery-academy-south-2027",
+    "title": "[한국배터리아카데미] 2027 남부권캠퍼스 예비취업자과정 1기 (이차전지 소재 분석·리사이클링)",
+    "organizer": "산업통상부·한국배터리산업협회·포항테크노파크",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-30",
+    "endsAt": "2027-01-04",
+    "publishedOn": "2026-12-09",
+    "url": "https://www.ptp.or.kr/main/board/view.do?board_idx=8278&manage_idx=15&menu_idx=116",
+    "applyUrl": "https://www.batteryacademy.or.kr/",
+    "eligibility": "배터리 산업계 취업을 희망하는 전국 대학(원)생(재학생·휴학생), 미취업 졸업생 및 청년구직자 60명.",
+    "summary": "2027-01-13~02-19 평일 10:00~17:00 포항 오프라인 집체교육(총 132시간, 이론 60h·소재분석 및 셀 제조 실습 72h·1박2일 취업캠프 포함). 교육비 전액 무료, 중식·수료증 제공 및 취업 연계."
+  },
+  {
     "id": "esg-youth-forum-academy-2027",
     "title": "[ESG Youth Forum] 2027 상반기 ESG 교육 아카데미",
     "organizer": "ESG Youth Forum",
