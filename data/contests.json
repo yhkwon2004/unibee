@@ -1,5 +1,23 @@
 [
   {
+    "id": "jindo-miracle-sea-ai-song-2027",
+    "title": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
+    "organizer": "진도군",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-09",
+    "endsAt": "2027-02-28",
+    "publishedOn": "2026-12-11",
+    "url": "https://www.jindo.go.kr/home/gosi/general.cs?act=view&notAncmtMgtNo=26631",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jindo-miracle-sea-ai-song-2027.jpg",
+    "eligibility": "국내외 누구나(지역 및 연령 제한 없음, 1인 또는 팀당 1작품).",
+    "summary": "진도신비의바닷길축제 주제 창작 가사와 AI 활용 창작 노래 영상 유튜브 업로드 후 이메일(lkb9936@korea.kr) 접수. 총상금 500만 원(1등 150만 원)."
+  },
+  {
     "id": "musinsa-studio-ai-film-2027",
     "title": "무신사 스튜디오 대학생 AI 브랜드 필름 공모전",
     "organizer": "무신사 스튜디오",
@@ -780,8 +798,8 @@
       "대학생"
     ],
     "eligibility": "공지 본문에 별도 자격 제한은 없고 공과대학 공동전산실3에서 열립니다. 선착순 15명.",
-    "summary": "12월 23일 09:00~18:00 하루 과정으로 ChatGPT·Gemini, CapCut PC, CLOVA Dubbing, Flow AI, Vrew AI를 써서 이미지와 영상 제작을 실습합니다. 모집은 12월 11일까지고 점심과 W-Point를 제공합니다.",
-    "endsAt": "2026-12-11",
+    "summary": "12월 23일 09:00~18:00 하루 과정으로 ChatGPT·Gemini, CapCut PC, CLOVA Dubbing, Flow AI, Vrew AI를 써서 이미지와 영상 제작을 실습합니다. 추가 모집은 12월 16일까지고 점심과 W-Point를 제공합니다.",
+    "endsAt": "2026-12-16",
     "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/view.jsp?gid=1115983888724&bid=1115985252888&cid=1796703813477&lpage=1&bucket=9",
     "applyUrl": "https://naver.me/FM9lqIky",
     "publishedOn": "2026-12-08",
