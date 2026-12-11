@@ -1,5 +1,23 @@
 [
   {
+    "id": "musinsa-studio-ai-film-2027",
+    "title": "무신사 스튜디오 대학생 AI 브랜드 필름 공모전",
+    "organizer": "무신사 스튜디오",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-01-15",
+    "publishedOn": "2026-12-11",
+    "url": "https://www.allforyoung.com/posts/91493",
+    "applyUrl": "https://buly.kr/615NGYP",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/musinsa-studio-ai-film-2027.jpg",
+    "eligibility": "전국 대학(원) 재학생 및 휴학생(접수 마감일 기준, 1인 1편 출품).",
+    "summary": "'무신사 스튜디오 24/7' 주제 20초 내외 AI 브랜드 필름(MP4 300MB 이하, 공고문 01-15/포스터 01-17 마감 표기). 총상금 350만 원(무신사머니, 1등 200만·2등 100만·3등 50만 원, 제세공과금 주최 부담) 및 무신사 옥외 전광판·공식 채널 공개."
+  },
+  {
     "id": "fowi-esg-idea-2026",
     "title": "[한국산림복지진흥원] 2026년 대국민 ESG 아이디어 공모전",
     "organizer": "한국산림복지진흥원",
