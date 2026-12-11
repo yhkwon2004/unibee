@@ -1,5 +1,24 @@
 [
   {
+    "id": "silsokplus-first-expo-1",
+    "title": "실속플러스 제1회 AI·부업 박람회 '첫선'",
+    "organizer": "첫선 by 실속플러스",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-12",
+    "endsAt": "2027-01-31",
+    "publishedOn": "2026-12-12",
+    "url": "https://www.allforyoung.com/posts/91504",
+    "applyUrl": "https://silsokplus.com/expo",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/silsokplus-first-expo-1.jpg",
+    "eligibility": "AI 서비스·도구·챗봇·웹·앱·사이드 프로젝트를 만든 대학생·취업준비생·1인 메이커 누구나(사업자등록·매출 없이도 출품 가능).",
+    "summary": "자신이 만든 AI·웹·앱·자동화·부업 상품을 온라인 홍보관에 무료 출품해 방문자 투표(60%)와 운영팀 심사(40%)로 순위를 겨루는 온라인 박람회. 총상금 20만 원(1등 10만 원) 및 특집 인터뷰·UX/GEO 리포트 제공."
+  },
+  {
     "id": "gutenberg-newcomer-publishing-4",
     "title": "제4회 신인작가 출판공모전",
     "organizer": "구텐베르크",
