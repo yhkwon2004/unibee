@@ -1,5 +1,42 @@
 [
   {
+    "id": "jongno-council-character-2026",
+    "title": "종로구의회 홍보용 캐릭터 공모전",
+    "organizer": "서울특별시 종로구의회",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-02",
+    "endsAt": "2026-12-29",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370684",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jongno-council-character-2026.jpg",
+    "eligibility": "전 국민 누구나(지역 제한 없음, 개인 또는 3인 이하 팀).",
+    "summary": "종로구의회 홍보용 캐릭터 디자인 및 명칭 공모(이메일·우편·방문 접수, 12-29 18:00 마감). 총상금 250만 원(대상 150만·최우수 50만·우수 2명 각 25만 원) 및 참가상 추첨 커피 쿠폰."
+  },
+  {
+    "id": "ottogi-cup-noodle-message-2027",
+    "title": "[오뚜기] 2027 컵라면 바닥 응원문구 공모전",
+    "organizer": "오뚜기",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-10",
+    "endsAt": "2026-12-16",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370691",
+    "applyUrl": "https://www.instagram.com/p/Dgw5ABhExuF/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ottogi-cup-noodle-message-2027.jpg",
+    "eligibility": "대상 제한 없음(누구나).",
+    "summary": "오뚜기 컵라면 용기 바닥에 들어갈 8자 이내 한글 응원 문구 공모(인스타그램 게시물 댓글 응모). 최우수상(6명) 블루투스 헤드폰+진라면 컵면 3종 각 1박스, 우수상(88명) 진라면 컵면 3종 각 1박스."
+  },
+  {
     "id": "eggdino-fairytale-remake-2027",
     "title": "계란공룡 동화 리메이크 스토리 공모전",
     "organizer": "극단 계란공룡",
