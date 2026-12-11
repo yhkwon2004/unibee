@@ -1,5 +1,24 @@
 [
   {
+    "id": "gutenberg-newcomer-publishing-4",
+    "title": "제4회 신인작가 출판공모전",
+    "organizer": "구텐베르크",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-11",
+    "endsAt": "2027-02-18",
+    "publishedOn": "2026-12-11",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=viewok&gp=1&ix=112850",
+    "applyUrl": "https://naver.me/5GcR1laL",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/gutenberg-newcomer-publishing-4.jpg",
+    "eligibility": "전국의 작가 지망생 누구나(개인·팀 모두 가능, 전자책·독립출판 경험자도 미발표 원고로 응모 가능).",
+    "summary": "문학(소설·시·산문) 및 비문학(인문·사회·예술·과학·자기계발) 원고(1만 자 이상/시 30편 이상, 집필 중 원고 가능) 네이버폼 접수. 당선작 단행본 기획출판 및 선인세 50만~300만 원 지급."
+  },
+  {
     "id": "jeju-innovation-shorts-2026",
     "title": "일상 속 나의 혁신 경험 쇼츠 공모전「#나의_혁신순간 제주」",
     "organizer": "제주특별자치도",
