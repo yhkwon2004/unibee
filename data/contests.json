@@ -1,5 +1,77 @@
 [
   {
+    "id": "jeju-innovation-shorts-2026",
+    "title": "일상 속 나의 혁신 경험 쇼츠 공모전「#나의_혁신순간 제주」",
+    "organizer": "제주특별자치도",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-03",
+    "endsAt": "2026-12-14",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370828",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jeju-innovation-shorts-2026.jpg",
+    "eligibility": "혁신에 관심 있는 누구나(개인 또는 대표자 포함 3인 이내 팀).",
+    "summary": "AI·디지털 기술 및 일상 속 혁신 경험 30~60초 쇼츠 영상 이메일(cindy041@korea.kr) 접수. 총상금 340만 원(최우수상 100만 원)."
+  },
+  {
+    "id": "kriss-60s-shortform-2027",
+    "title": "2027 KRISS 60초 숏폼 공모전 「측정으로 소개해요」",
+    "organizer": "한국표준과학연구원",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-10",
+    "endsAt": "2027-01-29",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370822",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kriss-60s-shortform-2027.jpg",
+    "eligibility": "대한민국 국민 누구나(개인 또는 인원 제한 없는 팀).",
+    "summary": "일상을 숫자와 단위(무게·길이·시간·온도 등)로 측정해 표현한 15~60초 세로형 숏폼 영상 이메일(de_official@de12.co.kr) 접수. 총상금 200만 원(대상 100만 원)."
+  },
+  {
+    "id": "aim-christmas-ai-carol-2026",
+    "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+    "organizer": "나인뮤직 아카데미",
+    "category": "기타",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-11",
+    "endsAt": "2026-12-25",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370823",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/aim-christmas-ai-carol-2026.jpg",
+    "eligibility": "AI 음악 제작에 관심 있는 누구나(곡 수 무제한).",
+    "summary": "크리스마스 분위기의 AI 창작 음악을 AiM 스튜디오에 업로드(앨범 소개에 '크리스마스 공모전 참여합니다' 표기). 총상금 100만 원(월간 TOP 100 1위·프로듀서 픽 각 50만 원)."
+  },
+  {
+    "id": "munhakdonga-newcomer-2027",
+    "title": "2027 문학동아 신인상 공모",
+    "organizer": "문학동아 · 뉴스에디션",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-31",
+    "publishedOn": "2026-12-11",
+    "url": "https://linkareer.com/activity/370826",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/munhakdonga-newcomer-2027.jpg",
+    "eligibility": "미등단 신인 누구나(연령 제한 없음, 시 5편 또는 수필 2편).",
+    "summary": "신청서와 작품묶음 한글파일을 이메일(newstable@naver.com)로 제출. 당선 시 뉴스에디션 지면 활용 및 작품집 발행 등 작가 활동 지원."
+  },
+  {
     "id": "jindo-miracle-sea-ai-song-2027",
     "title": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
     "organizer": "진도군",
