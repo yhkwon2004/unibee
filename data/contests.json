@@ -1,5 +1,23 @@
 [
   {
+    "id": "hknu-inclusive-startup-6",
+    "title": "2027년 제6회 전국 장애·非장애 대학(원)생 창업경진대회",
+    "organizer": "한경국립대학교·충북대학교·부산대학교(청년장애인 창업공유대학)",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-11",
+    "endsAt": "2027-01-10",
+    "publishedOn": "2026-12-11",
+    "url": "https://inclusive-startup.ai.studio/",
+    "applyUrl": "https://inclusive-startup.ai.studio/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/hknu-inclusive-startup-6.jpg",
+    "eligibility": "창업에 관심이 있는 전국 4년제·전문대·대학원 재학생(휴학생·졸업예정자 포함). 5인 1팀(장애학생 1명 이상 필수·개별 신청 후 팀 빌딩 지원).",
+    "summary": "장애·비장애 대학(원)생이 한 팀을 이뤄 2027년 2월 1~4일 충청권 일대 호텔 3박 4일 합숙 캠프를 통해 시제품 제작과 IR 발표까지 진행하는 전국 창업경진대회. 참가비·숙박·식대 전액 무료, 총상금 1,080만 원(대상 교육부장관상 300만 원)."
+  },
+  {
     "id": "silsokplus-first-expo-1",
     "title": "실속플러스 제1회 AI·부업 박람회 '첫선'",
     "organizer": "첫선 by 실속플러스",
