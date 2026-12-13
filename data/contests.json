@@ -1,5 +1,157 @@
 [
   {
+    "id": "qnx-global-hackathon-2026",
+    "title": "QNX Global Hackathon",
+    "organizer": "QNX (BlackBerry)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-16",
+    "publishedOn": "2026-12-14",
+    "url": "https://qnx.devpost.com/",
+    "applyUrl": "https://qnx.devpost.com/",
+    "posterUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/522/477/datas/large.jpg",
+    "eligibility": "거주 국가 기준 성년 이상 누구나(개인 또는 팀). 하드웨어 없이 QEMU나 라즈베리파이 5로도 참가 가능.",
+    "summary": "실시간 OS QNX 8.0을 무료로 받아 로보틱스·의료, 자동차·모빌리티, 저수준 드라이버, 개발자 툴, 오픈소스 포팅 분야 프로젝트를 개발하는 글로벌 해커톤. 총상금 $50,000(대상 $10,000), 3분 이내 시연 영상 및 공개 저장소 제출."
+  },
+  {
+    "id": "codegeist-2026",
+    "title": "Codegeist 2026",
+    "organizer": "Atlassian",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2026-12-23",
+    "publishedOn": "2026-12-14",
+    "url": "https://codegeist2026.devpost.com/",
+    "applyUrl": "https://codegeist2026.devpost.com/",
+    "posterUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/624/479/datas/large.png",
+    "eligibility": "거주 국가 기준 성년 이상 누구나(개인 또는 팀).",
+    "summary": "Atlassian Forge 플랫폼으로 Jira·Confluence·Teamwork Graph·Rovo를 확장하는 앱을 개발하는 글로벌 해커톤. 총상금 $120,000(1등 각 $15,000 × 3팀), Rovo 에이전트·MCP·Teamwork Graph 보너스 상금 각 $1,500."
+  },
+  {
+    "id": "dacon-human-in-the-loop-2026",
+    "title": "월간 해커톤: HUMAN IN THE LOOP",
+    "organizer": "DACON (데이콘)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-02",
+    "endsAt": "2027-01-04",
+    "publishedOn": "2026-12-14",
+    "url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
+    "applyUrl": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/dacon-human-in-the-loop-2026.jpg",
+    "eligibility": "데이커 회원 누구나 1인 개인전(중복 참가 불가).",
+    "summary": "AI와 바이브코딩을 활용해 데이콘 대회 탐색·참여·운영 경험을 개선하는 기획서(1/4 10:00 마감)→UX/UI 설계→프로토타입→최종 발표 4단계 해커톤. 총상금 100만 원(1등 60만 원) 및 우수 참가자 데이콘 채용 전형 기회 제공."
+  },
+  {
+    "id": "hackon-winter-ai-2027",
+    "title": "HACK:ON 겨울 AI 해커톤",
+    "organizer": "HACK:ON (공간 후원: 디캠프)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-01-04",
+    "publishedOn": "2026-12-14",
+    "url": "https://hackon.kr/e/629ff289",
+    "applyUrl": "https://hackon.kr/e/629ff289",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/hackon-winter-ai-2027.jpg",
+    "eligibility": "누구나 1인 개인전(정원 36명, 신청 후 주최자 확정·참가비 무료).",
+    "summary": "2027년 1월 9일(토) 12:30~17:30 디캠프 마포(프론트원 5층)에서 AI 도구로 하루 만에 웹 서비스 MVP를 만들어 배포하는 오프라인 개인전 해커톤. 종합 1위·우수상·인기상·Rising Builder 시상."
+  },
+  {
+    "id": "ai-co-scientist-korea-2027-track2",
+    "title": "[Track 2] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
+    "organizer": "과학기술정보통신부·국가과학기술연구회(NST)·한국과학기술연구원(KIST)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-11",
+    "endsAt": "2027-01-07",
+    "publishedOn": "2026-12-14",
+    "url": "https://aifactory.space/ko/competitions/9333",
+    "applyUrl": "https://aifactory.space/ko/competitions/9333",
+    "posterUrl": "https://cdn.aifactory.space/images/20261211025750_syeKSDRPpYjG7O4UdZ0u8M.png",
+    "eligibility": "국내·외 누구나(팀 대표 한국 국적자). 도메인 연구자(이공계 전공/연구 실적)-AI 전문가 팀 구성 원칙이나, 도메인 연구자가 AI 전문성을 갖춘 경우 1인 참여 허용.",
+    "summary": "과학기술 연구개발을 위한 도메인 특화 AI Agent 개발 경진대회. 1/7 18:00까지 사전제안서 접수(12/17 14:00 유튜브 라이브 설명회), 본선 진출 시 슈퍼컴 6호기 GPU 및 국산 AI 모델 지원. 총상금 2,000만 원 + 크레딧 $1,000(대상 과기정통부 장관상 500만 원, 대상·최우수상 후속 사업화 R&D 연계)."
+  },
+  {
+    "id": "open-agentic-web-challenge-2027",
+    "title": "Open Agentic Web Challenge",
+    "organizer": "Cognizant·MIT NANDA·Mozilla Otari·AWS",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-12",
+    "publishedOn": "2026-12-14",
+    "url": "https://cognizant-agenticweb.devpost.com/",
+    "applyUrl": "https://cognizant-agenticweb.devpost.com/",
+    "posterUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/large.png",
+    "eligibility": "거주 국가 기준 성년 이상 누구나(개인 또는 팀).",
+    "summary": "표준 스펙에 맞춰 브라우저에서 다른 에이전트와 연결·상호작용하는 오픈소스 에이전틱 웹사이트 및 도구를 개발하는 글로벌 해커톤. 총상금 $10,000(1등 $5,000) + Mozilla Otari 크레딧, 2분 이내 시연 영상 제출."
+  },
+  {
+    "id": "cloud9-jetbrains-hackathon-2026",
+    "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+    "organizer": "Cloud9·JetBrains",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-13",
+    "publishedOn": "2026-12-14",
+    "url": "https://cloud9.devpost.com/",
+    "applyUrl": "https://cloud9.devpost.com/",
+    "posterUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/large.png",
+    "eligibility": "거주 국가 기준 성년 이상 누구나(개인 또는 팀).",
+    "summary": "JetBrains IDE·Air·Junie 등을 활용해 VALORANT·LoL 공식 esports 데이터(GRID) 기반 코치·스카우팅 도구 또는 부스용 미니게임을 만드는 글로벌 해커톤. 총상금 $25,000(부문별 1등 $6,000 + GDC 항공권·숙소)."
+  },
+  {
+    "id": "twilio-voice-ai-hackathon-2026",
+    "title": "Twilio Voice AI Hackathon",
+    "organizer": "Twilio",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-26",
+    "publishedOn": "2026-12-14",
+    "url": "https://twilio.devpost.com/",
+    "applyUrl": "https://twilio.devpost.com/",
+    "posterUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/786/948/datas/large.png",
+    "eligibility": "거주 국가 기준 성년 이상 누구나(개인 또는 팀).",
+    "summary": "Twilio Conversation Relay·Agent Connect 등을 활용해 전화를 받아 실시간 대화하고 작업을 처리하는 음성 AI 에이전트 또는 NPC를 개발하는 해커톤. 총상금 $30,000(트랙별 1등 $7,500), 3분 이내 영상 및 테스트 전화번호 제출."
+  },
+  {
     "id": "rice2-capstone-strategy-workshop-2026",
     "title": "수상팀에게 듣는 '창의적 종합설계 경진대회' 성공 전략 워크숍",
     "organizer": "공학교육혁신연구정보센터(RICE²)",
