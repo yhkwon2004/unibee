@@ -1,5 +1,23 @@
 [
   {
+    "id": "paran-newcomer-7-2027",
+    "title": "제7회 계간 파란 신인상 공모",
+    "organizer": "계간 파란((주)함께하는출판그룹파란)",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-29",
+    "endsAt": "2027-01-10",
+    "publishedOn": "2026-12-14",
+    "url": "https://cafe.daum.net/bookparan2015/ko3X/43",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/paran-newcomer-7-2027.jpg",
+    "eligibility": "미등단 신인 누구나(대학생·대학원생·일반인). 시 10편 또는 평론 200자 원고지 70매 내외의 시 비평 1편 이메일(bookparan2015@hanmail.net) 접수(AI 활용·중복 응모 불가).",
+    "summary": "계간 파란 신인상 공모. 시·평론 각 부문 상금 300만 원(총 600만 원), 계간 파란 2027년 봄호 발표."
+  },
+  {
     "id": "munhakgoeul-newcomer-92-2027",
     "title": "27년 문학고을 계간지 상반기 등단 신인 문학상 공모 (제92회 1차)",
     "organizer": "문학고을·문학고을출판사",
