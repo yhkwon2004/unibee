@@ -1,5 +1,24 @@
 [
   {
+    "id": "spacepeople-180k-webtoon-2027",
+    "title": "(주)스페이스피플 〈18만원-돈의 설계자 시즌 1〉 웹툰 캐릭터 & 네이밍 공모전",
+    "organizer": "(주)스페이스피플",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-02-25",
+    "publishedOn": "2026-12-14",
+    "url": "https://www.allforyoung.com/posts/91532",
+    "applyUrl": "https://slssp.co.kr/contest",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/spacepeople-180k-webtoon-2027.jpg",
+    "eligibility": "성별·연령·학력·전공·경력 제한 없음(개인 참가). 한 분야 참가비 30,000원(두 분야 60,000원, 공식 참고도서 1권 제공).",
+    "summary": "『SLS조선은 타살당했다』 원작 웹툰 3부작 〈18만원-돈의 설계자 시즌 1〉의 캐릭터 디자인·네이밍 공모전. 총상금 2,000만 원(캐릭터 대상 1,000만·네이밍 500만 등), 생성형 AI 캐릭터 출품 불가."
+  },
+  {
     "id": "ax-hackathon-1",
     "title": "ax해커톤 1기 (협력 기업 실무 AI 자동화 해커톤)",
     "organizer": "나무서원(홈그라운드247)",
