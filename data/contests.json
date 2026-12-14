@@ -1,5 +1,41 @@
 [
   {
+    "id": "ax-hackathon-1",
+    "title": "ax해커톤 1기 (협력 기업 실무 AI 자동화 해커톤)",
+    "organizer": "나무서원(홈그라운드247)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-13",
+    "endsAt": "2026-12-17",
+    "publishedOn": "2026-12-14",
+    "url": "https://linkareer.com/activity/370903",
+    "applyUrl": "https://homeground247.co.kr/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ax-hackathon-1.jpg",
+    "eligibility": "만 15세 이상 3~4명 팀(대학생·일반인 가능). 팀원 전원 홈그라운드247 가입·동의 및 12/19 당일 오프라인 참석(노트북 지참) 필수.",
+    "summary": "협력 기업 실제 사무 업무를 AI로 자동화해 작동하는 서비스를 만드는 하루 실전 해커톤. 2026-12-19(토) 08:30 서울역 집결 → 용인 E사 본사 왕복 버스 운영, 10팀 선발, 시상규모 100만 원 및 실제 상용화·상장·수료증."
+  },
+  {
+    "id": "ssu-muscle-camp-2026",
+    "title": "[숭실대학교 캠퍼스타운] 프로그래밍 머슬캠프: 인공지능과 데이터 활용과정",
+    "organizer": "숭실대학교 캠퍼스타운사업단 · 스파르탄AI교육원",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-08",
+    "endsAt": "2026-12-21",
+    "publishedOn": "2026-12-14",
+    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179971",
+    "applyUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179971",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ssu-muscle-camp-2026.jpg",
+    "eligibility": "캠퍼스타운 입주기업, (예비)창업기업, AI 기반 기업 종사자, AI 관련 전공 학사 이상(학생창업기업 대표 포함). 5회 전 회차 오프라인 참석 필수.",
+    "summary": "AI·LLM 기초 개념부터 데이터 수집·전처리, 프롬프트 작성, RAG 구성 실습(Google Colab)까지 5회(12/22·23·28·29·30 13:30~16:30, 숭실대 정보과학관 101호)로 배우는 무료 오프라인 교육. 최대 40명 선착순 마감(~12/21 18:00)."
+  },
+  {
     "id": "qnx-global-hackathon-2026",
     "title": "QNX Global Hackathon",
     "organizer": "QNX (BlackBerry)",
