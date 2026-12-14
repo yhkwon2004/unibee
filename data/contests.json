@@ -1,5 +1,21 @@
 [
   {
+    "id": "ijac-youth-paper-11-2027",
+    "title": "제11회 청소년·대학생 국제학술논문대회 (IJAC)",
+    "organizer": "(사)사람과세계경영학회(P&GBA)·APA학술",
+    "category": "학술·논문",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-03-20",
+    "publishedOn": "2026-12-14",
+    "url": "https://ijac.pngba.org",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ijac-youth-paper-11-2027.jpg",
+    "eligibility": "국내외 대학 학부생(개인 또는 1~3인 팀, 대학원생 불가). 연구논문(영어) 또는 학술 에세이(영어/한국어) 제출. 예선 참가비 USD 200 / 본선 USD 400.",
+    "summary": "주제 '지속 가능한 미래를 위한 젊은 세대: 권리, 책임, 그리고 실천'. 경영학·경제학·인류를 위한 과학·창의예술 분야, 본선·시상식 2027-05-08 경희대 서울캠퍼스."
+  },
+  {
     "id": "paran-newcomer-7-2027",
     "title": "제7회 계간 파란 신인상 공모",
     "organizer": "계간 파란((주)함께하는출판그룹파란)",
