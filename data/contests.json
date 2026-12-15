@@ -1,5 +1,24 @@
 [
   {
+    "id": "g20-incheon-video-2027",
+    "title": "G20 인천 유치 응원 영상 공모전",
+    "organizer": "인천광역시 · 인천테크노파크",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-17",
+    "endsAt": "2027-01-15",
+    "publishedOn": "2026-12-15",
+    "url": "https://linkareer.com/activity/371324",
+    "applyUrl": "https://www.itp.or.kr/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/g20-incheon-video-2027.jpg",
+    "eligibility": "대상 제한 없음 (인천을 사랑하는 누구나)",
+    "summary": "2028 G20 정상회의 인천 유치를 응원하는 30~60초 숏폼 영상 공모전(1/15 16:00 마감). 인천광역시장상·인천테크노파크원장상(총 6팀) 및 참가자 추첨 경품 300명 지급."
+  },
+  {
     "id": "wittybanner-design-2026",
     "title": "위티배너 현수막 디자인 공모전",
     "organizer": "예그린애드 주식회사",
