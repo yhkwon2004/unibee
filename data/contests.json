@@ -1,5 +1,24 @@
 [
   {
+    "id": "woholmate-video-2026",
+    "title": "워홀메이트 홍보영상 공모전",
+    "organizer": "워홀메이트",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-13",
+    "endsAt": "2026-12-31",
+    "url": "https://woholmate.com/contest",
+    "applyUrl": "https://woholmate.com/contest",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/woholmate-video-2026.jpg",
+    "eligibility": "개인 또는 팀 누구나 (워킹홀리데이 경험 무관)",
+    "summary": "워홀메이트를 소개하는 40초 내외 숏폼 영상(인스타그램 릴스, 직접 촬영·AI 활용 가능) 공모. 총상금 50만 원(1등 30만·2등 15만·3등 5만 원).",
+    "publishedOn": "2026-12-15"
+  },
+  {
     "id": "jst-dream-up-2026",
     "title": "2026 JST공유대학(원) 드림업(Dream Up) 기업분석 & 창업아이디어 경진대회",
     "organizer": "JST공유대학본부",
