@@ -1,5 +1,22 @@
 [
   {
+    "id": "snu-edutech-dev-2027",
+    "title": "[서울대학교] 대학연대 지역인재양성 사업단 에듀테크 개발 실습",
+    "organizer": "서울대학교 대학연대 지역인재양성 사업단",
+    "category": "교육",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-11",
+    "endsAt": "2026-12-21",
+    "url": "https://envedu.kongju.ac.kr/bbs/KNU/2132/436429/artclView.do",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfd5QIWNoK_6MrHHwU4CIOWWD63CGo1ddK4-W-38qdrVAQ-cQ/viewform?usp=send_form",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/snu-edutech-dev-2027.jpg",
+    "eligibility": "지역대학 학부생 총 20명 (전액 무료, 숙박비·왕복 교통비 지원)",
+    "summary": "2027.1.6.~1.8.(2박 3일 숙박형, 서울대 사범대학) 디자인 씽킹 특강·바이브 코딩 기반 AI 학습도구 개발 실습·아이트래커/HRV 등 연구장비 체험. 서울대 호암교수회관 2인실 숙박 및 교통비 지원, 수료증 수여.",
+    "publishedOn": "2026-12-15"
+  },
+  {
     "id": "hansol-insper-award-9-2027",
     "title": "한솔제지 제9회 인스퍼어워드(9th INSPER Awards)",
     "organizer": "한솔제지(주)",
