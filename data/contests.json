@@ -1,5 +1,42 @@
 [
   {
+    "id": "jst-dream-up-2026",
+    "title": "2026 JST공유대학(원) 드림업(Dream Up) 기업분석 & 창업아이디어 경진대회",
+    "organizer": "JST공유대학본부",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2026-12-27",
+    "publishedOn": "2026-12-15",
+    "url": "https://career.jst.ac.kr/ko/extra/total/view/237",
+    "applyUrl": "https://career.jst.ac.kr/ko/extra/total/view/237",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jst-dream-up-2026.jpg",
+    "eligibility": "JST공유대학(원) 및 참여대학(원) 재학생(원광대 포함, 개인 또는 5인 이내 팀)",
+    "summary": "기업분석(전북 특화산업 기업·공공기관 분석) 및 창업아이디어(지역 현안·신기술 BM 도출) 경진대회. 사전교육 6회·1:1 VC 멘토링, 총 10개 팀 전원 수상(JST공유대학 본부장상)."
+  },
+  {
+    "id": "yangdong-market-slogan-2026",
+    "title": "양동시장 브랜드슬로건 공모전",
+    "organizer": "(재)광주광역시경제진흥상생일자리재단",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-16",
+    "endsAt": "2026-12-21",
+    "publishedOn": "2026-12-15",
+    "url": "https://moaform.com/q/7dfcsK",
+    "applyUrl": "https://moaform.com/q/7dfcsK",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/yangdong-market-slogan-2026.jpg",
+    "eligibility": "전 국민 누구나 (개별 응모, 1인 1작품)",
+    "summary": "양동시장의 전통과 문화를 담은 대표 브랜드슬로건 공모. 최우수상 1명 디지털온누리상품권 5만 원 등 총 12명 시상."
+  },
+  {
     "id": "g20-incheon-video-2027",
     "title": "G20 인천 유치 응원 영상 공모전",
     "organizer": "인천광역시 · 인천테크노파크",
