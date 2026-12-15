@@ -1,5 +1,24 @@
 [
   {
+    "id": "hansol-insper-award-9-2027",
+    "title": "한솔제지 제9회 인스퍼어워드(9th INSPER Awards)",
+    "organizer": "한솔제지(주)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-02-04",
+    "url": "https://www.allforyoung.com/posts/91606",
+    "applyUrl": "https://www.insper.co.kr/award/intro.do?utm_source=allforyoung&utm_medium=contest&utm_campaign=insper9&utm_term=2612",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/hansol-insper-award-9-2027.jpg",
+    "eligibility": "일반부(일반인) 및 학생부(대학·대학원생, 2027년 2월 졸업예정자 포함, 3인 이내 팀 가능)",
+    "summary": "종이를 이용한 북·패키지·스테이셔너리&굿즈 디자인·제작물 공모전. 총 1억 2,000만 원 규모(학생부 인스퍼 상 500만 원·종이 지원 500만 원·세계 3대 디자인 어워드 출품료 지원 등).",
+    "publishedOn": "2026-12-15"
+  },
+  {
     "id": "woholmate-video-2026",
     "title": "워홀메이트 홍보영상 공모전",
     "organizer": "워홀메이트",
