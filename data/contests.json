@@ -1,5 +1,23 @@
 [
   {
+    "id": "dobogo-ai-series-awards-2027",
+    "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
+    "organizer": "Dobogo (Fana AI) · 후원 Elevenlabs",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-04",
+    "endsAt": "2026-12-30",
+    "url": "https://studio.dobogo.app/awards/ko/",
+    "applyUrl": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=viewok&gp=1&ix=112945",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/dobogo-ai-series-awards-2027.jpg",
+    "eligibility": "만 19세 이상 개인·팀·제작사 (거주 국가 제한 없음)",
+    "summary": "AI 웹드라마 플랫폼 Dobogo의 AI 시리즈 공모전. 총상금 $30,000(대상 $15,000, 최우수 $6,000, 우수 $3,000, 특별상 3팀 각 $2,000). 이미 공개한 작품도 출품 가능하며, 디렉터 스튜디오 승인 후 파일럿 1화와 본편 시놉시스 제출.",
+    "publishedOn": "2026-12-16"
+  },
+  {
     "id": "sjcu-youtuber-ai-shortform-2026",
     "title": "세종사이버대학교 유튜버학과 AI숏폼 공모전",
     "organizer": "세종사이버대학교 유튜버학과",
