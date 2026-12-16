@@ -1,5 +1,43 @@
 [
   {
+    "id": "aimmovie-ai-film-awards-1-2027",
+    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
+    "organizer": "에임무비 (AIMMOVIE)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-18",
+    "endsAt": "2027-01-10",
+    "url": "https://awards.aimmovie.com/",
+    "applyUrl": "https://awards.aimmovie.com/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/aimmovie-ai-film-awards-1-2027.jpg",
+    "eligibility": "만 18세 이상의 전 세계 AI 크리에이터 (개인·팀·제작사)",
+    "summary": "AI 기술을 활용해 제작한 5분 이상 30분 미만 스토리 중심 영화 공모전. 총상금 최대 1,000만 원 규모(대상 300만 원 등 상금 730만 원 + TapNow 크레딧 20만). 공식 홈페이지 온라인 접수.",
+    "publishedOn": "2026-12-16"
+  },
+  {
+    "id": "mohw-healthy-recipe-shortform-2026",
+    "title": "2026 청년 1인가구 건강레시피북 활용 조리 영상 공모전",
+    "organizer": "보건복지부 · 한국건강증진개발원",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-15",
+    "endsAt": "2026-12-23",
+    "url": "https://khepi.or.kr/kps/publish/view?menuId=MENU00891&page_no=B2017004&pageNum=1&siteId=&srch_text=%EB%A0%88%EC%8B%9C%ED%94%BC&srch_cate=&srch_type=ALL&str_clft_cd_list=&str_clft_cd_type_list=&board_idx=11243",
+    "applyUrl": "https://www.loud.kr/contest/view/215788/brief",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/mohw-healthy-recipe-shortform-2026.jpg",
+    "eligibility": "전 국민 누구나 (개인 또는 2~3인 팀)",
+    "summary": "「청년 1인가구 건강레시피북」 지정 레시피 9종 중 1종을 활용한 60초 미만 조리 숏폼 영상 공모전. 총 7명(팀) 총상금 300만 원(최우수상 100만 원). 유튜브 일부 공개 업로드 후 라우드소싱 공고 내 구글폼 접수.",
+    "publishedOn": "2026-12-16"
+  },
+  {
     "id": "soophilgah-spring-2027",
     "title": "《수필가》 2027년 봄호 신인등단 작품 공모",
     "organizer": "주식회사 수필가",
