@@ -1,5 +1,40 @@
 [
   {
+    "id": "soophilgah-spring-2027",
+    "title": "《수필가》 2027년 봄호 신인등단 작품 공모",
+    "organizer": "주식회사 수필가",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-15",
+    "endsAt": "2027-01-15",
+    "url": "https://blog.naver.com/PostView.naver?blogId=soophilgah&logNo=224515992599",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/soophilgah-spring-2027.jpg",
+    "eligibility": "전국 누구나 (미등단 작가 및 등단 작가, 참가비 무료)",
+    "summary": "수필(3편) 및 수필평론(1편) 신인등단 작품 공모. 등단자에게 창작지원금(1등 30만 원) 및 《수필가》 등단 작가 자격 부여. 이메일(soophilgah@naver.com) 접수.",
+    "publishedOn": "2026-12-16"
+  },
+  {
+    "id": "sjcu-accounting-note-2026",
+    "title": "2026학년도 나는 이렇게 공부했다! 회계·세법 비밀 노트 공모전",
+    "organizer": "세종사이버대학교",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-01",
+    "endsAt": "2026-12-31",
+    "url": "https://home.sjcu.ac.kr/accounting/news/notice.do?articleNo=139936&mode=view",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/sjcu-accounting-note-2026.jpg",
+    "eligibility": "일반인 누구나 (미래의 학생 후보도 환영)",
+    "summary": "회계·세법 공부 노하우와 학습 전략 수기 공모전. 총 9명 상금 150만 원(대상 50만 원, 최우수 3명 각 20만 원, 우수 3명 각 10만 원, 장려 2명 각 5만 원). 이메일(management02@sjcu.ac.kr) 접수.",
+    "publishedOn": "2026-12-16"
+  },
+  {
     "id": "dobogo-ai-series-awards-2027",
     "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
     "organizer": "Dobogo (Fana AI) · 후원 Elevenlabs",
