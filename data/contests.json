@@ -1,5 +1,23 @@
 [
   {
+    "id": "fee-yre-korea-2027",
+    "title": "2027 국제청소년환경미디어콘테스트 (YRE 한국 콘테스트)",
+    "organizer": "재단법인 환경교육재단 한국사무소 (FEE Korea)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-04",
+    "endsAt": "2027-02-26",
+    "url": "https://www.allforyoung.com/posts/91670",
+    "applyUrl": "https://www.fee-korea.org",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/fee-yre-korea-2027.jpg",
+    "eligibility": "만 11~25세 청소년 (11~14세 / 15~18세 / 19~25세 연령별 부문)",
+    "summary": "UN·UNEP 후원으로 지역 사회의 실질적 환경문제와 해결책을 기사·사진·보도영상·팟캐스트 등 9개 부문으로 취재해 출품하는 대회(영문 또는 영어 자막 필수, 참가비 1인 5만 원). 수상작은 FEE YRE 국제대회 출품 기회 제공.",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "apth-quant-algorithm-2026",
     "title": "대학생 퀀트 알고리즘 경진대회 (APTH 2026)",
     "organizer": "한국정보올림피아드위원회 · 한화생명",
