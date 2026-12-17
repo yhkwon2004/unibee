@@ -1,5 +1,23 @@
 [
   {
+    "id": "apth-quant-algorithm-2026",
+    "title": "대학생 퀀트 알고리즘 경진대회 (APTH 2026)",
+    "organizer": "한국정보올림피아드위원회 · 한화생명",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-07",
+    "endsAt": "2026-12-19",
+    "url": "https://apth.kr",
+    "applyUrl": "https://apth.kr",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/apth-quant-algorithm-2026.jpg",
+    "eligibility": "만 19세 이상 대한민국 국적 국내외 대학(원) 재학·휴학생 (개인 참가)",
+    "summary": "모의 투자 환경에서 인공지능 에이전트로 투자 전략 수익률을 겨루는 해커톤. 총상금 450만 원(1등 200만 원, 1~10등 시상). 온라인 예선 12.22.(화) 12:00~18:00, 오프라인 본선 2027.01.22.(금) 여의도 63빌딩.",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "wku-public-corp-employment-2027",
     "title": "2026학년도 전북혁신도시 공기업 취업역량 양성과정",
     "organizer": "원광대학교 대학일자리플러스센터",
