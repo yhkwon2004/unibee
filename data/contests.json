@@ -1,5 +1,23 @@
 [
   {
+    "id": "wku-public-corp-employment-2027",
+    "title": "2026학년도 전북혁신도시 공기업 취업역량 양성과정",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-17",
+    "endsAt": "2027-01-22",
+    "url": "https://w-job.wku.ac.kr/prog/view.do?sId=444",
+    "applyUrl": "https://w-job.wku.ac.kr/prog/view.do?sId=444",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-public-corp-employment-2027.jpg",
+    "eligibility": "재학생, 졸업생, 지역청년 모두 참여 가능",
+    "summary": "전북혁신도시 공기업 취업 준비를 위한 입사지원서 작성·직무분석 온라인 교육. 2027.01.25.~01.28. 10:00~13:00(12시간) 비대면 진행, 재학생 맞춤형고용서비스 12시간 인정.",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "aimmovie-ai-film-awards-1-2027",
     "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
     "organizer": "에임무비 (AIMMOVIE)",
