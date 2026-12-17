@@ -1,5 +1,60 @@
 [
   {
+    "id": "hyundai-autonomous-driving-challenge-2027",
+    "title": "현대자동차그룹 자율주행챌린지 2027",
+    "organizer": "현대자동차그룹",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-15",
+    "endsAt": "2027-01-29",
+    "url": "https://m.site.naver.com/2lpSm",
+    "applyUrl": "https://m.site.naver.com/2lpSm",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/hyundai-autonomous-driving-challenge-2027.jpg",
+    "eligibility": "국내 대학(원)생 (대학 간 연합팀 가능, 지도교수 1인 이상 포함 팀당 6명 이내)",
+    "summary": "버추얼 시뮬레이션 개발 환경 및 기술 지원을 바탕으로 자율주행 알고리즘을 개발해 겨루는 대회. 총상금 $50,000(1위 $20,000·2위 $15,000·3위 $10,000·장려상 $5,000), 1~3위 글로벌 인공지능학회 연계 성과 발표 기회 제공. 온라인 설명회 12.22./23. 14시.",
+    "publishedOn": "2026-12-17"
+  },
+  {
+    "id": "cultura-newcomer-21-2027",
+    "title": "제21회 쿨투라 신인상 모집",
+    "organizer": "월간 쿨투라",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-05",
+    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJe3zolu52aU7ad_F9TC1d-zJkYn1_PtGL7bD_fC4c8fCh712qOoi0NirzCs59A52KhYWnz6SadaZqOPjbU9BLEw",
+    "applyUrl": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJe3zolu52aU7ad_F9TC1d-zJkYn1_PtGL7bD_fC4c8fCh712qOoi0NirzCs59A52KhYWnz6SadaZqOPjbU9BLEw",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/cultura-newcomer-21-2027.jpg",
+    "eligibility": "미등단 신인 누구나",
+    "summary": "월간 문화잡지 《쿨투라》 신인등단 공모. 평론(영화·음악·미술·공연·문화예술 50매 내외) 및 창작(시·시조·디카시 5편 이상, 소설 70매 내외, 동화 30매 내외) 부문 이메일 접수. 각 부문 소정의 고료와 상패 수여.",
+    "publishedOn": "2026-12-17"
+  },
+  {
+    "id": "wku-job-quest-camp-2026",
+    "title": "(대학연합) 겨울방학 JOB QUEST 캠프",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-17",
+    "endsAt": "2026-12-24",
+    "url": "https://www.jj.ac.kr/jj/community/notice01.do?mode=view&articleNo=538432",
+    "applyUrl": "https://forms.gle/BLzcy4Lzz1hxZF9AA",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-job-quest-camp-2026.jpg",
+    "eligibility": "원광대·전주대 등 참여대학 재학생, 졸업생, 지역 청년 (선착순 30명)",
+    "summary": "12.28.(월)~29.(화) 1박 2일 부안 모항 해나루가족호텔에서 게임 퀘스트 방식으로 컬러DNA·DISC 검사 및 직무 탐색을 진행하는 캠프. 원광대 W-POINT 40점, 재학생 맞춤 고용서비스 수당 20만 원 신청 가능(사전 IAP 추가 필수).",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "fee-yre-korea-2027",
     "title": "2027 국제청소년환경미디어콘테스트 (YRE 한국 콘테스트)",
     "organizer": "재단법인 환경교육재단 한국사무소 (FEE Korea)",
