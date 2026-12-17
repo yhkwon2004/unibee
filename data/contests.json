@@ -1,5 +1,23 @@
 [
   {
+    "id": "icanews-winter-2026",
+    "title": "2026 Winter | 제4회 ICANEWS 국제 논문대회",
+    "organizer": "ICANEWS Global Research",
+    "category": "학술·논문",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2026-12-27",
+    "url": "https://www.allforyoung.com/posts/91703",
+    "applyUrl": "https://icanews.org/apply",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/icanews-winter-2026.jpg",
+    "eligibility": "전 세계 고등학생, 대학생, 대학원생 누구나 (전 연구 분야·자유 주제, 참가비 무료)",
+    "summary": "ICANEWS Global Research 주최 온라인 국제 학생 연구 논문대회. 대상(부문별 1명)·최우수상(5명)·우수상(10명)·장려상(15명) 시상 및 수상 증서·연구 우수 인증서 발급, 대상·최우수상 수상자 ICANEWS 공식 연구 기사·인터뷰 영상 홍보 지원.",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "kiwoom-ai-trading-hackathon-2027",
     "title": "제 1회 AI 트레이딩 에이전트 해커톤",
     "organizer": "키움증권",
