@@ -1,5 +1,61 @@
 [
   {
+    "id": "kiwoom-ai-trading-hackathon-2027",
+    "title": "제 1회 AI 트레이딩 에이전트 해커톤",
+    "organizer": "키움증권",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-17",
+    "endsAt": "2027-01-22",
+    "url": "https://openapi.kiwoom.com/m/hackathon/hackathonIntro?dummyVal=0",
+    "applyUrl": "https://forms.gle/TUhD1b7b8C8dpJDx6",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/kiwoom-ai-trading-hackathon-2027.jpg",
+    "eligibility": "국내 대학(원) 재학생 및 휴학생 (전공·코딩 경험 무관, 개인 또는 최대 3인 팀)",
+    "summary": "스스로 투자하는 AI 에이전트 개발 해커톤(모의투자 환경, 접수 시 코드 불필요·제안서 제출). 본선 2027-02-13~14 24시간 해커톤(10팀). 총상금 1,000만 원(1등 500만·2등 300만·3등 200만 원), 우수자 키움증권 체험형 인턴 기회, 참가자 전원 기본 교육·스타터킷·팀별 LLM 크레딧 무료 제공.",
+    "publishedOn": "2026-12-17"
+  },
+  {
+    "id": "genrank-dev-video-2027",
+    "title": "GenRank.com 개발·영상 공모전 2027",
+    "organizer": "주식회사 어크로스",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-21",
+    "endsAt": "2027-01-11",
+    "url": "https://www.genrank.com/ko-kr/contest",
+    "applyUrl": "https://www.genrank.com/ko-kr/contest",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/genrank-dev-video-2027.jpg",
+    "eligibility": "만 14세 이상 국내 거주자 (국적 무관, 개인 또는 2~4인 팀, 두 트랙 동시 참가 가능)",
+    "summary": "주요 AI 서비스(ChatGPT·Claude·Gemini·네이버 등) 브랜드 추천 순위 데이터 GenRank.com 기반 개발 트랙(API 활용 앱·웹·게임·봇) 및 영상 트랙 공모전. 트랙별 1위 300만·2위 100만·3위 50만·인기상 50만 원 등 총상금 1,000만 원.",
+    "publishedOn": "2026-12-18"
+  },
+  {
+    "id": "sijak-newcomer-25-2027",
+    "title": "제25회 시작신인상 공모전",
+    "organizer": "(주)천년의시작",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-18",
+    "endsAt": "2027-01-10",
+    "url": "https://linkareer.com/activity/372070",
+    "applyUrl": "https://linkareer.com/activity/372070",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/sijak-newcomer-25-2027.jpg",
+    "eligibility": "한국 시단을 이끌어갈 대학생 및 일반인 누구나 (미등단자)",
+    "summary": "계간 『시작』 시(5편) 및 시평론(200자 원고지 70매 내외 1편) 신인상 공모. 이메일(poemsijak@hanmail.net) 접수. 상금 100만 원 및 상패 수여, 작품 활동 지원.",
+    "publishedOn": "2026-12-18"
+  },
+  {
     "id": "com2us-comon-game-2027",
     "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
     "organizer": "컴투스",
