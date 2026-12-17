@@ -1,5 +1,43 @@
 [
   {
+    "id": "com2us-comon-game-2027",
+    "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온'",
+    "organizer": "컴투스",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-23",
+    "endsAt": "2027-02-25",
+    "url": "https://contest.com2us.com/gamecontest/guide",
+    "applyUrl": "https://contest.com2us.com/gamecontest/guide",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/com2us-comon-game-2027.jpg",
+    "eligibility": "게임 제작에 관심 있는 학생 또는 일반인 (만 14세 이상 개인 또는 10인 이내 팀)",
+    "summary": "모바일·PC·웹 플랫폼 기반 창작 게임 공모전(일반 게임 부문·AI 게임 부문). 대상 2,000만 원, 최우수상 800만 원, 우수상 4팀 각 300만 원 등 총상금 4,000만 원 및 컴투스 입사 지원 가산점·하이브 플랫폼·현직자 멘토링 제공.",
+    "publishedOn": "2026-12-17"
+  },
+  {
+    "id": "xiaomi-photo-2026",
+    "title": "'나만의 순간, 나만의 시선' 사진 공모전",
+    "organizer": "샤오미코리아",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-25",
+    "endsAt": "2026-12-31",
+    "url": "https://xiaomikoreaphoto.net/index.php",
+    "applyUrl": "https://xiaomikoreaphoto.net/index.php",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/xiaomi-photo-2026.jpg",
+    "eligibility": "스마트폰(브랜드·기종 제한 없음) 또는 Leica 카메라로 사진 촬영을 즐기는 누구나",
+    "summary": "여행·일상 사진 공모전(AI 생성·합성 제외). 1등(1명) Xiaomi 18 Pro Max, 2등(3명) Xiaomi 스마트밴드 11, 3등(10명) 신세계상품권 1만 원권 수여.",
+    "publishedOn": "2026-12-17"
+  },
+  {
     "id": "hyundai-autonomous-driving-challenge-2027",
     "title": "현대자동차그룹 자율주행챌린지 2027",
     "organizer": "현대자동차그룹",
