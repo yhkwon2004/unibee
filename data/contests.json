@@ -1,5 +1,23 @@
 [
   {
+    "id": "pnu-semiconductor-winter-school-2027",
+    "title": "제4회 PNU 반도체 윈터스쿨",
+    "organizer": "부산대학교 반도체특성화대학사업단·부산앵커센터·차량용AI반도체사업단",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "대학원생"
+    ],
+    "startsAt": "2026-12-18",
+    "endsAt": "2026-12-29",
+    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512939",
+    "applyUrl": "https://forms.gle/tBzepYZM1xxCvzMe9",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/pnu-semiconductor-winter-school-2027.jpg",
+    "eligibility": "전국 대학교 학부생 및 대학원생 (학교 무관, 타대학 재학생은 신청 후 재학증명서 이메일 제출)",
+    "summary": "2027.1.4~1.7 부산대학교 건설관 3층 대강당에서 열리는 반도체 개론·소자·회로설계·공정장비·AI 시대 반도체 기술·극한환경 반도체 산학연 전문가 특강. 1일 이상 참석 시 수료증 발급 및 점심 제공, 선착순 마감.",
+    "publishedOn": "2026-12-18"
+  },
+  {
     "id": "insense-design-award-2027",
     "title": "IN:SENSE Design Award 2027 (국제 감각디자인 어워드)",
     "organizer": "국제감각디자인협회",
