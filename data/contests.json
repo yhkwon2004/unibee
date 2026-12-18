@@ -1,5 +1,24 @@
 [
   {
+    "id": "insense-design-award-2027",
+    "title": "IN:SENSE Design Award 2027 (국제 감각디자인 어워드)",
+    "organizer": "국제감각디자인협회",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-11-16",
+    "endsAt": "2027-01-31",
+    "url": "https://insensedesign.com/award",
+    "applyUrl": "https://insensedesign.com/award",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/insense-design-award-2027.jpg",
+    "eligibility": "국내외 학생, 신진 크리에이터, 디자이너·스튜디오·기업 (개인 또는 최대 5인 팀)",
+    "summary": "소리·촉각·후각·빛·공간·AI 등 시각을 넘어선 감각 경험을 설계하는 국제 디자인 공모전(제품·오브제, 공간·환경, 인터랙션·AI, 예술·연구 4개 부문). 학생 출품료 USD 40(본선·수상 시 별도).",
+    "publishedOn": "2026-12-18"
+  },
+  {
     "id": "ywcf-ci-logo-2027",
     "title": "(재)영월문화관광재단 CI 로고 디자인 공모전",
     "organizer": "(재)영월문화관광재단",
