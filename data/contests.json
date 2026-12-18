@@ -1,5 +1,56 @@
 [
   {
+    "id": "namisum-ai-winter-shortform-2026",
+    "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
+    "organizer": "(주)남이섬",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-18",
+    "endsAt": "2027-01-31",
+    "url": "https://www.namisum.com/36/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177082937&t=board",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/namisum-ai-winter-shortform-2026.jpg",
+    "eligibility": "생성형 AI 활용 영상 콘텐츠 제작에 관심 있는 만 14세 이상 누구나",
+    "summary": "겨울 남이섬·Winter Wonder Nami Island·나무정령의 겨울나기 주제 30~90초 미만 AI 숏폼 영상 공모(1인 최대 5점). 나미나리안 여권·호텔정관루 숙박권·짚와이어·모터보트·식당&카페 이용권 등 시상.",
+    "publishedOn": "2026-12-18"
+  },
+  {
+    "id": "seeu-revoice-2027",
+    "title": "크리크루 오픈 기념 SeeU Re:Voice 창작 공모전",
+    "organizer": "(주)SBS A&T TEAM SeeU",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-21",
+    "endsAt": "2027-02-14",
+    "url": "https://crecrew.kr/events/?c=5511e96bd92d",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/seeu-revoice-2027.jpg",
+    "eligibility": "제한 없음(개인 또는 5인 이내 팀, 크리크루 회원가입 필요 · 생성형 AI 제작물 출품 불가)",
+    "summary": "SeeU Re:Voice 보컬 기반 6분 이내 오리지널 PV(뮤직비디오) 공모(12-21 10:00~2027-02-14). 총상금 2,200만 원(대상 1,000만 원) 및 LG 스탠바이미2 Max 등 부상·음원 발매 특전.",
+    "publishedOn": "2026-12-11"
+  },
+  {
+    "id": "wku-ai-practical-master-2-2027",
+    "title": "[원광대] 인공지능 활용 실무마스터 2급 자격증 취득과정",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-18",
+    "endsAt": "2027-01-04",
+    "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1797555213955",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-ai-practical-master-2-2027.jpg",
+    "eligibility": "원광대 재학생·졸업생·지역청년 (실시간 Zoom 20명)",
+    "summary": "2027-01-05~01-07(13:00~18:00, 총 15시간) 실시간 Zoom 진행. ChatGPT·Gemini·Claude·Excel 활용 실무 교육 및 3일차 온라인 자격시험 응시.",
+    "publishedOn": "2026-12-18"
+  },
+  {
     "id": "icanews-winter-2026",
     "title": "2026 Winter | 제4회 ICANEWS 국제 논문대회",
     "organizer": "ICANEWS Global Research",
