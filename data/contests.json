@@ -1,5 +1,61 @@
 [
   {
+    "id": "ywcf-ci-logo-2027",
+    "title": "(재)영월문화관광재단 CI 로고 디자인 공모전",
+    "organizer": "(재)영월문화관광재단",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-01-12",
+    "url": "https://linkareer.com/activity/372183",
+    "applyUrl": "https://www.loud.kr/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ywcf-ci-logo-2027.jpg",
+    "eligibility": "대한민국 국내 거주 누구나",
+    "summary": "영월문화관광재단의 비전·정체성과 영월의 역사·문화·관광 가치를 담은 CI 로고 디자인 공모. 대상 1명 300만 원, 라우드소싱 온라인 접수.",
+    "publishedOn": "2026-12-18"
+  },
+  {
+    "id": "netherlands-parkyeon-400-logo-2027",
+    "title": "[주한 네덜란드 대사관] 네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
+    "organizer": "주한 네덜란드 대사관 · 주네덜란드 대한민국 대사관",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-14",
+    "endsAt": "2027-01-15",
+    "url": "https://linkareer.com/activity/372178",
+    "applyUrl": "https://docs.google.com/forms/d/1ajrE1vFuqhUsPi7S-4zYoC9cykia-YYrp7TIPxzsU3k/viewform",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/netherlands-parkyeon-400-logo-2027.jpg",
+    "eligibility": "대한민국 및 네덜란드 국민 누구나",
+    "summary": "2027년 네덜란드인 박연(얀 얀스 벨테브레) 조선 도착 400주년을 기념해 한·네덜란드 우정과 문화 교류를 상징하는 공식 로고 공모. 대상 인천-암스테르담 왕복 항공권, 우수상 30만 원 상당 상품권.",
+    "publishedOn": "2026-12-18"
+  },
+  {
+    "id": "israel-embassy-mascot-2027",
+    "title": "[주한이스라엘대사관] 마스코트 캐릭터 공모전",
+    "organizer": "주한이스라엘대사관",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-15",
+    "endsAt": "2027-01-15",
+    "url": "https://linkareer.com/activity/372177",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/israel-embassy-mascot-2027.jpg",
+    "eligibility": "전 국민 누구나 (개인 또는 3인 이내 팀, 초·중·고·대학생 심사 가산점)",
+    "summary": "한국과 이스라엘의 우정과 문화 교류를 상징하는 대사관 공식 마스코트 캐릭터 공모. 총상금 100만 원 상당 문화상품권(1등 70만·2등 20만·3등 10만 원), 이메일(mascot@seoul.mfa.gov.il) 접수.",
+    "publishedOn": "2026-12-18"
+  },
+  {
     "id": "namisum-ai-winter-shortform-2026",
     "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
     "organizer": "(주)남이섬",
