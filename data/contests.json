@@ -1,5 +1,24 @@
 [
   {
+    "id": "aicd-global-hackathon-2027-korea",
+    "title": "AICD Global Hackathon 2027: App + Agent (한국 예선)",
+    "organizer": "AI Community Days",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-05T22:59:00Z",
+    "url": "https://aicommunitydays.ai/hackathon/south-korea",
+    "applyUrl": "https://aicommunitydays.ai/cfp/aicd-global-hackathon-2027/submit",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/aicd-global-hackathon-2027-korea.jpg",
+    "eligibility": "전 세계 대학(원)생 및 직장인 누구나 (2~5인 팀, 참가비 무료, 영어 진행)",
+    "summary": "앱과 그 안에서 실제로 작동하는 AI 에이전트를 만들어 국가 예선(한국 10팀 선발·20분 라이브 데모) → 아시아·중동 결선(2027-03-06) → 글로벌 결선(2027-04-24)까지 겨루는 온라인 글로벌 해커톤. 기술 스택·AI 모델 제한 없음. 제출 마감 2027-01-05 23:59 CET(한국 시간 2027-01-06 07:59), 선발 발표 2027-01-10, 킥오프 2027-01-16.",
+    "publishedOn": "2026-12-20"
+  },
+  {
     "id": "pnu-semiconductor-winter-school-2027",
     "title": "제4회 PNU 반도체 윈터스쿨",
     "organizer": "부산대학교 반도체특성화대학사업단·부산앵커센터·차량용AI반도체사업단",
