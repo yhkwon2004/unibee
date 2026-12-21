@@ -1,5 +1,24 @@
 [
   {
+    "id": "daesung-ai-video-ad-2027",
+    "title": "제1회 대성 AI 영상 광고 공모전",
+    "organizer": "대성쎌틱에너시스 × 대성히트에너시스",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-21",
+    "endsAt": "2027-01-17",
+    "url": "https://aimk.ai/contest/4",
+    "applyUrl": "https://docs.google.com/forms/d/1a9Y41-WUA4NeHEWtqzywCZV_DlMPjPJwVk7Fzd3Vi4M/preview?edit_requested=true",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/daesung-ai-video-ad-2027.jpg",
+    "eligibility": "만 14세 이상 누구나 (개인·팀·제작사, 팀 인원 제한 없음)",
+    "summary": "대성 S-Line 블랙콘덴싱(원통형 열교환기·10년 무상보증) 및 대성 공기열 히트펌프를 주제로 생성형 AI 비중 80% 이상의 광고 영상(16:9, 30초 이상) 또는 숏폼(9:16, 10초~1분)을 제작해 제출하는 공모전. 총상금 2,000만 원(종합대상 1편 1,000만 원, 최우수 2편 각 300만 원, 우수 2편 각 100만 원, 장려 4편 각 50만 원). 접수 마감 2027-01-17 23:59.",
+    "publishedOn": "2026-12-21"
+  },
+  {
     "id": "aicd-global-hackathon-2027-korea",
     "title": "AICD Global Hackathon 2027: App + Agent (한국 예선)",
     "organizer": "AI Community Days",
