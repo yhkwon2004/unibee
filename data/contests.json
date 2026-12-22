@@ -1,5 +1,96 @@
 [
   {
+    "id": "cau-ai-startup-hackathon-2027",
+    "title": "CAU AI 창업 해커톤",
+    "organizer": "중앙대학교 캠퍼스타운추진단",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-22",
+    "endsAt": "2027-01-03T23:59:00",
+    "url": "https://www.allforyoung.com/posts/91837",
+    "applyUrl": "https://forms.gle/1FFpjPvKxya1V4q1A",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/cau-ai-startup-hackathon-2027.jpg",
+    "eligibility": "AI 관련 전공 대학(원)생, AI 기반 예비·초기 창업가 및 기업 종사자 등",
+    "summary": "2027-01-09(토)~01-10(일) 중앙대학교 102관 11F 세미나실에서 열리는 무박 2일 집중형 AI 창업 해커톤(사전교육 Zoom 2회 1/4~8 중 필수). 보안·지역사회·청년·소상공인·사회적 약자 등 사회 문제 해결 창업 아이템 발굴 및 MVP 구현. AI 크레딧 무료 지원, 전문가 멘토링, 식사·수료증 제공. 대상 연구부총장상·최우수상 앵커사업단장상·우수상 AI지역혁신센터장상.",
+    "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "jakorea-ey-gtp-2027",
+    "title": "EY한영-JA Growth to Professional 2027",
+    "organizer": "EY한영 · 사단법인 제이에이코리아(JA Korea)",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-21",
+    "endsAt": "2027-01-03T23:59:00",
+    "url": "https://www.jakorea.org/?p=21_view&idx=154&page=1&viewType=list&gubun=&searchType=&searchText=",
+    "applyUrl": "https://forms.cloud.microsoft/r/y9bLX0aXVQ",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/jakorea-ey-gtp-2027.jpg",
+    "eligibility": "국내외 4년제 대학 재학생 및 휴학생",
+    "summary": "창업 및 컨설팅 분야에 관심 있는 대학생을 위한 사업계획 경연대회. 창업·컨설팅 교육, EY한영 현직 전문가 멘토링, 사업계획 수립·발표 진행(2027-01-20~02-24 온·오프라인). 최우수상 1팀 150만 원, 우수상 1팀 90만 원, 참가자 전원 수료증·기념품 제공. 서류 발표 1/11, 면접 1/13~14, 최종 발표 1/15.",
+    "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "bucheon-sosa-library-naming-2026",
+    "title": "2027년 하반기 개관 예정 (가칭)소사도서관 명칭 공모",
+    "organizer": "부천시 (별빛마루도서관)",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-17",
+    "endsAt": "2026-12-30T23:59:00",
+    "url": "https://www.bucheon.go.kr/site/program/gosi/view?ancmt_mgt_no=108811&menuid=148002003001",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/bucheon-sosa-library-naming-2026.jpg",
+    "eligibility": "관심 있는 국민 누구나 (지역 무관, 1인 1건)",
+    "summary": "부천시 소사본동 134번지 일원에 2027년 하반기 개관 예정인 도서관+수영장 복합시설 내 도서관 명칭 공모. '도서관' 앞 4자 이내 권장 및 제안 의미 200자 이내 온라인 접수(~12-30). 최종 후보 제안자 4명 소정의 기념품 증정, 발표 2027-01-22 예정.",
+    "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "fujifilm-photo-dummybook-2027",
+    "title": "후지필름 코리아 - Photo Dummy Book Award 2027",
+    "organizer": "후지필름일렉트로닉이미징코리아㈜",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-06",
+    "endsAt": "2027-02-14T23:59:00",
+    "url": "https://www.fujifilm-korea.co.kr/particle/program/id/299",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/fujifilm-photo-dummybook-2027.jpg",
+    "eligibility": "국내 거주 대한민국 국적자(연령 제한 없음, 미출간 실물 더미북, 1인 1작품·공동 작업 가능)",
+    "summary": "사진집 정식 출판을 전제로 한 실물 더미북 공모(등록비 2만 원, 실물 도착 마감 2027-02-19). 하우스 오브 포토그래피 서울 전시 및 최종 선정작 20권 선정. 대상 1권 총 2,000만 원(출판 제작비 1,500만+상금 500만), 최우수상 1권 총 1,500만 원(제작비 1,200만+상금 300만), 우수상 3권 카메라 등.",
+    "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "diaff-15-2027",
+    "title": "제15회 디아스포라영화제 출품작 공모",
+    "organizer": "인천광역시 · 인천광역시영상위원회",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-15T17:00:00",
+    "url": "https://entry.diaff.org/",
+    "applyUrl": "https://entry.diaff.org/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/diaff-15-2027.jpg",
+    "eligibility": "국적 제한 없이 누구나 (2025년 1월 이후 제작 완료된 장·단편 영화)",
+    "summary": "2027년 5월 12~16일 인천에서 열리는 제15회 디아스포라영화제 출품작 공모. 이주·이동·분산·이산 및 사회·환경 이슈를 디아스포라 관점에서 다룬 모든 장르·상영 시간 영화(온라인 신청서+스크리너 제출, ~2027-01-15 17:00 KST). 공식 상영작 선정 시 소정 상영료 지급.",
+    "publishedOn": "2026-12-22"
+  },
+  {
     "id": "dahli-picture-storybook-2026",
     "title": "제2회 달리 그림책&동화책 공모전",
     "organizer": "달리출판사",
