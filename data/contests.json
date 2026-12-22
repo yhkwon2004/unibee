@@ -2997,5 +2997,23 @@
     "endsAt": "2026-12-31T17:00:00",
     "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1797899306802",
     "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "wku-employment-summary-2027",
+    "title": "[2027년 대비] 공기업·사기업 취업 한판정리반",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-employment-summary-2027.jpg",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "eligibility": "원광대학교 재학생·졸업생 및 지역 청년(취업 준비 청년).",
+    "summary": "2027년 대비 공기업·사기업 취업 핵심 키워드와 틈새 전략을 하루에 정리하는 ZOOM 비대면 교육(2027-02-02 화, 10:00~18:00 + 1:1 오답정리 별도 협의)입니다. W-POINT 20점과 기존 점프업 참가자 최대 8시간 인정(8만 원 수당 신청 가능) 혜택을 제공합니다.",
+    "startsAt": "2026-12-21",
+    "endsAt": "2027-02-02T10:00:00",
+    "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1797902247155",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSedj-c-DXzXZm2trn7wwb4HqBD3v60-qSyizLgBEai59msS3A/viewform?pli=1",
+    "publishedOn": "2026-12-22"
   }
 ]
