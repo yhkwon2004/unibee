@@ -2981,5 +2981,21 @@
     "endsAt": "2026-12-15T23:59:00",
     "url": "https://linkareer.com/activity/369705",
     "note": "참가비 별도(개인 자유곡 1곡 15만 원 / 2곡 20만 원, 중주·앙상블 1인당 10만 원)."
+  },
+  {
+    "id": "wku-volunteer-essay-2026",
+    "title": "2026학년도 사회봉사활동 감상문 수기 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-volunteer-essay-2026.jpg",
+    "organizer": "원광대학교 도덕교육원 사회봉사센터",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생"
+    ],
+    "eligibility": "원광대학교 학부 재학생.",
+    "summary": "2026년 1월부터 12월 현재까지의 봉사활동 경험을 담은 감상문 공모전입니다. 첨부 양식(한글 파일) 작성 후 이메일(bu5145@wku.ac.kr)로 제출하며, 우수 감상문은 상장·상품 및 W-point 30점, 참가자 전원에게 W-point 10점을 부여합니다. AI 활용 작성 시 수상 취소, 10편 미만 시 취소 가능.",
+    "startsAt": "2026-12-21",
+    "endsAt": "2026-12-31T17:00:00",
+    "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1797899306802",
+    "publishedOn": "2026-12-22"
   }
 ]
