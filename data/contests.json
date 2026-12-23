@@ -3159,5 +3159,42 @@
     "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJTTIypzS6G06n4UyTBOaS3wdAFQEk3JyuG-vuZ_za-H1pCtWzO8pFgyUaRVg6y7G9qzWhjr5cfxYxYrSSwt88kw",
     "applyUrl": "https://www.monalisa.co.kr/",
     "publishedOn": "2026-12-22"
+  },
+  {
+    "id": "mnj-boost-100-2027",
+    "title": "청년 예술가 도전 프로젝트 BOOST 100",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/mnj-boost-100-2027.jpg",
+    "organizer": "재단법인 엠앤제이문화복지재단",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "만 39세 이하 청년(1987-01-01 이후 출생자), 예술 관련 전공·활동 경력 무관. 개인 또는 팀(인원 제한 없음, 팀원 전원 연령 충족).",
+    "summary": "예술 전 분야(시각·음악·무용·공연·전통·문학·다원 등)에서 새로운 시도나 기존 활동을 확장하는 프로젝트를 지원하는 공모입니다. 최대 10건 선정, 개인·팀당 실수령 100만 원(제세공과금 재단 부담, 정산·영수증 제출 없음). 생성형 AI 활용 프로젝트도 신청 가능하며, 결과 자료 제출(9월) 및 결과 공유회(9~10월) 참석이 필수입니다.",
+    "startsAt": "2026-12-08",
+    "endsAt": "2027-02-01T23:59:00",
+    "url": "https://mnjfoundation.org/012/?idx=176887021&bmode=view",
+    "applyUrl": "https://forms.gle/uboD1MokQENBNtk3A",
+    "publishedOn": "2026-12-08"
+  },
+  {
+    "id": "wku-ncs-aptitude-2027",
+    "title": "[2026 동계방학] 공기업 NCS 및 대기업 직무적성검사 문제풀이",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-ncs-aptitude-2027.jpg",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "eligibility": "원광대학교 재학생·졸업생 및 지역 청년(모집 목표 50명).",
+    "summary": "공기업 NCS(기초능력평가·직무수행능력평가)와 대기업 직무적성검사(삼성·LG·SK 등) 필기전형 대비 비대면 온라인 강의(LMS WAFFLE, 24시간 수강 가능). 운영기간 2027-01-01~01-31, 수료 기준은 공기업 또는 대기업 중 1개 부문 80% 이상 수강. 문의 정진광 컨설턴트(063-850-7571).",
+    "startsAt": "2026-12-23",
+    "endsAt": "2027-01-31T23:59:00",
+    "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1798003109960",
+    "applyUrl": "https://w-job.wku.ac.kr/prog/view.do?sId=451",
+    "publishedOn": "2026-12-23"
   }
 ]
