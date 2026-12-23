@@ -3196,5 +3196,43 @@
     "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1798003109960",
     "applyUrl": "https://w-job.wku.ac.kr/prog/view.do?sId=451",
     "publishedOn": "2026-12-23"
+  },
+  {
+    "id": "goodnovel-love-transfer-2027",
+    "title": "GoodNovel 시리즈 웹소설 공모전 (영감 버스: 첫 번째 정류장 '사랑 갈아타겠습니다!')",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/goodnovel-love-transfer-2027.jpg",
+    "organizer": "굿노벨 (GoodNovel)",
+    "category": "기타",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "대상 제한 없음. 한국어로 창작된 오리지널 웹소설(GoodNovel 미계약 기존 작품도 주제 부합 시 가능).",
+    "summary": "주제 '사랑 갈아타겠습니다!'에 맞춘 웹소설 시리즈 공모전입니다. 누적 조회수 80,000회 달성 작품 중 1편 $1,000, 누적 조회수 20,000회 달성 작품 $300 시상. 전체 줄거리 개요(주인공 2명 이상, 기승전결, 예상 분량, 연재 주기) 제출 필수. 문의 dayeon@goodnovel.com.",
+    "startsAt": "2026-12-02",
+    "endsAt": "2027-03-02T23:59:00",
+    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJebw6zdad2g8RBKoPbs-Y3HCe7sFpmlJOWE2KB3I8rBBjkd-t9fM4ulD38cWikTWBZiW2fWrxG5zkF0BB0FaiTE",
+    "applyUrl": "https://www.goodnovel.com/contests/the-series/413",
+    "publishedOn": "2026-12-02"
+  },
+  {
+    "id": "gilbutkid-mindeulle-picturebook-3",
+    "title": "제3회 길벗어린이 민들레그림책상 공모전",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/gilbutkid-mindeulle-picturebook-3.jpg",
+    "organizer": "길벗어린이",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "신인 및 기성 작가 제한 없음(개인 또는 팀, 본인 출간 독립출판물 응모 가능).",
+    "summary": "미발표 창작 그림책 더미북(가제본, 50% 이상 채색)과 지원서를 우편·택배 접수(2027-05-31 소인 유효). 대상 1명 1,000만 원+상패, 우수상 1명 500만 원+상패(인세 별도, 단행본 출간). AI는 보조 수단(맞춤법·자료 조사·아이디어 정리)만 허용하며 사용 시 도구·모델·범위 명시 필수. 문의 contest@gilbutkid.co.kr.",
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-05-31T23:59:00",
+    "url": "https://gilbutkid.co.kr/51/?bmode=view&idx=176128180",
+    "applyUrl": "https://gilbutkid.co.kr/51/?bmode=view&idx=176128180",
+    "publishedOn": "2026-12-01"
   }
 ]
