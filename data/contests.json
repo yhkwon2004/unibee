@@ -3253,5 +3253,23 @@
     "url": "https://blog.naver.com/ttobo99/224524743253",
     "applyUrl": "https://www.instagram.com/p/DhMTSH7iSQQ/",
     "publishedOn": "2026-12-21"
+  },
+  {
+    "id": "wku-finance-practice-2027",
+    "title": "2026학년도 금융권 취업을 위한 금융실무과정",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "eligibility": "원광대학교 졸업생 및 재(휴학생), 지역청년 (재학생 맞춤형 고용서비스 점프업 25시간 인정, 의치학·약학과 및 1학년 수당 연계 제외)",
+    "summary": "금융권 취업을 위한 은행·증권·외환·파생·보험 상품 총정리 및 자소서·PB업무·투자포트폴리오 5일 완성 온라인(실시간 ZOOM) 교육. 운영기간 2027-01-25~01-29 13:00~18:00(총 25시간), 80% 이상 참석 시 수료 인정. 문의 063-850-7587(포스터) / 063-850-7571(대플).",
+    "startsAt": "2026-12-24",
+    "endsAt": "2027-01-20T23:59:00",
+    "url": "https://cyber.wku.ac.kr/Cyber/ComBoard_V005/Content/print.jsp?gid=1115983888724&bid=1115985252888&cid=1798077905836",
+    "applyUrl": "https://w-job.wku.ac.kr/prog/view.do?sId=452",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-finance-practice-2027.jpg",
+    "publishedOn": "2026-12-24"
   }
 ]
