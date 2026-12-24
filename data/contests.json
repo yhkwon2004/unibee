@@ -1,5 +1,23 @@
 [
   {
+    "id": "haksan-webtoon-4",
+    "title": "학산문화사 제4회 장르불문 웹툰 공모전",
+    "organizer": "(주)학산문화사",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-28T00:00:00",
+    "endsAt": "2027-02-26T23:59:00",
+    "url": "https://www.allforyoung.com/posts/91931",
+    "applyUrl": "https://www.haksanpub.co.kr/ko",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/haksan-webtoon-4.jpg",
+    "eligibility": "신인 및 기성 작가 누구나 (개인 또는 팀, 공동·복수 응모 가능)",
+    "summary": "웹툰(세로 스크롤)·출판 만화(페이지 원고) 장르 불문 공모전. 총상금 3,000만 원 규모.",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "cau-ai-startup-hackathon-2027",
     "title": "CAU AI 창업 해커톤",
     "organizer": "중앙대학교 캠퍼스타운추진단",
