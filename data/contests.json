@@ -1,5 +1,22 @@
 [
   {
+    "id": "snu-learning-science-hackathon-2027",
+    "title": "2027 국내외 대학생 학습과학 해커톤",
+    "organizer": "서울대학교 학습과학연구소 AI기반교육연구센터",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-24T00:00:00",
+    "endsAt": "2027-01-25T23:59:00",
+    "url": "https://www.snu.ac.kr/snunow/events?bbsidx=181127&md=v",
+    "applyUrl": "https://forms.gle/kbh16HRgktfbnWXJA",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/snu-learning-science-hackathon-2027.jpg",
+    "eligibility": "국내외 대학교 재학생 및 휴학생(1팀 3~4인, 최대 60명/15팀 내외, 지원서·지역별 참여 비율 종합 선발)",
+    "summary": "학습과학과 AI를 바탕으로 새로운 학습 앱을 만드는 2박 3일 오프라인 해커톤(2027.1.26~1.28, 서울대 관악캠퍼스, 전원 숙식 2인 1실 제공). 총상금 600만 원(1등 300만/2등 200만/3등 100만). 별도 마감일 미표기로 행사 전 마감 가능.",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "haksan-webtoon-4",
     "title": "학산문화사 제4회 장르불문 웹툰 공모전",
     "organizer": "(주)학산문화사",
