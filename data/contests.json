@@ -1,5 +1,23 @@
 [
   {
+    "id": "ubuntu-house-ai-video-2027",
+    "title": "우분투하우스 AI 영상 공모전",
+    "organizer": "주식회사 우분투하우스",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-21T00:00:00",
+    "endsAt": "2027-03-10T14:00:00",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=view&gp=1&ix=113085",
+    "applyUrl": "https://주택마련.com",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ubuntu-house-ai-video-2027.jpg",
+    "eligibility": "만 19세 이상 성인 누구나 (일반인, 대학생 등 · 1인당 작품 수 자유, 수상은 1인 1상)",
+    "summary": "생성형 AI로 우분투하우스를 홍보하는 세로 9:16 숏폼(20~40초, mp4) 영상 공모. 총상금 200만 원 상당(1등 100만 원, 2등 50만 원, 참가상 추첨 10명 신세계상품권 5만 원권). 참가비 무료. 필수 해시태그(#우분투하우스 #주택마련)와 문구 삽입 후 개인 SNS 업로드 및 홈페이지 링크 접수.",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "snu-learning-science-hackathon-2027",
     "title": "2027 국내외 대학생 학습과학 해커톤",
     "organizer": "서울대학교 학습과학연구소 AI기반교육연구센터",
