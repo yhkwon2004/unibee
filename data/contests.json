@@ -1,5 +1,40 @@
 [
   {
+    "id": "valuefinder-ace-etf-research-2027",
+    "title": "제 1회 밸류파인더 X 한국투자신탁운용 ACE ETF 대학생 리서치 챌린지 대회",
+    "organizer": "독립리서치 밸류파인더, 한국투자신탁운용",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생"
+    ],
+    "startsAt": "2026-12-24T00:00:00",
+    "endsAt": "2027-01-14T23:59:00",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=view&gp=1&ix=113088",
+    "applyUrl": "https://forms.gle/6CMscA43RJHYjm2g6",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/valuefinder-ace-etf-research-2027.jpg",
+    "eligibility": "국내 대학 재학/휴학/수료 대학생 (3~4인 1팀)",
+    "summary": "ACE ETF 29종 중 1종 및 편입 기업 1개를 선정해 산업·기업 분석 보고서(20~25p)를 제출하는 리서치 챌린지. 총상금 1,000만 원(대상 500만 원, 최우수 250만 원, 우수 100만 원, 장려 3팀 각 50만 원), 본선 진출팀 전원 한국투자신탁운용 대표이사 상장 및 참가팀 전원 FnGuide 리타민 ID 제공. 보고서 제출 마감 2027-02-08.",
+    "publishedOn": "2026-12-24"
+  },
+  {
+    "id": "gamsungsound-ai-compose-2027",
+    "title": "감성사운드 AI 작곡 콘테스트",
+    "organizer": "감성사운드",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-24T00:00:00",
+    "endsAt": "2027-01-24T18:00:00",
+    "url": "https://www.allforyoung.com/posts/91953",
+    "applyUrl": "https://gamsungsound.com/aicontest",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/gamsungsound-ai-compose-2027.jpg",
+    "eligibility": "누구나 (연령 제한 없음, 만 14세 미만은 법정대리인 동의서 필요)",
+    "summary": "Suno 등 상업적 이용 권한이 있는 AI 유료 플랜으로 만든 가사가 있는 노래(4분 내외 MP3, 1인 1곡) 콘테스트. 총상금 300만 원(1등 200만 원 + 프로팀 공동 제작 및 정식 음원 발매, 2등 50만 원, 3등 30만 원, 4등 4명 각 5만 원). 참가자 전원 온라인 라이브 시청권 제공.",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "ubuntu-house-ai-video-2027",
     "title": "우분투하우스 AI 영상 공모전",
     "organizer": "주식회사 우분투하우스",
