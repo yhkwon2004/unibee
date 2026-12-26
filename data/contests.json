@@ -3378,5 +3378,24 @@
     "applyUrl": "http://events.jnu.ac.kr/EventView.aspx?eventId=2563",
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/cbidcc-oda-idea-2026.jpg",
     "publishedOn": "2026-12-21"
+  },
+  {
+    "id": "iapqb-ai-literacy-2027",
+    "title": "제1회 AI 문해력 경진대회",
+    "organizer": "국제AI실무자격검정원(IAPQB)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "eligibility": "만 18세 이상 누구나 (학력·전공 제한 없음, 단체 참가 가능·각자 신청)",
+    "summary": "AI가 정리한 글을 원문(단체 대화, 공지, 표, 계약서, 환불 규정, 엑셀 수식, 번역문 등)과 비교해 틀린 내용을 찾는 온라인 대회. 객관식 15문항, 제한 시간 20분(인터넷 검색 및 ChatGPT 등 AI 도구 사용 가능), 참가비 무료. 대회 기간 2027-01-04 10:00~01-31 23:59(기간 중 1회 응시), 결과 발표 2027-02-05. 대상·최우수상·우수상 각 1명 상장 및 자격시험 응시료(44,000원) 면제, 장려상 상위 10% 상장, PDF 참가 확인서 발급.",
+    "startsAt": "2026-12-27",
+    "endsAt": "2027-01-31T23:59:00",
+    "url": "https://www.allforyoung.com/posts/91993",
+    "applyUrl": "https://iapqb.org/challenge/?src=allforyoung",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/iapqb-ai-literacy-2027.jpg",
+    "publishedOn": "2026-12-27"
   }
 ]
