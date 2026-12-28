@@ -1,5 +1,39 @@
 [
   {
+    "id": "smartplay-roblox-winterjam-2026",
+    "title": "스마트플레이 로블록스 윈터 잼 (로블록스 게임 개발 공모전)",
+    "organizer": "스마트플레이",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-18T00:00:00",
+    "endsAt": "2026-12-31T23:59:00",
+    "url": "https://www.roboost.gg/winterjam/",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/smartplay-roblox-winterjam-2026.jpg",
+    "eligibility": "만 14세 이상 누구나 (개발 경험·학교·국적 제한 없음, 개인 또는 최대 4명 팀)",
+    "summary": "겨울방학 동안 로블록스 게임(장르 자유)을 개발해 퍼블리싱 계약까지 연계하는 온라인 무료 게임잼. 최종 선정 팀(최대 3팀) 계약 시 MG 1위 500만 원·2위 300만 원·3위 200만 원(서명 시 50%, 론칭 시 50%). 본선 10팀 로블록스 광고 지원 및 FPS 스타터 킷 제공. 참가 신청 12-31 23:59(디스코드 인증 필수), 최종 제출 2027-01-16 23:59, 결과 발표 2027-01-27.",
+    "publishedOn": "2026-12-18"
+  },
+  {
+    "id": "chwippo-trivial-experience-2026",
+    "title": "별거 아닌 경험 공모전 (총상금 30만원, 50자부터 응모)",
+    "organizer": "취뽀",
+    "category": "기획·아이디어",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-28T00:00:00",
+    "endsAt": "2027-01-24T23:59:00",
+    "url": "https://chwippo.app/contest?from=wevity",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/chwippo-trivial-experience-2026.jpg",
+    "eligibility": "취업을 준비하는 누구나 (만 14세 이상, 학교·전공·나이 제한 없음)",
+    "summary": "자소서에 쓰기엔 사소하다고 생각했던 직접 겪은 경험(알바, 조별과제, 동아리 등)을 50~500자로 작성해 제출하는 공모전. 회원가입·첨부파일 없이 1인 최대 3편 응모 가능. 대상 1명 10만 원, 우수상 4명 각 5만 원(총상금 30만 원·상장 수여). 결과 발표 2027-02-01.",
+    "publishedOn": "2026-12-28"
+  },
+  {
     "id": "sjcu-bookjeok-story-2026",
     "title": "세종사이버대 문예창작학과 X 고즈넉이엔티 북적북적(BOOK+積) 스토리 공모전",
     "organizer": "세종사이버대학교 문예창작학과, 고즈넉이엔티",
