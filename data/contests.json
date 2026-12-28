@@ -1,5 +1,22 @@
 [
   {
+    "id": "ksl-day-design-2027",
+    "title": "제7회 한국수어의 날 디자인 공모전",
+    "organizer": "한국농아인협회",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-24T00:00:00",
+    "endsAt": "2027-01-10T23:59:00",
+    "url": "https://deafkorea.com/sub_customer/notice.php?b_name=notice&mode=view&number=204679&page=1",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ksl-day-design-2027.jpg",
+    "eligibility": "누구나 참여 가능",
+    "summary": "주제 '한국수어, 우리 모두의 어울림입니다' 관련 영상(가로형 FHD 5분 이내, MP4) 및 디자인(A3 300dpi 이상, JPG/PNG) 공모전. 생성형 AI 제작물 출품 불가. 부문별 대상 1명 100만 원·최우수 2명 각 70만 원·우수 3명 각 50만 원(총 12명 780만 원). 참가신청서 내려받아 작품과 함께 office@kdeaf.or.kr 이메일 제출.",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "smartplay-roblox-winterjam-2026",
     "title": "스마트플레이 로블록스 윈터 잼 (로블록스 게임 개발 공모전)",
     "organizer": "스마트플레이",
