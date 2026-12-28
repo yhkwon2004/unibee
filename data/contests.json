@@ -1,5 +1,22 @@
 [
   {
+    "id": "sjcu-bookjeok-story-2026",
+    "title": "세종사이버대 문예창작학과 X 고즈넉이엔티 북적북적(BOOK+積) 스토리 공모전",
+    "organizer": "세종사이버대학교 문예창작학과, 고즈넉이엔티",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-24T00:00:00",
+    "endsAt": "2027-01-21T23:59:00",
+    "url": "https://dept.sjcu.ac.kr/cw/news/notice.do?mode=view&articleNo=141974",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/sjcu-bookjeok-story-2026.jpg",
+    "eligibility": "기성 작가를 제외한 누구나 (세종사이버대 재학생 및 일반인)",
+    "summary": "영상(웹·드라마·영화), 웹툰, 출판 등 다양한 콘텐츠로 발전 가능한 순수 창작 스토리(장르 제한 없음) 공모전. 대상 100만 원(1명), 우수상 50만 원(2명), 가작 모바일상품권 10만 원(5명) 및 고즈넉이엔티 연계 멘토링·IP 기획개발 검토. 참가신청서·작품개요(1p)·등장인물소개(2p 이내)·시놉시스(10p 이내)·샘플원고(5p 이내) 이메일 접수(writing@sjcu.ac.kr).",
+    "publishedOn": "2026-12-24"
+  },
+  {
     "id": "cosnori-ai-video-2027",
     "title": "2027 코스노리 AI 영상 공모전 (코스노리, 상상 그 이상)",
     "organizer": "코스노리",
