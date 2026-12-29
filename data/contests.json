@@ -1,5 +1,23 @@
 [
   {
+    "id": "leakmonster-story-video-2026",
+    "title": "누수몬스터 누수 이야기 공모전",
+    "organizer": "누수몬스터",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-29T00:00:00",
+    "endsAt": "2027-01-12T23:59:00",
+    "url": "https://cafe.naver.com/f-e/cafes/31762754/articles/1881",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe0-inVMbGE0CBiC-XCt4lhIKUpdl1j10UvqqD8MWd9idO_MQ/viewform",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/leakmonster-story-video-2026.jpg",
+    "eligibility": "누구나 참여 가능 (AI 제작 가능, 중복 참가·도용 실격)",
+    "summary": "누수몬스터 특허출원 형광시약을 사용해 누수를 해결한 이야기를 30초 안팎 세로 영상으로 제작해 #누수몬스터공모전 해시태그로 SNS 업로드 후 응모 폼 제출 및 카페 댓글 인증. 총 100만 원 상당(대상 1명 30만 원·우수상 2명 각 10만 원·추첨 100명 각 5,000원 모바일 상품권).",
+    "publishedOn": "2026-12-29"
+  },
+  {
     "id": "tomatodle-resume-decorating-2026",
     "title": "[토마토들] 자소서 꾸미기 공모전",
     "organizer": "주식회사 리에이크 (토마토들)",
