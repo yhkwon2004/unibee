@@ -1,5 +1,23 @@
 [
   {
+    "id": "munhak-plaza-123-2027",
+    "title": "문학광장 제123기 신인문학상 공모",
+    "organizer": "문학광장",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-01-25",
+    "publishedOn": "2026-12-30",
+    "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?querystr=gpgXCwaRVhgtV7RtsEujJa0XdiyAkL-zZ_ivcbybRz-RHg1E1IQuCQg7i5zP-MAKO1xRXnD1ZnTn9f-LFKleRxnYb-yMhetGSvadzFXk4YE",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/munhak-plaza-123-2027.jpg",
+    "eligibility": "만 18세 이상 누구나(국내외 신인·기성작가 제한 없음, 시·시조 각 5편, 수필 2편, 동시 5편/동화 1편, 단편소설 1편).",
+    "summary": "격월간 문학전문지 문학광장 제123기 신인문학상 공모. 이메일(mhkj@daum.net) 접수, 당선 시 기성문인 등단 대우 및 상패·등단인증서·등단책자 지급(2027.3·4월호 게재)."
+  },
+  {
     "id": "wku-ai-work-automation-2026",
     "title": "2026 AI 업무자동화 직장 적응 역량 강화 프로그램 (일잘러의 AI 치트키)",
     "organizer": "원광대학교 대학일자리플러스센터",
