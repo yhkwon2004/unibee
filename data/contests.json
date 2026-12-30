@@ -1,5 +1,24 @@
 [
   {
+    "id": "eatup-food-review-2027",
+    "title": "국밥도 명징하게 직조될 수 있다 - 제1회 잇업 음식평 공모전",
+    "organizer": "잇업(Eat Up)",
+    "category": "인문·사회",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-02-05",
+    "publishedOn": "2026-12-30",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=view&gp=1&ix=113174",
+    "applyUrl": "https://eatup.kr/contest",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/eatup-food-review-2027.jpg",
+    "eligibility": "잇업을 이용할 수 있는 사람이라면 누구나 (대학생·일반인, 국밥 외 음식 소재 제한 없음)",
+    "summary": "음식과 식당에 대한 자신만의 해석과 미학·기억·감정을 담은 리뷰 3편을 제출하는 제1회 잇업 음식평 공모전. 총상금 90만 원(대상 1명 50만 원, 우수상 1명 30만 원, 장려상 1명 10만 원, 현금 지급). 잇업 앱 설치·회원가입 후 실제 방문 음식점 리뷰 3개 이상 작성 → 홈 화면 공모전 배너에서 3편 선택 제출. 심사: 유인력 40%·문학성 40%·통찰력 20%. 발표 2027-02-13."
+  },
+  {
     "id": "cak-construction-idea-2027",
     "title": "2027 건설 아이디어 공모전 (Build Better)",
     "organizer": "대한건설단체총연합회",
