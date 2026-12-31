@@ -1,5 +1,23 @@
 [
   {
+    "id": "wku-career-preview-2026",
+    "title": "2026학년도 커리어 프리뷰 (기업탐방형 취업 캠프)",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-31",
+    "endsAt": "2027-01-19",
+    "publishedOn": "2026-12-31",
+    "url": "https://forms.gle/xRzAeByj3Az2UkeVA",
+    "applyUrl": "https://forms.gle/xRzAeByj3Az2UkeVA",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-career-preview-2026.jpg",
+    "eligibility": "원광대학교 재학생 및 지역청년 등 20명",
+    "summary": "수도권 기업·산업 현장을 2박 3일간 탐방하며 현직자 안내와 특강을 듣는 취업 캠프. 운영: 2027-01-20(수)~01-22(금), 09:30 원광대 출발, 서울·경기 일원. DAY 1 AI 기업탐색·자기소개서 작성 특강·한국거래소 견학·CEO 취·창업 특강 / DAY 2 기아 오토랜드 화성·종근당 본사·베이넥스(엔비디아 국내 총판) 견학 / DAY 3 면접 특강 및 개인별 롤플레잉·서울도시교통실 견학. 참가비 전액 무료(서울 중심부 호텔 2박 3일·전 일정 식사·28인승 리무진·여행자보험·수료증 발급). 문의: 063-850-7588."
+  },
+  {
     "id": "eatup-food-review-2027",
     "title": "국밥도 명징하게 직조될 수 있다 - 제1회 잇업 음식평 공모전",
     "organizer": "잇업(Eat Up)",
