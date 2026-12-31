@@ -1,5 +1,60 @@
 [
   {
+    "id": "eatpizza-ai-video-2027",
+    "title": "[피자먹다] 생성형 AI 영상 공모전 - 1인 피자 과거시험",
+    "organizer": "(주)피자이노베이션 (피자먹다)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-28",
+    "endsAt": "2027-01-31",
+    "publishedOn": "2026-12-31",
+    "url": "https://blog.naver.com/eatpizza1000/224529413452",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdB7Fxej1PYYGYvDMHlZ-zgdeVImXzfTSJduLRuFsU55rsVcQ/viewform",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/eatpizza-ai-video-2027.jpg",
+    "eligibility": "만 14세 이상 누구나 (만 14~18세는 보호자 동의 필수, 참가비 무료, 출품작 수 제한 없음)",
+    "summary": "피자먹다의 길이 25cm 네모난 1인 피자를 소재로 생성형 AI를 활용해 10~60초 세로형(9:16) 숏폼 영상을 제작하는 공모전. 총 130만 원 상당 상품(장원 애플워치 SE 3, 아원 에어팟 5, 탐화 에어태그 2개, 4등 15명 신세계 1만 원, 5등 15명 피자먹다 1만 원, 참가상 선착순 30명 피자먹다 1만 원). 심사: 인스타 좋아요 50% + 본사 투표 50%. 접수: 개인 인스타 릴스 업로드(@eatpizza_korea 공동작업자 초대, [광고]·AI 제작 문구 표기) 후 구글폼에 링크 및 원본 MP4 공유 링크 제출. 발표 2027-02-19."
+  },
+  {
+    "id": "pick-shorts-awards-2027",
+    "title": "2027년 제1회 PICK 쇼츠 어워즈",
+    "organizer": "픽엔터테인먼트",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-02-28",
+    "publishedOn": "2026-12-31",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=viewok&gp=1&ix=113183",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/pick-shorts-awards-2027.jpg",
+    "eligibility": "만 19세 이상 누구나 (내국인 및 국내 거주 외국인 포함, 개인 또는 최대 4인 팀)",
+    "summary": "글로벌 라이브 크리에이터 에이전시 픽엔터테인먼트를 표현하는 홍보 숏폼 영상 공모전(30~60초, 9:16 세로형 1080×1920 이상, 직접 촬영·AI·애니메이션·상황극 등 자유). 대상 1팀 80만 원, 최우수상 1팀 50만 원, 우수상 1팀 20만 원, 행운상(추첨) 3팀 각 3만 원 기프트쿠폰. 심사: 조회수 50% + 내부 심사 50%. 참여: 영상 제작 → 개인 SNS 업로드(필수 해시태그 포함) → 구글폼 신청. 문의: pick@pickent.net."
+  },
+  {
+    "id": "daedeok-photo-2027",
+    "title": "2027년 대덕구 사진 공모전 「사계(四季), 대덕을 담다」",
+    "organizer": "대덕구",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-09-01",
+    "endsAt": "2027-09-30",
+    "publishedOn": "2026-12-31",
+    "url": "https://www.daedeok.go.kr/dpt/dpt04/DPT040204_cmmBoardView.do?boardId=DPT_000087&pageIndex=1&ntatcSeq=1110313617",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/daedeok-photo-2027.jpg",
+    "eligibility": "전 국민 누구나 참여 가능 (지역·연령 제한 없음, 팀 접수 불가)",
+    "summary": "대덕구의 사계절 특색을 담은 자연·문화·일상 사진 공모전(봄·여름·가을·겨울). 총상금 700만 원(26개 작품): 최우수 일반 70만·드론 100만(각 1), 우수 일반 40만·드론 70만(각 1), 장려 일반 20만·드론 40만(각 3), 입선 일반 10만·드론 20만(각 8). 접수: 이메일(daedeokpress@korea.kr), 2027-09-01 09:00 ~ 09-30 18:00. 문의: 042-608-6532."
+  },
+  {
     "id": "wku-career-preview-2026",
     "title": "2026학년도 커리어 프리뷰 (기업탐방형 취업 캠프)",
     "organizer": "원광대학교 대학일자리플러스센터",
