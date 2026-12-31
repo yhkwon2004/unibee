@@ -1,5 +1,41 @@
 [
   {
+    "id": "wku-career-fit-camp-2026",
+    "title": "2026학년도 커리어핏 자기이해 캠프",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-01-15",
+    "publishedOn": "2027-01-01",
+    "url": "https://naver.me/FwGEQ7pT",
+    "applyUrl": "https://naver.me/FwGEQ7pT",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-career-fit-camp-2026.jpg",
+    "eligibility": "원광대학교 재학생 및 졸업생, 지역청년 20명",
+    "summary": "버크만 진단으로 성향·동기·강점을 분석하고 진로목표와 취업 준비 방향을 설정하는 1박 2일 합숙 캠프. 운영: 2027-01-20(수)~01-21(목), 군산 스테이호텔. 신청 후 2027-01-11~01-17 온라인 버크만 진단(30~40분) 참여 필수. 수료 혜택: W-POINT 40점(2027-1학기 지급), 재.맞.고 점프업 수당 연계(20시간). 문의: 대학일자리플러스센터 최윤수 063-850-7573."
+  },
+  {
+    "id": "wku-korean-history-master-2026",
+    "title": "2026학년도 한국사능력 마스터과정 (심화 대비 온라인 강의)",
+    "organizer": "원광대학교 대학일자리플러스센터",
+    "category": "교육",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "startsAt": "2026-12-31",
+    "endsAt": "2027-01-07",
+    "publishedOn": "2026-12-31",
+    "url": "https://naver.me/5Vx5GTWu",
+    "applyUrl": "https://naver.me/5Vx5GTWu",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/wku-korean-history-master-2026.jpg",
+    "eligibility": "원광대학교 재학생 및 졸업생, 지역청년",
+    "summary": "제82회 한국사능력검정시험(2027-02-13) 심화 과정 대비 온라인 VOD 자율 학습 강의. 운영: 2027-01-11(월)~02-13(토). 수강 혜택: W-POINT 40점(수료한 재학생 대상), 학습 교재 제공(선착순·방문 수령, 제82회 시험 접수자 한정). 문의: 대학일자리플러스센터 최윤수 063-850-7573."
+  },
+  {
     "id": "bitchang-48-spring-2027",
     "title": "[광주 신세계안과] 제48회 빛창공모전 봄편 공모",
     "organizer": "신세계안과",
