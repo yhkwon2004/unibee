@@ -3825,5 +3825,23 @@
     "applyUrl": "https://iapqb.org/challenge/?src=allforyoung",
     "posterUrl": "https://contest-radar-tau.vercel.app/posters/iapqb-ai-literacy-2027.jpg",
     "publishedOn": "2026-12-27"
+  },
+  {
+    "id": "bank-in-terminal-2027",
+    "title": "금융 AI 해커톤 [Bank in Terminal]",
+    "organizer": "바이올렛페이 주식회사, 주식회사 스위그(스위프)",
+    "category": "데이터·IT",
+    "audiences": [
+      "대학생",
+      "일반인"
+    ],
+    "eligibility": "만 19세 이상 프론트엔드·백엔드 개발자 누구나 (대학생·취업 준비생·직장인, 나이·전공·학력 무관, 개인 단위 신청 후 4인 1팀 배정)",
+    "summary": "AI 에이전트와 point3 실제 이체 API를 활용해 실제 금융 거래가 이루어지는 도구(CLI·TUI·서버·MCP 등)를 무박 2일로 개발하는 해커톤. 행사 일시 2027-01-15(금) 20:00~01-16(토) 11:10, 장소 마루180 B1 이벤트홀(서울 강남구 역삼로 180). 신청 마감 2027-01-10(일) 23:00(마감일 23:30까지 결제 완료 필수), 참가비 33,333원(point3 결제), 참가자 발표 01-11(월) 21:00, 사전 온라인 밋업 01-13(수) 21:00. 총상금 65만 원(1등 30만·2등 15만·특별상 5팀 팀당 4만 원), 저녁·야식·아침 식사 및 간식 제공, 완주증·굿즈 제공, 수상팀 인턴·협업 연계 검토.",
+    "startsAt": "2027-01-02",
+    "endsAt": "2027-01-10T23:00:00",
+    "url": "https://www.allforyoung.com/posts/92184",
+    "applyUrl": "https://bank-in-terminal.swyp.im",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/bank-in-terminal-2027.jpg",
+    "publishedOn": "2027-01-02"
   }
 ]
