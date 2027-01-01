@@ -1,5 +1,24 @@
 [
   {
+    "id": "ai-artcity-contest-1",
+    "title": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+    "organizer": "AI 아트시티 (개인 운영)",
+    "category": "영상·디자인",
+    "audiences": [
+      "대학생",
+      "대학원생",
+      "일반인"
+    ],
+    "startsAt": "2027-01-01",
+    "endsAt": "2027-02-28",
+    "publishedOn": "2027-01-01",
+    "url": "https://www.wevity.com/?c=find&s=1&mode=new&gbn=viewok&gp=1&ix=113191",
+    "applyUrl": "https://aiartcity.com",
+    "posterUrl": "https://contest-radar-tau.vercel.app/posters/ai-artcity-contest-1.jpg",
+    "eligibility": "만 14세 이상 누구나 (1인 최대 10점 출품 가능, 참가비 무료)",
+    "summary": "3D 온라인 전시 도시 'AI 아트시티'에서 진행하는 제1회 AI 창작 경연. 분야: AI 음악, 그림, 영상, 실사 이미지 (주제 자유). 일정: 접수 2027-01-01~02-28 / 투표 03-01~03-31 / 발표 04-05. 심사: 방문자 투표 50점 + AI 작품 검토 40점 + 운영자 점수 10점. 시상: 신세계상품권 총 41만 원(1위 10만·2~3위 각 5만·4~10위 각 3만) 및 출품자 선착순 20명 메가MGC커피 아아 쿠폰. 저작권은 창작자 보유. 문의: contact@aiartcity.com / 070-8080-5990."
+  },
+  {
     "id": "deu-ai-tech-startup-academy-2027",
     "title": "동의대학교 AI 활용 실전 기술창업 아카데미",
     "organizer": "동의대학교 앵커사업단 · 기술이전센터",
